@@ -24,7 +24,9 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .n{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .gt{color:var(--g2);background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
-.flag{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.flg{position:relative;display:inline-block;flex:none;line-height:0;border-radius:calc(var(--u)*.3);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 calc(var(--u)*.15) calc(var(--u)*.5) rgba(0,0,0,.35)}
+.flg:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(155deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 55%,rgba(0,0,0,.14) 100%);pointer-events:none}
+.flag{display:block;width:100%;height:auto}
 .panel{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 .lbl{display:flex;align-items:center;gap:calc(var(--u)*.6);font:700 calc(var(--u)*.85)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g4);direction:ltr}
 .lbl:before{content:"";width:3px;height:1.2em;background:var(--amber)}
@@ -39,9 +41,9 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .brand b{display:block;font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.2em;margin-left:-.2em;direction:ltr;text-align:center}
 .brand span{display:block;font:700 calc(var(--u)*1)/1.7 "Noto Kufi Arabic";color:var(--g2);text-align:center;border-top:1px solid rgba(226,172,27,.45);margin-top:calc(var(--u)*.35)}
 .brand em{display:block;font:600 calc(var(--u)*.72)/1.3 Oswald,sans-serif;letter-spacing:.32em;font-style:normal;color:#bdb59a;direction:ltr;text-align:center}
-.title{border-right:3px solid var(--amber);padding-right:calc(var(--u)*1.1)}
+.title{display:flex;flex-direction:column;align-items:stretch;border-right:3px solid var(--amber);padding-right:calc(var(--u)*1.1)}
 .title h1{margin:0;font:800 calc(var(--u)*1.75)/1.5 "Noto Kufi Arabic";color:#fff}
-.title small{display:block;font:600 calc(var(--u)*.72)/1.4 var(--mono);letter-spacing:.2em;color:#9c9478;direction:ltr;text-align:right}
+.title small{display:block;margin-top:calc(var(--u)*.3);width:0;min-width:100%;overflow:hidden;white-space:nowrap;font:600 calc(var(--u)*.72)/1.5 var(--mono);color:#9c9478;direction:ltr;text-align:left}
 .hs{display:flex;align-items:center;gap:calc(var(--u)*1.2);direction:ltr}
 .live{cursor:pointer;flex:none;display:flex;direction:ltr;align-items:center;gap:calc(var(--u)*.7);padding:0 calc(var(--u)*1.6);border:0;color:#fff;background:linear-gradient(180deg,#f0263d,#b30a1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .live i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--u)*.7) #fff;animation:blink 1s steps(2) infinite}
@@ -59,7 +61,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 /* hero */
 .hero{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .hh{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.55) calc(var(--u)*1.2);border-bottom:1px solid var(--line);background:var(--ink);color:#fff}
-.hh .flags{display:flex;gap:5px}.hh .flags img{width:calc(var(--u)*2.4)}
+.hh .flags{display:flex;gap:5px}.hh .flags img{width:calc(var(--u)*2.8)}
 .hh b{font:900 calc(var(--u)*1.6)/1.1 "Noto Kufi Arabic";color:#fff}
 .hh small{font:700 calc(var(--u)*.85) var(--mono);letter-spacing:.18em;color:var(--amber)}
 .hh .upd{margin-right:auto;font:500 calc(var(--u)*.8) "Noto Kufi Arabic";letter-spacing:0;color:#bdb59a}
@@ -126,7 +128,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .tile{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:rise .6s both}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 .th{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.15) calc(var(--u)*.7);background:var(--ink);border-bottom:2px solid var(--amber)}
-.th img{width:calc(var(--u)*2.1);flex:none}
+.th img{width:calc(var(--u)*2.4)}
 .th b{flex:1;font:800 calc(var(--u)*.9)/1.9 "Noto Kufi Arabic";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*.35) calc(var(--u)*.6)}
 .tr div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 calc(var(--u)*.5);border:1px solid}
@@ -164,7 +166,8 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .crawl{background:var(--gold);border-top:1px solid var(--ink);overflow:hidden;white-space:nowrap;direction:ltr;height:calc(var(--u)*2.9);display:flex;align-items:center}
 .crawl div{display:inline-block;will-change:transform;animation:crawl 90s linear infinite;font:800 calc(var(--u)*1.25) "Noto Kufi Arabic";color:var(--ink)}
 .crawl span{margin:0 calc(var(--u)*1.2)}
-.crawl img{display:inline-block;width:1.5em;margin:0 .5em;vertical-align:-.25em;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.crawl .flg{margin:0 .5em;vertical-align:-.25em}
+.crawl img{width:1.6em}
 .crawl b{margin:0 .2em;font-family:var(--mono)}
 .crawl em{color:var(--ink);font-style:normal;opacity:.55}
 @keyframes crawl{to{transform:translate3d(-50%,0,0)}}
@@ -247,7 +250,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 <div class="bg"></div>
 <div class="wrap" id="wrap">
   <header class="head">
-    <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small>LIVE EXCHANGE RATES · UPDATED EVERY 30 SECONDS</small></div>
+    <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small><span>LIVE EXCHANGE RATES · UPDATED EVERY 30 SECONDS</span></small></div>
     <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
   </header>
 
@@ -332,13 +335,24 @@ if (location.search.indexOf('tv') >= 0) document.documentElement.className += ' 
 
 // one size unit for the whole board: fits any 16:9 screen (old TV browsers have no CSS min())
 function sizeU() { const w = innerWidth, h = innerHeight; document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : Math.min(w, h * 1.78) / 100) + 'px'); }
-sizeU(); addEventListener('resize', sizeU);
+// stretch the English line under the title to the title's exact width
+function fitTitle() {
+  const h = document.querySelector('.title h1'), sm = document.querySelector('.title small span');
+  if (!h || !sm || !h.offsetWidth) return;
+  sm.style.letterSpacing = '0px';
+  const n = sm.textContent.length, room = h.offsetWidth - sm.offsetWidth;
+  // spacing after the last letter is not wanted, so share the room among the gaps between letters
+  sm.style.letterSpacing = Math.max(0, room / (n - 1)) + 'px'; sm.style.marginRight = -Math.max(0, room / (n - 1)) + 'px';
+}
+sizeU(); addEventListener('resize', () => { sizeU(); fitTitle(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+setTimeout(fitTitle, 300); setTimeout(fitTitle, 2500);
 
 // Flag pictures are put in by build-worker.js (public/flags, flag-icons, MIT).
 const FLAGS = /*FLAGS*/{};
 const FLAG_OF = { USD: 'us', IQD: 'iq', EUR: 'eu', GBP: 'gb', TRY: 'tr', IRR: 'ir', JOD: 'jo', SAR: 'sa', AED: 'ae', SEK: 'se', NOK: 'no', DKK: 'dk', CHF: 'ch', CAD: 'ca', AUD: 'au', KWD: 'kw', QAR: 'qa', BHD: 'bh', OMR: 'om', LBP: 'lb', SYP: 'sy', EGP: 'eg', CNY: 'cn', JPY: 'jp', RUB: 'ru' };
 const NAMES = { EUR: 'یورۆ', GBP: 'پاوەندی بەریتانی', TRY: 'لیرەی تورکی', IRR: 'تمەنی ئێرانی', JOD: 'دیناری ئوردنی', SAR: 'ریالی سعودی', AED: 'درهەمی ئیمارات', SEK: 'کرۆنی سویدی', NOK: 'کرۆنی نەرویج', DKK: 'کرۆنی دانیمارک', CHF: 'فرانکی سویسری', CAD: 'دۆلاری کەنەدا', AUD: 'دۆلاری ئوسترالیا' };
-const flag = code => { const f = FLAGS[FLAG_OF[code]]; return f ? '<img class="flag" src="' + f + '" alt="">' : ''; };
+const flag = code => { const f = FLAGS[FLAG_OF[code]]; return f ? '<span class="flg"><img class="flag" src="' + f + '" alt=""></span>' : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nameOf = r => NAMES[r.code] || r.name || r.code;
 $('hflags').innerHTML = flag('USD') + flag('IQD');
