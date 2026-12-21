@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FARONEX · نرخی دراوەکان</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--u:1vw;
  --g1:#fff3b5;--g2:#f9d65a;--g3:#e2ac1b;--g4:#a87a00;--amber:#ffb000;
  --gold:linear-gradient(180deg,#fff3b5 0,#f9d65a 30%,#e2ac1b 68%,#a87a00 100%);
  --ink:#0b0b0c;--paper:#fffdf6;--cell:#fff8e3;--line:#1b1b1d;--hair:rgba(11,11,12,.14);--muted:#6d6450;
  --up:#00a85a;--down:#e5263c;--mono:"JetBrains Mono","Roboto Mono",ui-monospace,monospace;
- --shadow:5px 5px 0 rgba(11,11,12,.88)}
+ --shadow:none}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f7ecc8;overflow-x:hidden}
+body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);background:#f7ecc8;overflow-x:hidden}
 /* moving background: gold/white blend, a terminal grid, and a black shadow that passes now and then */
 .bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#fffaf0,#f7e2a2,#fff6dc,#eecb6a,#fffaf0);background-size:400% 400%;animation:flow 24s ease-in-out infinite}
 @keyframes flow{50%{background-position:100% 50%}}
@@ -32,17 +32,18 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 .wrap{position:relative;z-index:1;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:calc(var(--u)*.9)}
 
 /* header: black bar */
-.head{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.6) calc(var(--u)*2);background:var(--ink);border-bottom:2px solid var(--amber);box-shadow:0 calc(var(--u)*.5) 0 rgba(11,11,12,.25)}
+.head{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.6) calc(var(--u)*2);background:var(--ink);border-bottom:2px solid var(--amber)}
 .brand{display:flex;align-items:center;gap:calc(var(--u)*1)}
 .brand img{width:calc(var(--u)*5.2);border-radius:50%;box-shadow:0 0 0 1px var(--g3)}
-.brand b{display:block;font:700 calc(var(--u)*2.7)/1 Oswald,sans-serif;letter-spacing:.14em;direction:ltr;text-align:right}
-.brand span{display:block;font:800 calc(var(--u)*1.05)/1.5 Vazirmatn;color:var(--g2)}
-.brand em{font:600 calc(var(--u)*.78) var(--mono);letter-spacing:.24em;font-style:normal;color:#8d8670;direction:ltr;display:block;text-align:right}
+.brand div{display:flex;flex-direction:column;align-items:stretch}
+.brand b{display:block;font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.2em;margin-left:-.2em;direction:ltr;text-align:center}
+.brand span{display:block;font:700 calc(var(--u)*1)/1.7 "Noto Kufi Arabic";color:var(--g2);text-align:center;border-top:1px solid rgba(226,172,27,.45);margin-top:calc(var(--u)*.35)}
+.brand em{display:block;font:600 calc(var(--u)*.72)/1.3 Oswald,sans-serif;letter-spacing:.32em;font-style:normal;color:#bdb59a;direction:ltr;text-align:center}
 .hs{display:flex;align-items:center;gap:calc(var(--u)*1.2);direction:ltr}
 .live{cursor:pointer;display:inline-flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1);border:1px solid #00e676;color:#00e676;font:700 calc(var(--u)*.95) var(--mono);letter-spacing:.16em;background:rgba(0,230,118,.06)}
 .live i{width:calc(var(--u)*.55);height:calc(var(--u)*.55);background:#00e676;animation:pulse 1.5s infinite}
 @keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
-.live span{font-family:Vazirmatn;letter-spacing:0}
+.live span{font:800 calc(var(--u)*1.05)/1.4 "Noto Kufi Arabic";letter-spacing:0}
 .live.err{border-color:#777;color:#999;background:none}.live.err i{background:#777;animation:none}
 .upd{font:500 calc(var(--u)*.8) var(--mono);letter-spacing:.14em;color:#8d8670}
 .upd b{color:var(--g2);margin-left:.4em}
@@ -55,22 +56,24 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 .hero{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .hh{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.55) calc(var(--u)*1.2);border-bottom:1px solid var(--line);background:var(--ink);color:#fff}
 .hh .flags{display:flex;gap:5px}.hh .flags img{width:calc(var(--u)*2.4)}
-.hh b{font:900 calc(var(--u)*1.6)/1.1 Vazirmatn;color:#fff}
+.hh b{font:900 calc(var(--u)*1.6)/1.1 "Noto Kufi Arabic";color:#fff}
 .hh small{font:700 calc(var(--u)*.85) var(--mono);letter-spacing:.18em;color:var(--amber)}
-.hh .upd{margin-right:auto;font:500 calc(var(--u)*.8) Vazirmatn;letter-spacing:0;color:#bdb59a}
+.hh .upd{margin-right:auto;font:500 calc(var(--u)*.8) "Noto Kufi Arabic";letter-spacing:0;color:#bdb59a}
 .hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .q{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.55);padding:calc(var(--u)*.6) calc(var(--u)*1.2)}
-.q+.q{border-right:1px solid var(--line)}
-.q.buy{background:var(--cell)}
+.q{margin:calc(var(--u)*.7);border:2px solid}
+.q.sell{border-color:rgba(229,38,60,.45);background:rgba(229,38,60,.045)}
+.q.buy{border-color:rgba(0,168,90,.45);background:rgba(0,168,90,.05)}
+.q.sell .ql small{color:#c0293b}.q.buy .ql small{color:#0a8a4c}
 .ql{display:flex;align-items:center;gap:calc(var(--u)*.7)}
-.pill{font:900 calc(var(--u)*1.35)/1.4 Vazirmatn;padding:0 calc(var(--u)*1)}
+.pill{font:900 calc(var(--u)*1.35)/1.4 "Noto Kufi Arabic";padding:0 calc(var(--u)*1)}
 .sell .pill{background:var(--ink);color:var(--g2)}
 .buy .pill{background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ql small{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.24em;color:var(--muted)}
 .big{font:700 calc(var(--u)*7.4)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);padding:.03em 0}
 .chips{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;justify-content:center}
 .chip{display:inline-flex;align-items:center;gap:.45em;font:700 calc(var(--u)*.95)/1.7 var(--mono);padding:0 calc(var(--u)*.7);background:#fff;border:1px solid var(--hair);direction:ltr;white-space:nowrap}
-.chip em{font:700 calc(var(--u)*.82) Vazirmatn;font-style:normal;color:var(--muted)}
+.chip em{font:700 calc(var(--u)*.82) "Noto Kufi Arabic";font-style:normal;color:var(--muted)}
 .chip.up{background:rgba(0,168,90,.08);border-color:rgba(0,168,90,.55);border-left:3px solid var(--up)}
 .chip.down{background:rgba(229,38,60,.07);border-color:rgba(229,38,60,.55);border-left:3px solid var(--down)}
 .ar{display:inline-block}
@@ -85,7 +88,7 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
 .stats div{padding:calc(var(--u)*.45) calc(var(--u)*.9)}
 .stats div+div{border-right:1px solid var(--hair)}
-.stats small{display:block;font:700 calc(var(--u)*.8)/1.4 Vazirmatn;color:var(--muted)}
+.stats small{display:block;font:700 calc(var(--u)*.8)/1.4 "Noto Kufi Arabic";color:var(--muted)}
 .stats small:before{content:"";display:inline-block;width:3px;height:.9em;background:var(--amber);margin-left:.4em;vertical-align:-.1em}
 .stats b{display:block;font:700 calc(var(--u)*1.35)/1.3 var(--mono)}
 
@@ -98,7 +101,7 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 
 /* move log: terminal table */
 .log{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
-.lh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*.6) calc(var(--u)*1);background:var(--ink);color:#fff;font:900 calc(var(--u)*1.15) Vazirmatn}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*.6) calc(var(--u)*1);background:var(--ink);color:#fff;font:900 calc(var(--u)*1.15) "Noto Kufi Arabic"}
 .lh small{font:700 calc(var(--u)*.78) var(--mono);letter-spacing:.16em;color:var(--amber)}
 .cols,.list li{display:grid;grid-template-columns:4.5em 5.5em minmax(0,1fr);align-items:center;gap:calc(var(--u)*.6);direction:ltr}
 .cols{padding:calc(var(--u)*.4) calc(var(--u)*1.1);border-bottom:1px solid var(--hair);font:700 calc(var(--u)*.72) var(--mono);letter-spacing:.16em;color:var(--muted)}
@@ -120,37 +123,41 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 .th{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*.7);background:var(--ink);border-bottom:2px solid var(--amber)}
 .th img{width:calc(var(--u)*2.1);flex:none}
-.th b{flex:1;font:900 calc(var(--u)*.98)/1.3 Vazirmatn;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.1);padding:calc(var(--u)*.3) calc(var(--u)*.7)}
-.tr div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.tr small{font:800 calc(var(--u)*.82) Vazirmatn;color:var(--muted)}
-.tr .s small{color:var(--g4)}
-.tr b{font:700 calc(var(--u)*1.4)/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+.th b{flex:1;font:800 calc(var(--u)*.9)/1.35 "Noto Kufi Arabic";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*.35) calc(var(--u)*.6)}
+.tr div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0 calc(var(--u)*.5);border:1px solid}
+.tr div+div{margin-top:calc(var(--u)*.25)}
+.tr .s{border-color:rgba(229,38,60,.4);background:rgba(229,38,60,.05)}
+.tr .b{border-color:rgba(0,168,90,.4);background:rgba(0,168,90,.05)}
+.tr small{font:700 calc(var(--u)*.74)/1.2 "Noto Kufi Arabic";color:var(--muted)}
+.tr .s small{color:#c0293b}.tr .b small{color:#0a8a4c}
+.tr b{font:700 calc(var(--u)*1.32)/1.15 var(--mono);color:var(--ink);white-space:nowrap}
 .tr b.long{font-size:calc(var(--u)*1.02)}
-.tf{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;padding:0 calc(var(--u)*.7) calc(var(--u)*.45)}
+.tf{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;padding:0 calc(var(--u)*.6) calc(var(--u)*.4)}
 .tf .code{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.12em;color:var(--g4)}
 .tf .code:before{content:"";display:inline-block;width:3px;height:.9em;background:var(--amber);margin-right:.4em;vertical-align:-.1em}
-.tf .chip{font-size:calc(var(--u)*.78);line-height:1.5;padding:0 calc(var(--u)*.4);overflow:hidden}
+.tf .chip em{font-size:calc(var(--u)*.7);line-height:1.2}
+.tf .chip{font-size:calc(var(--u)*.78);line-height:1.45;padding:0 calc(var(--u)*.4);overflow:hidden}
 .tf .code{flex:none}
 .tile.up{animation:fup 1.5s}.tile.down{animation:fdn 1.5s}
-@keyframes fup{0%,25%{box-shadow:0 0 0 3px var(--up),var(--shadow)}}
-@keyframes fdn{0%,25%{box-shadow:0 0 0 3px var(--down),var(--shadow)}}
+@keyframes fup{0%,25%{box-shadow:0 0 0 3px var(--up)}}
+@keyframes fdn{0%,25%{box-shadow:0 0 0 3px var(--down)}}
 
 /* info bar with clock, like a news channel */
 .info{display:flex;margin:0 calc(var(--u)*2);height:calc(var(--u)*3.4);background:var(--ink);border:1px solid var(--ink);box-shadow:var(--shadow);color:#fff}
-.tag{display:flex;align-items:center;padding:0 calc(var(--u)*1.3);background:var(--gold);color:var(--ink);font:900 calc(var(--u)*1.3) Vazirmatn;white-space:nowrap}
+.tag{display:flex;align-items:center;padding:0 calc(var(--u)*1.3);background:var(--gold);color:var(--ink);font:900 calc(var(--u)*1.3) "Noto Kufi Arabic";white-space:nowrap}
 .tag.up{background:#00a85a;color:#fff;animation:tag .5s steps(2) 6}
 .tag.down{background:#e5263c;color:#fff;animation:tag .5s steps(2) 6}
 @keyframes tag{50%{filter:brightness(1.45)}}
 .clock{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 calc(var(--u)*1.1);border-left:1px solid #2a2a2a;line-height:1.05;direction:ltr}
 .clock b{font:700 calc(var(--u)*1.55) var(--mono);color:var(--g2)}
 .clock span{font:600 calc(var(--u)*.68) var(--mono);letter-spacing:.16em;color:#9c9478}
-.msg{flex:1;display:flex;align-items:center;padding:0 calc(var(--u)*1.3);font:800 calc(var(--u)*1.35) Vazirmatn;overflow:hidden;white-space:nowrap}
+.msg{flex:1;display:flex;align-items:center;padding:0 calc(var(--u)*1.3);font:800 calc(var(--u)*1.35) "Noto Kufi Arabic";overflow:hidden;white-space:nowrap}
 .msg span{display:flex;align-items:center;gap:calc(var(--u)*.7);animation:msgin .6s cubic-bezier(.2,.9,.3,1)}
 .msg img{width:calc(var(--u)*2)}
 @keyframes msgin{from{transform:translateY(110%);opacity:0}}
 .crawl{background:var(--gold);border-top:1px solid var(--ink);overflow:hidden;white-space:nowrap;direction:ltr;height:calc(var(--u)*2.9);display:flex;align-items:center}
-.crawl div{display:inline-block;will-change:transform;animation:crawl 90s linear infinite;font:800 calc(var(--u)*1.25) Vazirmatn;color:var(--ink)}
+.crawl div{display:inline-block;will-change:transform;animation:crawl 90s linear infinite;font:800 calc(var(--u)*1.25) "Noto Kufi Arabic";color:var(--ink)}
 .crawl span{margin:0 calc(var(--u)*1.2)}
 .crawl img{display:inline-block;width:1.5em;margin:0 .5em;vertical-align:-.25em;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
 .crawl b{margin:0 .2em;font-family:var(--mono)}
@@ -158,7 +165,7 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 @keyframes crawl{to{transform:translate3d(-50%,0,0)}}
 
 @media(max-width:760px){
-  :root{--u:7px;--shadow:3px 3px 0 rgba(11,11,12,.88)}
+  :root{--u:7px}
   .wrap{height:auto;min-height:100vh}
   .brand em,.brand span,.hs .upd{display:none}
   .top,.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
@@ -185,15 +192,15 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 /* price editor (opens from LIVE) */
 .admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,11,12,.72);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
 .admin.open{display:flex}
-.apanel{width:100%;max-width:760px;background:var(--paper);border:1px solid var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.9);animation:rise .3s both}
+.apanel{width:100%;max-width:760px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rise .3s both}
 .phead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--ink);border-bottom:2px solid var(--amber)}
 .phead b{font:700 24px/1.2 Oswald,sans-serif;letter-spacing:.14em}
-.phead h2{margin:0;font:900 20px Vazirmatn;color:#fff}
+.phead h2{margin:0;font:900 20px "Noto Kufi Arabic";color:#fff}
 .pbody{padding:18px;display:grid;gap:16px}
 .mute{color:var(--muted);font-size:14px;margin:0}
 #sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.box{border:1px solid var(--line);background:#fff;box-shadow:4px 4px 0 rgba(11,11,12,.85)}
-.box h3{margin:0;padding:8px 14px;font:900 20px Vazirmatn;display:flex;justify-content:space-between;align-items:center}
+.box{border:1px solid var(--line);background:#fff}
+.box h3{margin:0;padding:8px 14px;font:900 20px "Noto Kufi Arabic";display:flex;justify-content:space-between;align-items:center}
 .box h3 small{font:700 11px var(--mono);letter-spacing:.18em}
 .box.sell h3{background:var(--ink);color:var(--g2);border-bottom:2px solid var(--amber)}
 .box.buy h3{background:var(--gold);color:var(--ink);border-bottom:1px solid var(--ink)}
@@ -215,9 +222,9 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 .step button{height:48px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font-size:24px;cursor:pointer}
 .step input{height:48px;width:100%;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:700 20px var(--mono);text-align:center}
 .actions{display:flex}
-.actions button{flex:1;min-height:52px;font:900 18px Vazirmatn;cursor:pointer;border:1px solid var(--line)}
+.actions button{flex:1;min-height:52px;font:900 18px "Noto Kufi Arabic";cursor:pointer;border:1px solid var(--line)}
 .actions button+button{margin-right:10px}
-.save{background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 rgba(11,11,12,.85)}
+.save{background:var(--gold);color:var(--ink)}
 .close{background:#fff;color:var(--ink)}
 #amsg{min-height:1.5em;text-align:center;font-weight:700}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -234,7 +241,7 @@ body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f
 <div class="wrap" id="wrap">
   <header class="head">
     <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
-    <div class="hs"><span class="upd">LAST UPDATE<b id="upd">--:--</b></span><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i>LIVE · <span id="status">ڕاستەوخۆ</span></button></div>
+    <div class="hs"><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">ڕاستەوخۆ</span></button></div>
   </header>
 
   <main class="main">
@@ -400,7 +407,6 @@ const others = () => (live.rates || []).filter(r => r.code && r.code !== 'IQD' &
 
 function render() {
   const c = live, day = c.day, moves = day.moves || [], last = moves[moves.length - 1];
-  $('upd').textContent = hm(erbil(c.t));
   odo($('sell'), c.sell); odo($('buy'), c.buy);
   const ds = c.sell - day.open, db = c.buy - day.openBuy, pct = v => (v / day.open * 100).toFixed(2) + '%';
   $('sell-day').className = 'chip ' + dirOf(ds); $('sell-day').innerHTML = '<em>ئەمڕۆ</em>' + arr(ds) + ' ' + sign(ds) + ' (' + pct(ds) + ')';
@@ -447,7 +453,7 @@ function renderGrid() {
     $('grid').innerHTML = list.map((r, i) =>
       '<article class="panel tile" id="t-' + esc(r.code) + '" style="animation-delay:' + i * 40 + 'ms">' +
       '<div class="th">' + flag(r.code) + '<b>' + esc(nameOf(r)) + '</b></div>' +
-      '<div class="tr"><div class="s"><small>فرۆشتن</small><b class="n" id="s-' + esc(r.code) + '"></b></div><div><small>کڕین</small><b class="n" id="b-' + esc(r.code) + '"></b></div></div>' +
+      '<div class="tr"><div class="s"><small>فرۆشتن</small><b class="n" id="s-' + esc(r.code) + '"></b></div><div class="b"><small>کڕین</small><b class="n" id="b-' + esc(r.code) + '"></b></div></div>' +
       '<div class="tf"><span class="code">' + esc(r.code) + '</span><span class="chip" id="c-' + esc(r.code) + '"></span></div></article>').join('');
   }
   list.forEach(r => {
@@ -457,7 +463,7 @@ function renderGrid() {
     $('b-' + r.code).textContent = fmtR(r.buy, r.d); $('b-' + r.code).className = 'n' + long;
     const c = $('c-' + r.code), txt = sgn(last, r.d);
     c.className = 'chip ' + dirOf(last);
-    c.innerHTML = last ? arr(last) + ' ' + txt + (r.t && txt.length < 7 ? ' · ' + r.t : '') : '<em>بێ گۆڕان</em>';
+    c.innerHTML = last ? arr(last) + ' ' + txt : '<em>بێ گۆڕان</em>';
     const seen = seenRates[r.code];
     if (seen != null && seen !== r.sell) {
       const mv = r.sell - seen;
