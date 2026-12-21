@@ -94,6 +94,12 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
 .side.buy h3{background:linear-gradient(90deg,var(--green),#067046)}
 .sbody{padding:14px;display:grid;gap:12px}
 .final{font:700 56px/1 Oswald,sans-serif;text-align:center;color:#fff}
+.side.spread h3{background:linear-gradient(90deg,#c99500,var(--gold));color:#111}
+.spread .sbody{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center}
+.spread .final{color:var(--gold)}
+.note{font-size:13px;text-align:center;color:#9fb6e0}
+.note.on{color:var(--gold);font-weight:700}
+@media(max-width:760px){.spread .sbody{grid-template-columns:minmax(0,1fr)}}
 .final.up{color:#3ff2b8}.final.down{color:#ff7a8a}
 .raw{text-align:center;color:#9fb6e0;font-size:14px}
 .raw b{color:#fff}
@@ -155,6 +161,24 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
     <div class="pbody">
     <p class="mute" style="margin:0">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
     <div id="sides"></div>
+    <div class="side spread" id="spread">
+      <h3>جیاوازی نێوان کڕین و فرۆشتن<small>SPREAD</small></h3>
+      <div class="sbody">
+        <div>
+          <div class="final n" id="spread-final"></div>
+          <div class="note" id="spread-note"></div>
+        </div>
+        <div style="display:grid;gap:10px">
+          <div class="lbl">کەمترین جیاوازی (دینار) · 0 = بێ سنوور</div>
+          <div class="chips" id="spread-chips"></div>
+          <div class="step">
+            <button data-sd="50" aria-label="زیادکردن">+</button>
+            <input id="spread-in" dir="ltr" type="number" inputmode="numeric" step="50" min="0" aria-label="کەمترین جیاوازی">
+            <button data-sd="-50" aria-label="کەمکردنەوە">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <p class="mute" id="amsg" style="margin:0"></p>
     <div class="actions">
       <button class="save" id="save">پاشەکەوتکردن</button>
@@ -204,8 +228,9 @@ let live = null, prev = null, lastTape = '';
 
 function demoData() {
   const base = live ? live.rawSell : 168500, mv = Math.random() < .5 ? Math.round((Math.random() - .5) * 4) * 50 : 0;
-  const a = live ? { sellAdj: live.sellAdj, buyAdj: live.buyAdj } : { sellAdj: 0, buyAdj: 0 };
-  return { status: 'ok', t: Date.now(), rawSell: base + mv, rawBuy: base + mv - 50, sellAdj: a.sellAdj, buyAdj: a.buyAdj, sell: base + mv + a.sellAdj, buy: base + mv - 50 + a.buyAdj };
+  const a = live ? { sellAdj: live.sellAdj, buyAdj: live.buyAdj, minSpread: live.minSpread || 0 } : { sellAdj: 0, buyAdj: 0, minSpread: 0 };
+  const f = applyRule(base + mv, base + mv - 50, a);
+  return Object.assign({ status: 'ok', t: Date.now(), rawSell: base + mv, rawBuy: base + mv - 50 }, a, f);
 }
 
 async function load() {
@@ -273,13 +298,23 @@ function rotate() {
 }
 
 // ---------- Admin ----------
+// Buy follows the source (+ its adjustment). Sell = source sell + its adjustment,
+// but never closer to buy than the minimum spread (0 = no limit). Same rule as the server.
+function applyRule(rawSell, rawBuy, a) {
+  const buy = rawBuy + a.buyAdj; let sell = rawSell + a.sellAdj;
+  if (a.minSpread > 0 && sell - buy < a.minSpread) sell = buy + a.minSpread;
+  return { sell: sell, buy: buy };
+}
+const SPREADS = [0, 50, 100, 250, 500];
 const SIDES = [['sell', 'فرۆشتن', 'rawSell'], ['buy', 'کڕین', 'rawBuy']];
 const PRESETS = [50, 10, 0, -10, -50];
-let adj = { sellAdj: 0, buyAdj: 0 };
+let adj = { sellAdj: 0, buyAdj: 0, minSpread: 0 };
 
 function drawAdmin() {
   if (!live) return;
-  adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0 };
+  adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0, minSpread: live.minSpread || 0 };
+  $('spread-chips').innerHTML = SPREADS.map(v => `<button class="chip n" data-sv="${v}">${fmt(v)}</button>`).join('');
+  $('spread-in').value = adj.minSpread;
   $('sides').innerHTML = SIDES.map(([k, name]) => `
     <div class="side ${k}">
       <h3>${name}<small>${k === 'sell' ? 'SELL' : 'BUY'} · 100 USD</small></h3>
@@ -299,10 +334,19 @@ function drawAdmin() {
   updAdmin();
 }
 function updAdmin() {
+  const f = applyRule(live.rawSell, live.rawBuy, adj), natural = live.rawSell + adj.sellAdj;
+  $('spread-final').textContent = fmt(f.sell - f.buy);
+  const limited = adj.minSpread > 0 && f.sell !== natural;
+  $('spread-note').className = 'note' + (limited ? ' on' : '');
+  $('spread-note').textContent = adj.minSpread > 0
+    ? (limited ? 'سنوورەکە کاری کرد: فرۆشتن بەرز کرایەوە بۆ ' + fmt(f.sell) : 'جیاوازی ئێستا لە سنوورەکە زیاترە')
+    : 'جیاوازی ئێستای نێوان کڕین و فرۆشتن';
+  const sc = $('spread-chips').children;
+  for (let i = 0; i < sc.length; i++) sc[i].setAttribute('aria-pressed', +sc[i].getAttribute('data-sv') === adj.minSpread);
   for (const [k, , raw] of SIDES) {
     const a = adj[k + 'Adj'];
     $(k + '-raw').textContent = fmt(live[raw]);
-    $(k + '-final').textContent = fmt(live[raw] + a);
+    $(k + '-final').textContent = fmt(f[k]);
     $(k + '-final').className = 'final n ' + cls(a);
     const chips = $(k + '-chips').children;
     for (let i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', +chips[i].getAttribute('data-v') === a);
@@ -322,6 +366,13 @@ $('sides').addEventListener('input', e => {
   const id = e.target.id || '';
   if (id.slice(-3) === '-in') { adj[id.split('-')[0] + 'Adj'] = Math.round(+e.target.value || 0); updAdmin(); }
 });
+function setSpread(v) { v = Math.max(0, Math.min(100000, Math.round(+v || 0))); adj.minSpread = v; $('spread-in').value = v; updAdmin(); }
+$('spread').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.getAttribute('data-sv') != null) setSpread(+b.getAttribute('data-sv'));
+  else if (b.getAttribute('data-sd')) setSpread(adj.minSpread + +b.getAttribute('data-sd'));
+});
+$('spread-in').addEventListener('input', e => { adj.minSpread = Math.max(0, Math.round(+e.target.value || 0)); updAdmin(); });
 const openAdmin = () => { drawAdmin(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
 const closeAdmin = () => { $('admin').classList.remove('open'); $('badge').focus(); };
 $('badge').addEventListener('click', openAdmin);

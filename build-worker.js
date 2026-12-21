@@ -15,7 +15,7 @@ const HTML = ${JSON.stringify(html)};
 const MAX_ADJ = 100000;
 
 export class Settings extends DurableObject {
-  async read() { return (await this.ctx.storage.get('adj')) || { buyAdj: 0, sellAdj: 0 }; }
+  async read() { return Object.assign({ buyAdj: 0, sellAdj: 0, minSpread: 0 }, await this.ctx.storage.get('adj')); }
   async write(adj) { await this.ctx.storage.put('adj', adj); return adj; }
 }
 
@@ -52,7 +52,11 @@ export default {
       try {
         const [p, adj] = await Promise.all([sourcePrice(env), store.read()]);
         if (!(p.sell > 100000 && p.sell < 250000)) throw new Error('Unexpected price ' + p.sell);
-        return json({ status: 'ok', t: Date.now(), rawSell: p.sell, rawBuy: p.buy, ...adj, sell: p.sell + adj.sellAdj, buy: p.buy + adj.buyAdj, interval: 30000 });
+        // Buy follows the source; sell never sits closer to buy than the admin's minimum spread.
+        const buy = p.buy + adj.buyAdj;
+        let sell = p.sell + adj.sellAdj;
+        if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
+        return json({ status: 'ok', t: Date.now(), rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, interval: 30000 });
       } catch (e) {
         return json({ status: 'error', error: e.message });
       }
@@ -61,7 +65,7 @@ export default {
     if (url.pathname === '/api/settings') {
       if (req.method !== 'POST') return json(await store.read());
       let b; try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
-      return json(await store.write({ buyAdj: clamp(b.buyAdj), sellAdj: clamp(b.sellAdj) }));
+      return json(await store.write({ buyAdj: clamp(b.buyAdj), sellAdj: clamp(b.sellAdj), minSpread: Math.max(0, clamp(b.minSpread)) }));
     }
 
     return new Response(HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
