@@ -32,19 +32,21 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .wrap{position:relative;z-index:1;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:calc(var(--u)*.9)}
 
 /* header: black bar */
-.head{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.6) calc(var(--u)*2);background:var(--ink);border-bottom:2px solid var(--amber)}
-.brand{display:flex;align-items:center;gap:calc(var(--u)*1)}
+.head{display:flex;align-items:center;justify-content:flex-end;padding:calc(var(--u)*.6) calc(var(--u)*2);background:var(--ink);border-bottom:2px solid var(--amber)}
+.brand{display:flex;flex-direction:row-reverse;align-items:center;gap:calc(var(--u)*1)}
 .brand img{width:calc(var(--u)*5.2);border-radius:50%;box-shadow:0 0 0 1px var(--g3)}
 .brand div{display:flex;flex-direction:column;align-items:stretch}
 .brand b{display:block;font:700 calc(var(--u)*2.6)/1 Oswald,sans-serif;letter-spacing:.2em;margin-left:-.2em;direction:ltr;text-align:center}
 .brand span{display:block;font:700 calc(var(--u)*1)/1.7 "Noto Kufi Arabic";color:var(--g2);text-align:center;border-top:1px solid rgba(226,172,27,.45);margin-top:calc(var(--u)*.35)}
 .brand em{display:block;font:600 calc(var(--u)*.72)/1.3 Oswald,sans-serif;letter-spacing:.32em;font-style:normal;color:#bdb59a;direction:ltr;text-align:center}
 .hs{display:flex;align-items:center;gap:calc(var(--u)*1.2);direction:ltr}
-.live{cursor:pointer;display:inline-flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1);border:1px solid #00e676;color:#00e676;font:700 calc(var(--u)*.95) var(--mono);letter-spacing:.16em;background:rgba(0,230,118,.06)}
-.live i{width:calc(var(--u)*.55);height:calc(var(--u)*.55);background:#00e676;animation:pulse 1.5s infinite}
+.live{cursor:pointer;flex:none;display:flex;align-items:center;gap:calc(var(--u)*.7);padding:0 calc(var(--u)*1.5);border:0;border-right:1px solid #2a2a2a;color:#00e676;background:linear-gradient(180deg,#0f2c1d,#05130b);box-shadow:inset 0 2px 0 #00e676}
+.live i{position:relative;width:calc(var(--u)*.75);height:calc(var(--u)*.75);border-radius:50%;background:#00e676;box-shadow:0 0 calc(var(--u)*.8) #00e676}
+.live i:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;border-radius:50%;border:2px solid #00e676;animation:ring 1.6s ease-out infinite}
+@keyframes ring{to{transform:scale(2.6);opacity:0}}
 @keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
-.live span{font:800 calc(var(--u)*1.05)/1.4 "Noto Kufi Arabic";letter-spacing:0}
-.live.err{border-color:#777;color:#999;background:none}.live.err i{background:#777;animation:none}
+.live span{font:800 calc(var(--u)*1.25)/1.6 "Noto Kufi Arabic";letter-spacing:0;color:#eafff3}
+.live.err{background:#1a1a1a;box-shadow:inset 0 2px 0 #777}.live.err i{background:#777;box-shadow:none}.live.err i:after{display:none}.live.err span{color:#aaa}
 .upd{font:500 calc(var(--u)*.8) var(--mono);letter-spacing:.14em;color:#8d8670}
 .upd b{color:var(--g2);margin-left:.4em}
 
@@ -166,6 +168,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 @keyframes crawl{to{transform:translate3d(-50%,0,0)}}
 
 @media(max-width:760px){
+  .live{order:2;margin-right:auto;padding:0 12px}.live span{font-size:14px}.msg{order:3}
   :root{--u:7px}
   .wrap{height:auto;min-height:100vh}
   .brand em,.brand span,.hs .upd{display:none}
@@ -233,7 +236,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 
 /* TV mode (?tv): only the ticker and price changes move */
 .lite .bg{animation:none}.lite .bg:after{display:none}
-.lite .tile,.lite .live i,.lite .msg span,.lite .ar{animation:none!important}
+ .lite .live i:after,.lite .tile,.lite .msg span,.lite .ar{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -242,7 +245,6 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 <div class="wrap" id="wrap">
   <header class="head">
     <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
-    <div class="hs"><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">ڕاستەوخۆ</span></button></div>
   </header>
 
   <main class="main">
@@ -270,7 +272,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
     <section class="grid" id="grid" aria-label="دراوەکانی تر"></section>
   </main>
 
-  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div></div>
+  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">ڕاستەوخۆ</span></button></div>
   <div class="crawl" aria-hidden="true"><div id="tape"></div></div>
 </div>
 
