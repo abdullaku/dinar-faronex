@@ -1,0 +1,8 @@
+{
+  "name": "dinar-dashboard",
+  "version": "1.0.0",
+  "description": "Live USD/IQD board, refreshed every 30 seconds",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

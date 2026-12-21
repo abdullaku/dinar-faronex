@@ -1,0 +1,4 @@
+history.json
+node_modules/
+*.zip
+.wrangler/

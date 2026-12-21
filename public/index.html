@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نرخی دۆلار و دینار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--line:#1f2a37;--ink:#e6edf3;--mute:#8b98a7;--up:#16c784;--down:#ea3943;--acc:#f0b90b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:#0e131a}
+header h1{margin:0;font-size:20px;font-weight:800}
+.live{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 var(--up);animation:p 2s infinite}
+.dot.err{background:var(--down);animation:none}
+@keyframes p{70%{box-shadow:0 0 0 8px transparent}}
+.tape{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:#0e131a;font-size:14px;direction:ltr}
+.tape div{display:inline-block;padding:8px 0;animation:m 40s linear infinite}
+.tape span{margin:0 22px}
+@keyframes m{to{transform:translateX(-50%)}}
+main{max-width:1240px;margin:0 auto;padding:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.hero{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.pair{color:var(--mute);font-size:15px}
+.big{font-size:clamp(44px,7vw,72px);font-weight:700;line-height:1.05;margin:6px 0;transition:color .4s}
+.chg{font-size:20px;font-weight:700}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
+.flash-up{animation:fu 1s}.flash-down{animation:fd 1s}
+@keyframes fu{from{background:#16c78433}}@keyframes fd{from{background:#ea394333}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{border-top:1px solid var(--line);padding-top:8px}
+.stats b{display:block;font-size:18px}
+.stats small,.mute{color:var(--mute);font-size:13px}
+.chart{position:relative}
+.ranges{display:flex;gap:6px;margin-bottom:10px}
+.ranges button{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.ranges button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+svg{display:block;width:100%;height:340px;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;display:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.err-box{display:none;background:#ea394322;border:1px solid var(--down);border-radius:10px;padding:12px 16px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}svg{height:260px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>بۆرسەی دۆلار / دینار</h1>
+  <div class="live"><span class="dot" id="dot"></span><span id="status">چاوەڕێ…</span></div>
+</header>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<main>
+  <div class="err-box" id="err"></div>
+  <section class="hero">
+    <div class="card" id="pricecard">
+      <div class="pair">USD / IQD · نرخی ١٠٠ دۆلار بە دینار</div>
+      <div class="big n" id="price">—</div>
+      <div class="chg n" id="chg">—</div>
+      <div class="stats">
+        <div><small>فرۆشتن</small><b class="n" id="sell">—</b></div>
+        <div><small>کڕین</small><b class="n" id="buy">—</b></div>
+        <div><small>بەرزترین ئەمڕۆ</small><b class="n up" id="hi">—</b></div>
+        <div><small>نزمترین ئەمڕۆ</small><b class="n down" id="lo">—</b></div>
+        <div><small>کردنەوەی ئەمڕۆ</small><b class="n" id="open">—</b></div>
+        <div><small>١ دۆلار</small><b class="n" id="one">—</b></div>
+      </div>
+      <p class="mute" id="updated"></p>
+    </div>
+    <div class="card chart">
+      <div class="ranges" id="ranges">
+        <button data-h="1" aria-pressed="false">١ک</button>
+        <button data-h="6" aria-pressed="false">٦ک</button>
+        <button data-h="24" aria-pressed="true">١ڕۆژ</button>
+        <button data-h="168" aria-pressed="false">٧ڕۆژ</button>
+      </div>
+      <svg id="svg" role="img" aria-label="هێڵکاری نرخ"></svg>
+      <div class="tip n" id="tip"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 8px;font-size:17px">دوایین گۆڕانکارییەکان</h2>
+    <table><thead><tr><th>کات</th><th>فرۆشتن</th><th>کڕین</th><th>گۆڕان</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="mute" id="src"></p>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-US');
+const time = t => new Date(t).toLocaleTimeString('en-GB');
+const demo = location.search.includes('demo') || location.protocol === 'file:';
+let hist = [], hours = 24, last = null, interval = 30000;
+
+// Demo data so the board can be previewed without the server
+function demoData() {
+  if (!hist.length) {
+    let p = 168500, now = Date.now();
+    for (let i = 2880; i > 0; i--) { p += Math.round((Math.random() - .5) * 120 / 50) * 50; hist.push({ t: now - i * 30000, sell: p, buy: p - 250 }); }
+  } else {
+    const p = hist.at(-1).sell + Math.round((Math.random() - .5) * 4) * 50;
+    hist.push({ t: Date.now(), sell: p, buy: p - 250 });
+  }
+  return { status: 'ok', history: hist, source: 'نموونە (demo)', interval: 30000 };
+}
+
+async function load() {
+  let d;
+  try { d = demo ? demoData() : await (await fetch('/api/price', { cache: 'no-store' })).json(); }
+  catch { d = { status: 'error', error: 'سێرڤەر وەڵام ناداتەوە', history: hist }; }
+  if (d.history) hist = d.history;
+  else if (d.sell) {
+    // Server sends only the live price: this screen keeps its own 7-day history.
+    if (!hist.length) try { hist = JSON.parse(localStorage.getItem('dinarHist') || '[]'); } catch {}
+    hist.push({ t: d.t || Date.now(), sell: d.sell, buy: d.buy });
+    hist = hist.filter(h => h.t > Date.now() - 7 * 864e5);
+    try { localStorage.setItem('dinarHist', JSON.stringify(hist)); } catch {}
+  }
+  interval = d.interval || interval;
+  $('dot').className = 'dot' + (d.status === 'error' ? ' err' : '');
+  $('status').textContent = d.status === 'error' ? 'هەڵە' : 'ڕاستەوخۆ · هەر ٣٠ چرکە';
+  $('err').style.display = d.status === 'error' ? 'block' : 'none';
+  $('err').textContent = d.status === 'error' ? 'وەرگرتنی نرخ سەرکەوتوو نەبوو: ' + (d.error || '') : '';
+  $('src').textContent = 'سەرچاوە: ' + (d.source || '');
+  render();
+}
+
+function render() {
+  if (!hist.length) return;
+  const cur = hist.at(-1), dayStart = new Date().setHours(0, 0, 0, 0);
+  const today = hist.filter(h => h.t >= dayStart);
+  const base = (today[0] || hist[0]).sell, diff = cur.sell - base, pct = diff / base * 100;
+  const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
+  $('price').textContent = fmt(cur.sell); $('price').className = 'big n ' + cls;
+  $('chg').textContent = (diff > 0 ? '▲ +' : diff < 0 ? '▼ ' : '■ ') + fmt(diff) + '  (' + pct.toFixed(2) + '%)';
+  $('chg').className = 'chg n ' + cls;
+  if (last != null && last !== cur.sell) { const c = $('pricecard'); c.className = 'card'; void c.offsetWidth; c.className = 'card ' + (cur.sell > last ? 'flash-up' : 'flash-down'); }
+  last = cur.sell;
+  const vals = (today.length ? today : hist).map(h => h.sell);
+  $('sell').textContent = fmt(cur.sell); $('buy').textContent = fmt(cur.buy);
+  $('hi').textContent = fmt(Math.max(...vals)); $('lo').textContent = fmt(Math.min(...vals));
+  $('open').textContent = fmt(base); $('one').textContent = fmt(cur.sell / 100);
+  $('updated').textContent = 'دوایین نوێکردنەوە: ' + time(cur.t);
+  const items = [['USD/IQD', cur.sell, diff], ['فرۆشتن', cur.sell], ['کڕین', cur.buy], ['بەرزترین', Math.max(...vals)], ['نزمترین', Math.min(...vals)], ['$1', cur.sell / 100]];
+  const one = items.map(([k, v, d]) => `<span>${k} <b>${fmt(v)}</b>${d != null ? ` <b class="${cls}">${d >= 0 ? '▲' : '▼'}${fmt(Math.abs(d))}</b>` : ''}</span>`).join('');
+  $('tape').innerHTML = one + one + one + one;
+  // Rows: only price changes, newest first
+  const ch = []; for (let i = hist.length - 1; i > 0 && ch.length < 12; i--) if (hist[i].sell !== hist[i - 1].sell || i === hist.length - 1) ch.push([hist[i], hist[i].sell - hist[i - 1].sell]);
+  $('rows').innerHTML = ch.map(([h, d]) => `<tr><td class="n">${time(h.t)}</td><td class="n">${fmt(h.sell)}</td><td class="n">${fmt(h.buy)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d > 0 ? '+' : ''}${fmt(d)}</td></tr>`).join('');
+  draw();
+}
+
+function draw() {
+  const svg = $('svg'), W = svg.clientWidth, H = svg.clientHeight; if (!W || !hist.length) return;
+  const from = Date.now() - hours * 3600e3, pts = hist.filter(h => h.t >= from);
+  if (pts.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" fill="#8b98a7" text-anchor="middle" font-size="14">داتای پێویست کۆ دەکرێتەوە…</text>`; return; }
+  const L = 8, R = 70, T = 10, B = 24, ys = pts.map(p => p.sell);
+  let lo = Math.min(...ys), hi = Math.max(...ys); if (hi === lo) { hi += 100; lo -= 100; } const pad = (hi - lo) * .1; lo -= pad; hi += pad;
+  const t0 = pts[0].t, t1 = pts.at(-1).t;
+  const x = t => L + (t - t0) / (t1 - t0 || 1) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const up = pts.at(-1).sell >= pts[0].sell, col = up ? '#16c784' : '#ea3943';
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ',' + y(p.sell).toFixed(1)).join('');
+  let grid = '';
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, yy = y(v); grid += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="#1f2a37"/><text x="${W - R + 6}" y="${yy + 4}" fill="#8b98a7" font-size="12" font-family="Roboto Mono">${fmt(v)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const t = t0 + (t1 - t0) * i / 4; grid += `<text x="${x(t)}" y="${H - 6}" fill="#8b98a7" font-size="11" text-anchor="${i ? i < 4 ? 'middle' : 'end' : 'start'}" font-family="Roboto Mono">${new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</text>`; }
+  const ly = y(pts.at(-1).sell);
+  svg.innerHTML = `<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${grid}
+    <path d="${line}L${x(t1)},${H - B}L${x(t0)},${H - B}Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2"/>
+    <line x1="${L}" x2="${W - R}" y1="${ly}" y2="${ly}" stroke="${col}" stroke-dasharray="3 3" opacity=".6"/>
+    <rect x="${W - R + 2}" y="${ly - 10}" width="${R - 4}" height="20" rx="3" fill="${col}"/><text x="${W - R + 6}" y="${ly + 4}" fill="#000" font-size="12" font-weight="700" font-family="Roboto Mono">${fmt(pts.at(-1).sell)}</text>
+    <line id="cx" y1="${T}" y2="${H - B}" stroke="#8b98a7" stroke-dasharray="2 3" visibility="hidden"/>`;
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect(), mx = e.clientX - r.left, t = t0 + (mx - L) / (W - L - R) * (t1 - t0);
+    const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+    const cx = svg.querySelector('#cx'); cx.setAttribute('x1', x(p.t)); cx.setAttribute('x2', x(p.t)); cx.setAttribute('visibility', 'visible');
+    const tip = $('tip'); tip.style.display = 'block'; tip.textContent = time(p.t) + '  ' + fmt(p.sell);
+    tip.style.left = Math.min(x(p.t) + 24, W - 120) + 'px'; tip.style.top = (y(p.sell) + 40) + 'px';
+  };
+  svg.onpointerleave = () => { $('tip').style.display = 'none'; svg.querySelector('#cx')?.setAttribute('visibility', 'hidden'); };
+}
+
+$('ranges').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  hours = +b.dataset.h; for (const o of $('ranges').children) o.setAttribute('aria-pressed', o === b); draw();
+});
+const ro = new ResizeObserver(draw); ro.observe($('svg'));
+load(); setInterval(load, 30000);
+}
+</script>
+</body>
+</html>
