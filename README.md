@@ -8,3 +8,7 @@
 ## Cloudflare
 ئەم ڕیپۆیە بە Cloudflare Workers ەوە بەستراوە. هەر گۆڕانکارییەک لێرە بکرێت، خۆکارانە دادەمەزرێت.
 ئەگەر `public/index.html` گۆڕا: `node build-worker.js` تا `worker.js` نوێ ببێتەوە.
+
+## لینکی کورت: faronex.pages.dev
+فۆڵدەری `pages/` پڕۆژەیەکی Cloudflare Pages ـە کە هەمان داشبۆرد لە لینکێکی کورتەوە نیشان دەدات.
+ڕێکخستن لە Cloudflare: Build command بەتاڵ، Build output directory: `pages`
