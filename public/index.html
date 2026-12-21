@@ -4,183 +4,228 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FARONEX · نرخی دراوەکان</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=Roboto+Mono:wght@500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g2:#f9dc6b;--g3:#e2ac1b;--g4:#a87a00;--ink:#1a1407;--up:#0c9f5c;--down:#e0283a;--line:rgba(226,172,27,.55);
---gold:linear-gradient(180deg,#fff3b5 0,#f9d65a 32%,#e5ad1c 68%,#b98600 100%)}
+:root{--u:1vw;
+ --g1:#fff3b5;--g2:#f9d65a;--g3:#e2ac1b;--g4:#a87a00;--amber:#ffb000;
+ --gold:linear-gradient(180deg,#fff3b5 0,#f9d65a 30%,#e2ac1b 68%,#a87a00 100%);
+ --ink:#0b0b0c;--paper:#fffdf6;--cell:#fff8e3;--line:#1b1b1d;--hair:rgba(11,11,12,.14);--muted:#6d6450;
+ --up:#00a85a;--down:#e5263c;--mono:"JetBrains Mono","Roboto Mono",ui-monospace,monospace;
+ --shadow:5px 5px 0 rgba(11,11,12,.88)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
-body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;color:var(--ink);background:#fbf3dc}
-.n{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.up{color:var(--up)}.down{color:var(--down)}
-.bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;background:
-  radial-gradient(ellipse at 50% 30%,#fffef8 0,rgba(255,254,248,0) 60%),
-  repeating-linear-gradient(135deg,rgba(226,172,27,.07) 0 2px,transparent 2px 26px),
-  linear-gradient(180deg,#fff8e4,#f6e3a8)}
-.wrap{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:clamp(10px,1.5vh,18px)}
-.wrap.solo{grid-template-rows:auto 1fr auto auto}
-.flag{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(110,79,0,.35)}
+html,body{margin:0}
+body{font:16px/1.4 Vazirmatn,system-ui,sans-serif;color:var(--ink);background:#f7ecc8;overflow-x:hidden}
+/* moving background: gold/white blend, a terminal grid, and a black shadow that passes now and then */
+.bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#fffaf0,#f7e2a2,#fff6dc,#eecb6a,#fffaf0);background-size:400% 400%;animation:flow 24s ease-in-out infinite}
+@keyframes flow{50%{background-position:100% 50%}}
+.bg:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(rgba(11,11,12,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.06) 1px,transparent 1px);background-size:calc(var(--u)*4) calc(var(--u)*4)}
+.bg:after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(11,11,12,.28),transparent);transform:translate3d(-120%,0,0) skewX(-18deg);animation:shade 14s ease-in-out infinite;will-change:transform}
+@keyframes shade{0%,55%{transform:translate3d(-130%,0,0) skewX(-18deg)}100%{transform:translate3d(330%,0,0) skewX(-18deg)}}
+.n{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.gt{color:var(--g2);background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+.flag{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.panel{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.lbl{display:flex;align-items:center;gap:calc(var(--u)*.6);font:700 calc(var(--u)*.85)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g4);direction:ltr}
+.lbl:before{content:"";width:3px;height:1.2em;background:var(--amber)}
+.fk{position:absolute;bottom:calc(var(--u)*.35);left:calc(var(--u)*.7);font:500 calc(var(--u)*.7) var(--mono);letter-spacing:.14em;color:rgba(11,11,12,.35);direction:ltr}
+.wrap{position:relative;z-index:1;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:calc(var(--u)*.9)}
 
-/* header: gold band */
-.head{background:var(--gold);box-shadow:0 6px 24px rgba(168,122,0,.35),inset 0 -2px 0 rgba(110,79,0,.35);display:flex;align-items:center;justify-content:space-between;padding:clamp(6px,1.2vh,12px) clamp(12px,2.5vw,40px)}
-.brand{display:flex;align-items:center}
-.brand img{width:clamp(56px,5.6vw,100px);height:auto;border-radius:50%;margin-left:clamp(10px,1vw,18px);box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.35)}
-.brand b{display:block;font:700 clamp(28px,3vw,54px)/1 Oswald,sans-serif;letter-spacing:3px;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.6);direction:ltr;text-align:right}
-.brand span{display:block;font:800 clamp(13px,1.15vw,20px)/1.5 Vazirmatn;color:#3a2a00}
-.brand em{font:500 clamp(11px,.85vw,15px) Oswald,sans-serif;letter-spacing:3px;color:#5a4100;font-style:normal}
-.side{display:flex;align-items:center}
-.badge{border:0;cursor:pointer;background:#fff;color:var(--ink);font:900 clamp(14px,1.3vw,22px) Vazirmatn;padding:4px 16px;margin-right:clamp(8px,1vw,16px);border-radius:999px;display:flex;align-items:center;box-shadow:0 3px 10px rgba(110,79,0,.35)}
-.badge i{width:12px;height:12px;border-radius:50%;background:var(--down);margin-left:8px;animation:blink 1s steps(2) infinite}
-.badge.err{background:#d9d4c4}.badge.err i{background:#777;animation:none}
-@keyframes blink{50%{opacity:.15}}
-.clock{background:var(--ink);color:var(--g2);border-radius:12px;padding:4px clamp(10px,1.2vw,20px);text-align:center;line-height:1.15;box-shadow:0 3px 10px rgba(0,0,0,.3)}
-.clock b{display:block;font:700 clamp(18px,1.9vw,34px) "Roboto Mono",monospace}
-.clock span{font-size:clamp(10px,.8vw,14px);color:#f3e3b0}
+/* header: black bar */
+.head{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--u)*.6) calc(var(--u)*2);background:var(--ink);border-bottom:2px solid var(--amber);box-shadow:0 calc(var(--u)*.5) 0 rgba(11,11,12,.25)}
+.brand{display:flex;align-items:center;gap:calc(var(--u)*1)}
+.brand img{width:calc(var(--u)*5.2);border-radius:50%;box-shadow:0 0 0 1px var(--g3)}
+.brand b{display:block;font:700 calc(var(--u)*2.7)/1 Oswald,sans-serif;letter-spacing:.14em;direction:ltr;text-align:right}
+.brand span{display:block;font:800 calc(var(--u)*1.05)/1.5 Vazirmatn;color:var(--g2)}
+.brand em{font:600 calc(var(--u)*.78) var(--mono);letter-spacing:.24em;font-style:normal;color:#8d8670;direction:ltr;display:block;text-align:right}
+.hs{display:flex;align-items:center;gap:calc(var(--u)*1.2);direction:ltr}
+.live{cursor:pointer;display:inline-flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1);border:1px solid #00e676;color:#00e676;font:700 calc(var(--u)*.95) var(--mono);letter-spacing:.16em;background:rgba(0,230,118,.06)}
+.live i{width:calc(var(--u)*.55);height:calc(var(--u)*.55);background:#00e676;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
+.live span{font-family:Vazirmatn;letter-spacing:0}
+.live.err{border-color:#777;color:#999;background:none}.live.err i{background:#777;animation:none}
+.upd{font:500 calc(var(--u)*.8) var(--mono);letter-spacing:.14em;color:#8d8670}
+.upd b{color:var(--g2);margin-left:.4em}
 
-/* USD hero */
-.hero{margin:0 clamp(12px,2.5vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:#fff;border:3px solid var(--g3);box-shadow:0 18px 40px rgba(168,122,0,.25);align-self:start}
-.hlabel{background:var(--gold);padding:10px clamp(14px,2vw,32px);display:flex;flex-direction:column;justify-content:center}
-.hlabel .flags{display:flex;margin-bottom:4px}.hlabel .flags img{width:clamp(36px,3vw,58px);margin-left:8px}
-.hlabel b{font:900 clamp(22px,2.6vw,46px)/1.1 Vazirmatn;color:var(--ink)}
-.hlabel small{font:700 clamp(12px,1vw,17px) Oswald,sans-serif;letter-spacing:2px;color:#4a3500}
-.hcell{padding:clamp(8px,1.5vh,18px) clamp(12px,1.6vw,28px);display:flex;align-items:center;justify-content:space-between}
-.hcell.buy{background:#fffaf0;border-right:2px dashed rgba(226,172,27,.5)}
-.hcell.hit{animation:hit .9s}
-@keyframes hit{30%{background:#fff0b8}}
-.pill{font:900 clamp(18px,2vw,36px)/1.4 Vazirmatn;padding:2px .7em;border-radius:999px;white-space:nowrap;margin-left:12px}
-.sell .pill{background:var(--gold);color:var(--ink);box-shadow:inset 0 -2px 0 rgba(110,79,0,.3)}
-.buy .pill{background:var(--ink);color:var(--g2)}
-.hval{display:flex;flex-direction:column;align-items:flex-end}
-.hnum{font:700 clamp(44px,6vw,118px)/1 Oswald,sans-serif;color:var(--ink);padding:.04em 0}
-.chg{font:700 clamp(12px,1.1vw,20px) "Roboto Mono",monospace;color:#6b5a2a;direction:ltr;white-space:nowrap}
-.solo .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-self:center}
-.solo .hlabel{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center}
-.solo .hlabel b{margin:0 16px}
-.solo .hcell{flex-direction:column;justify-content:center;padding-block:clamp(16px,4vh,50px)}
-.solo .pill{margin:0 0 12px}.solo .hval{align-items:center}
-.solo .hnum{font-size:clamp(60px,10vw,210px)}
+/* main */
+.main{display:grid;grid-template-rows:minmax(0,1.18fr) minmax(0,1fr);gap:calc(var(--u)*.9);padding:0 calc(var(--u)*2)}
+.top{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(0,1fr);gap:calc(var(--u)*.9)}
 
-/* rolling digits */
-.odo{display:inline-flex;direction:ltr;line-height:1;overflow:hidden}
+/* hero */
+.hero{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.hh{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.55) calc(var(--u)*1.2);border-bottom:1px solid var(--line);background:var(--ink);color:#fff}
+.hh .flags{display:flex;gap:5px}.hh .flags img{width:calc(var(--u)*2.4)}
+.hh b{font:900 calc(var(--u)*1.6)/1.1 Vazirmatn;color:#fff}
+.hh small{font:700 calc(var(--u)*.85) var(--mono);letter-spacing:.18em;color:var(--amber)}
+.hh .upd{margin-right:auto;font:500 calc(var(--u)*.8) Vazirmatn;letter-spacing:0;color:#bdb59a}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.q{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.55);padding:calc(var(--u)*.6) calc(var(--u)*1.2)}
+.q+.q{border-right:1px solid var(--line)}
+.q.buy{background:var(--cell)}
+.ql{display:flex;align-items:center;gap:calc(var(--u)*.7)}
+.pill{font:900 calc(var(--u)*1.35)/1.4 Vazirmatn;padding:0 calc(var(--u)*1)}
+.sell .pill{background:var(--ink);color:var(--g2)}
+.buy .pill{background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ql small{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.24em;color:var(--muted)}
+.big{font:700 calc(var(--u)*7.4)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);padding:.03em 0}
+.chips{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:.45em;font:700 calc(var(--u)*.95)/1.7 var(--mono);padding:0 calc(var(--u)*.7);background:#fff;border:1px solid var(--hair);direction:ltr;white-space:nowrap}
+.chip em{font:700 calc(var(--u)*.82) Vazirmatn;font-style:normal;color:var(--muted)}
+.chip.up{background:rgba(0,168,90,.08);border-color:rgba(0,168,90,.55);border-left:3px solid var(--up)}
+.chip.down{background:rgba(229,38,60,.07);border-color:rgba(229,38,60,.55);border-left:3px solid var(--down)}
+.ar{display:inline-block}
+.ar.up{animation:bup 1s ease-in-out infinite}.ar.down{animation:bdn 1s ease-in-out infinite}
+@keyframes bup{50%{transform:translateY(-3px)}}@keyframes bdn{50%{transform:translateY(3px)}}
+.q:after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,176,0,.28),transparent);transform:translate3d(-150%,0,0);pointer-events:none}
+.q.hit:after{animation:sweep 1.2s ease-out}
+.q.hit.up{animation:gup 1.6s}.q.hit.down{animation:gdn 1.6s}
+@keyframes sweep{to{transform:translate3d(420%,0,0)}}
+@keyframes gup{0%,30%{box-shadow:inset 0 0 0 3px var(--up),inset 0 0 calc(var(--u)*4) rgba(0,168,90,.25)}}
+@keyframes gdn{0%,30%{box-shadow:inset 0 0 0 3px var(--down),inset 0 0 calc(var(--u)*4) rgba(229,38,60,.22)}}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:calc(var(--u)*.45) calc(var(--u)*.9)}
+.stats div+div{border-right:1px solid var(--hair)}
+.stats small{display:block;font:700 calc(var(--u)*.8)/1.4 Vazirmatn;color:var(--muted)}
+.stats small:before{content:"";display:inline-block;width:3px;height:.9em;background:var(--amber);margin-left:.4em;vertical-align:-.1em}
+.stats b{display:block;font:700 calc(var(--u)*1.35)/1.3 var(--mono)}
+
+/* odometer */
+.odo{display:inline-flex;direction:ltr;line-height:1}
 .odo .d{display:inline-block;height:1em;overflow:hidden}
 .odo .d i{display:flex;flex-direction:column;font-style:normal;transition:transform 1.1s cubic-bezier(.2,.9,.25,1)}
 .odo .d i b{height:1em;line-height:1;display:block;font-weight:inherit;text-align:center}
-.odo .c{display:inline-block;width:.38em;text-align:center}
+.odo .c{display:inline-block;width:.5em;text-align:center;line-height:1}
 
-/* currency tiles */
-.grid{margin:0 clamp(12px,2.5vw,40px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(8px,1vw,14px);grid-auto-rows:1fr}
+/* move log: terminal table */
+.log{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*.6) calc(var(--u)*1);background:var(--ink);color:#fff;font:900 calc(var(--u)*1.15) Vazirmatn}
+.lh small{font:700 calc(var(--u)*.78) var(--mono);letter-spacing:.16em;color:var(--amber)}
+.cols,.list li{display:grid;grid-template-columns:4.5em 5.5em minmax(0,1fr);align-items:center;gap:calc(var(--u)*.6);direction:ltr}
+.cols{padding:calc(var(--u)*.4) calc(var(--u)*1.1);border-bottom:1px solid var(--hair);font:700 calc(var(--u)*.72) var(--mono);letter-spacing:.16em;color:var(--muted)}
+.cols span:last-child{text-align:right}
+.list{margin:0;padding:0 calc(var(--u)*.5);list-style:none;overflow:hidden}
+.list li{padding:calc(var(--u)*.38) calc(var(--u)*.6);font:700 calc(var(--u)*1)/1.35 var(--mono)}
+.list li+li{border-top:1px solid var(--hair)}
+.list li time{color:var(--muted)}
+.list li .p{text-align:right}
+.list li .p small{color:var(--muted);font-size:.8em}
+.list li.new{animation:lin .9s cubic-bezier(.2,.9,.3,1)}
+@keyframes lin{0%{transform:translateX(-30%);opacity:0;background:rgba(255,176,0,.45)}60%{background:rgba(255,176,0,.2)}}
+.list li .m{text-align:center;padding:0 .3em}
+.list li .m.up{background:rgba(0,168,90,.1)}.list li .m.down{background:rgba(229,38,60,.1)}
+
+/* currencies */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.9)}
+.tile{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:rise .6s both}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.th{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*.7);background:var(--ink);border-bottom:2px solid var(--amber)}
+.th img{width:calc(var(--u)*2.1);flex:none}
+.th b{flex:1;font:900 calc(var(--u)*.98)/1.3 Vazirmatn;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.1);padding:calc(var(--u)*.3) calc(var(--u)*.7)}
+.tr div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.tr small{font:800 calc(var(--u)*.82) Vazirmatn;color:var(--muted)}
+.tr .s small{color:var(--g4)}
+.tr b{font:700 calc(var(--u)*1.4)/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+.tr b.long{font-size:calc(var(--u)*1.02)}
+.tf{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;padding:0 calc(var(--u)*.7) calc(var(--u)*.45)}
+.tf .code{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.12em;color:var(--g4)}
+.tf .code:before{content:"";display:inline-block;width:3px;height:.9em;background:var(--amber);margin-right:.4em;vertical-align:-.1em}
+.tf .chip{font-size:calc(var(--u)*.78);line-height:1.5;padding:0 calc(var(--u)*.4);overflow:hidden}
+.tf .code{flex:none}
+.tile.up{animation:fup 1.5s}.tile.down{animation:fdn 1.5s}
+@keyframes fup{0%,25%{box-shadow:0 0 0 3px var(--up),var(--shadow)}}
+@keyframes fdn{0%,25%{box-shadow:0 0 0 3px var(--down),var(--shadow)}}
+
+/* info bar with clock, like a news channel */
+.info{display:flex;margin:0 calc(var(--u)*2);height:calc(var(--u)*3.4);background:var(--ink);border:1px solid var(--ink);box-shadow:var(--shadow);color:#fff}
+.tag{display:flex;align-items:center;padding:0 calc(var(--u)*1.3);background:var(--gold);color:var(--ink);font:900 calc(var(--u)*1.3) Vazirmatn;white-space:nowrap}
+.tag.up{background:#00a85a;color:#fff;animation:tag .5s steps(2) 6}
+.tag.down{background:#e5263c;color:#fff;animation:tag .5s steps(2) 6}
+@keyframes tag{50%{filter:brightness(1.45)}}
+.clock{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 calc(var(--u)*1.1);border-left:1px solid #2a2a2a;line-height:1.05;direction:ltr}
+.clock b{font:700 calc(var(--u)*1.55) var(--mono);color:var(--g2)}
+.clock span{font:600 calc(var(--u)*.68) var(--mono);letter-spacing:.16em;color:#9c9478}
+.msg{flex:1;display:flex;align-items:center;padding:0 calc(var(--u)*1.3);font:800 calc(var(--u)*1.35) Vazirmatn;overflow:hidden;white-space:nowrap}
+.msg span{display:flex;align-items:center;gap:calc(var(--u)*.7);animation:msgin .6s cubic-bezier(.2,.9,.3,1)}
+.msg img{width:calc(var(--u)*2)}
+@keyframes msgin{from{transform:translateY(110%);opacity:0}}
+.crawl{background:var(--gold);border-top:1px solid var(--ink);overflow:hidden;white-space:nowrap;direction:ltr;height:calc(var(--u)*2.9);display:flex;align-items:center}
+.crawl div{display:inline-block;will-change:transform;animation:crawl 90s linear infinite;font:800 calc(var(--u)*1.25) Vazirmatn;color:var(--ink)}
+.crawl span{margin:0 calc(var(--u)*1.2)}
+.crawl img{display:inline-block;width:1.5em;margin:0 .5em;vertical-align:-.25em;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.crawl b{margin:0 .2em;font-family:var(--mono)}
+.crawl em{color:var(--ink);font-style:normal;opacity:.55}
+@keyframes crawl{to{transform:translate3d(-50%,0,0)}}
+
+@media(max-width:760px){
+  :root{--u:7px;--shadow:3px 3px 0 rgba(11,11,12,.88)}
+  .wrap{height:auto;min-height:100vh}
+  .brand em,.brand span,.hs .upd{display:none}
+  .top,.main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .hb{grid-template-columns:minmax(0,1fr)}.q+.q{border-right:0;border-top:1px solid var(--line)}
+  .big{font-size:52px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .list{max-height:260px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+  .tr b{font-size:18px}.tr b.long{font-size:14px}
+  .th b{font-size:14px}.th img{width:28px}.tr small,.tf .code{font-size:12px}.tf .chip{font-size:11px}
+  .chip{font-size:12px}.pill{font-size:16px}.ql small{font-size:11px}
+  .stats small{font-size:11px}.stats b{font-size:15px}.list li{font-size:13px}.cols{font-size:10px}.lh{font-size:15px}.lh small{font-size:10px}
+  .hh b{font-size:17px}.hh small,.hh .upd{display:none}.hh .flags img{width:26px}
+  .info{height:auto;min-height:52px;flex-wrap:wrap}.tag{font-size:15px}.clock b{font-size:16px}.clock span{font-size:9px}.msg{white-space:normal;font-size:14px;padding:6px 10px;flex-basis:100%;border-top:1px solid #2a2a2a}
+  .crawl div{font-size:14px}.crawl{height:34px}
+}
+
+/* only the dollar when the site sends no other currency */
+.solo .main{grid-template-rows:minmax(0,1fr)}
+.solo .top{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
 .solo .grid{display:none}
-.tile{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(168,122,0,.15);display:flex;flex-direction:column;animation:rise .6s both}
-@keyframes rise{from{transform:translateY(16px);opacity:0}}
-.th{background:var(--gold);display:flex;align-items:center;padding:clamp(5px,.8vh,9px) clamp(10px,1vw,14px)}
-.th img{width:clamp(34px,2.7vw,50px);flex:none;margin-left:10px}
-.th b{flex:1;font:900 clamp(15px,1.3vw,24px)/1.25 Vazirmatn;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.th span{font:700 clamp(12px,.95vw,17px) Oswald,sans-serif;letter-spacing:1px;background:var(--ink);color:var(--g2);border-radius:6px;padding:0 7px;margin-right:6px}
-.rows{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(4px,.8vh,10px) clamp(10px,1vw,14px)}
-.row{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;border-radius:8px}
-.row+.row{margin-top:4px}
-.row.s{background:#fff6d6}.row.b{background:#f7f5ef}
-.row small{font:800 clamp(12px,1vw,18px) Vazirmatn;white-space:nowrap;margin-left:8px}
-.row.s small{color:#9a6c00}.row.b small{color:#55503f}
-.row b{font:700 clamp(17px,1.9vw,38px)/1.25 "Roboto Mono",monospace;white-space:nowrap;color:var(--ink)}
-.row b.long{font-size:clamp(14px,1.35vw,27px)}
-.tile.up{animation:fup 1.4s}.tile.down{animation:fdn 1.4s}
-@keyframes fup{0%{box-shadow:0 0 0 3px var(--up),0 0 24px rgba(12,159,92,.5)}}
-@keyframes fdn{0%{box-shadow:0 0 0 3px var(--down),0 0 24px rgba(224,40,58,.5)}}
-.ar{font-size:.6em;margin-inline-start:3px}
+.solo .big{font-size:calc(var(--u)*10)}
 
-/* info + crawl */
-.info{display:flex;margin:0 clamp(12px,2.5vw,40px);height:clamp(46px,6.3vh,70px);background:#fff;border:2px solid var(--g3);border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(168,122,0,.15)}
-.tag{background:var(--ink);color:var(--g2);font:900 clamp(15px,1.4vw,24px) Vazirmatn;padding:0 clamp(12px,1.6vw,24px);display:flex;align-items:center;white-space:nowrap}
-.tag.alert{background:var(--down);color:#fff;animation:blink .5s steps(2) 6}
-.msg{flex:1;display:flex;align-items:center;padding:0 clamp(12px,1.6vw,24px);font:800 clamp(14px,1.6vw,28px) Vazirmatn;overflow:hidden;white-space:nowrap}
-.msg span{display:flex;align-items:center;animation:msgin .6s cubic-bezier(.2,.9,.3,1)}
-.msg img{width:1.5em;margin-left:10px}
-@keyframes msgin{from{transform:translateY(110%)}}
-.crawl{background:var(--gold);border-top:2px solid #fff;overflow:hidden;white-space:nowrap;direction:ltr;height:clamp(42px,5.6vh,60px);display:flex;align-items:center;box-shadow:0 -6px 18px rgba(168,122,0,.25)}
-.crawl div{display:inline-block;will-change:transform;transform:translate3d(0,0,0);animation:crawl 90s linear infinite;font:800 clamp(15px,1.5vw,26px) Vazirmatn;color:var(--ink)}
-.crawl span{margin:0 22px}
-.crawl span b{margin:0 .25em}
-.crawl img{display:inline-block;width:1.5em;margin:0 10px;vertical-align:-.25em}
-.crawl em{color:#fff;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.3)}
-@keyframes crawl{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-
-/* admin panel */
-.admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(40,28,0,.55);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
+/* price editor (opens from LIVE) */
+.admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,11,12,.72);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
 .admin.open{display:flex}
-.panel{width:100%;max-width:760px;border-radius:18px;overflow:hidden;background:#fffdf6;border:3px solid var(--g3);box-shadow:0 30px 60px rgba(0,0,0,.35);animation:rise .4s both}
-.phead{background:var(--gold);display:flex;align-items:center;padding:10px 18px}
-.phead b{font:700 26px/1.2 Oswald,sans-serif;letter-spacing:2px;margin-left:14px}
-.phead h2{margin:0;font:900 22px Vazirmatn}
+.apanel{width:100%;max-width:760px;background:var(--paper);border:1px solid var(--line);box-shadow:8px 8px 0 rgba(0,0,0,.9);animation:rise .3s both}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--ink);border-bottom:2px solid var(--amber)}
+.phead b{font:700 24px/1.2 Oswald,sans-serif;letter-spacing:.14em}
+.phead h2{margin:0;font:900 20px Vazirmatn;color:#fff}
 .pbody{padding:18px;display:grid;gap:16px}
-.mute{color:#6b5a2a;font-size:14px}
+.mute{color:var(--muted);font-size:14px;margin:0}
 #sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.box h3{margin:0;padding:8px 16px;font:900 22px Vazirmatn;display:flex;justify-content:space-between;align-items:center}
-.box h3 small{font:700 12px Oswald,sans-serif;letter-spacing:2px;opacity:.8}
-.box.sell h3{background:var(--gold);color:var(--ink)}
-.box.buy h3{background:var(--ink);color:var(--g2)}
-.box.spread h3{background:#fff3c4;color:var(--ink);border-bottom:1px solid var(--line)}
+.box{border:1px solid var(--line);background:#fff;box-shadow:4px 4px 0 rgba(11,11,12,.85)}
+.box h3{margin:0;padding:8px 14px;font:900 20px Vazirmatn;display:flex;justify-content:space-between;align-items:center}
+.box h3 small{font:700 11px var(--mono);letter-spacing:.18em}
+.box.sell h3{background:var(--ink);color:var(--g2);border-bottom:2px solid var(--amber)}
+.box.buy h3{background:var(--gold);color:var(--ink);border-bottom:1px solid var(--ink)}
+.box.spread h3{background:var(--cell);color:var(--ink);border-bottom:1px solid var(--line)}
 .sbody{padding:14px;display:grid;gap:12px}
-.final{font:700 56px/1 Oswald,sans-serif;text-align:center;color:var(--ink)}
+.final{font:700 46px/1 var(--mono);text-align:center;color:var(--ink)}
 .final.up{color:var(--up)}.final.down{color:var(--down)}
 .spread .sbody{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center}
 .spread .final{color:var(--g4)}
-.note{font-size:13px;text-align:center;color:#6b5a2a}
-.note.on{color:var(--down);font-weight:700}
-.raw{text-align:center;color:#6b5a2a;font-size:14px}
+.snote{font-size:13px;text-align:center;color:var(--muted)}
+.snote.on{color:var(--down);font-weight:700}
+.raw{text-align:center;color:var(--muted);font-size:14px}
 .raw b{color:var(--ink)}
-.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.chip{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 0;font:700 15px "Roboto Mono",monospace;cursor:pointer;min-height:44px}
-.chip[aria-pressed=true]{background:var(--gold);border-color:var(--g4)}
+.alb{font-size:13px;color:var(--muted);margin-bottom:-6px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opt{background:#fff;color:var(--ink);border:1px solid var(--line);padding:8px 0;font:700 15px var(--mono);cursor:pointer;min-height:44px}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--g2)}
 .step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
-.step button{height:48px;border-radius:8px;border:1px solid var(--line);background:#fff6d6;color:var(--ink);font-size:24px;cursor:pointer}
-.step input{height:48px;width:100%;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 20px "Roboto Mono",monospace;text-align:center}
-.lbl{font-size:13px;color:#6b5a2a;margin-bottom:-6px}
+.step button{height:48px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font-size:24px;cursor:pointer}
+.step input{height:48px;width:100%;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:700 20px var(--mono);text-align:center}
 .actions{display:flex}
-.actions button{flex:1;min-height:52px;border-radius:10px;font:900 18px Vazirmatn;cursor:pointer;border:1px solid var(--line)}
+.actions button{flex:1;min-height:52px;font:900 18px Vazirmatn;cursor:pointer;border:1px solid var(--line)}
 .actions button+button{margin-right:10px}
-.save{background:var(--gold);color:var(--ink);border-color:var(--g4)!important}
+.save{background:var(--gold);color:var(--ink);box-shadow:4px 4px 0 rgba(11,11,12,.85)}
 .close{background:#fff;color:var(--ink)}
 #amsg{min-height:1.5em;text-align:center;font-weight:700}
-:focus-visible{outline:3px solid var(--g4);outline-offset:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:760px){#sides,.spread .sbody{grid-template-columns:minmax(0,1fr)}.final{font-size:38px}}
 
-@media(min-width:761px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-/* shorter screens (many TVs run their browser at 1280x720) */
-@media(min-width:761px) and (max-height:900px){
-  .hnum{font-size:min(6vw,10vh)}
-  .solo .hnum{font-size:min(10vw,22vh)}
-  .hcell{padding-top:4px;padding-bottom:4px}.hlabel{padding-top:5px;padding-bottom:5px}
-  .hlabel .flags img{width:min(3vw,5vh)}
-  .th{padding-top:.5vh;padding-bottom:.5vh}.th img{width:min(2.7vw,4.6vh)}
-  .th b{font-size:min(1.3vw,2.5vh)}
-  .row b{font-size:min(1.85vw,3.3vh)}.row b.long{font-size:min(1.35vw,2.5vh)}
-  .row small{font-size:min(1vw,1.9vh)}
-  .row{padding:0 10px}.rows{padding-top:.6vh;padding-bottom:.6vh}.row+.row{margin-top:.5vh}
-  .chg{font-size:min(1.1vw,2vh)}
-  .info{height:6vh}.crawl{height:5vh}
-  .wrap{gap:1.1vh}.grid{gap:1.1vh 1vw}
-  .brand img{width:min(5.6vw,9vh)}.brand b{font-size:min(3vw,5vh)}
-  .head{padding-top:.8vh;padding-bottom:.8vh}
-}
-@media(max-width:760px){
-  .hero,.solo .hero{grid-template-columns:minmax(0,1fr)}
-  .hlabel{flex-direction:row;align-items:center;flex-wrap:wrap}
-  .hlabel b{margin:0 10px}
-  .hcell.buy{border-right:0;border-top:2px dashed rgba(226,172,27,.5)}
-  .brand em,.brand span,.clock span{display:none}
-  .brand img{width:44px;margin-left:8px}.brand b{font-size:22px;letter-spacing:1px}
-  .clock{padding:2px 8px}.clock b{font-size:15px}
-  .badge{font-size:13px;padding:3px 10px;margin-right:6px}
-  .msg{white-space:normal;font-size:14px}
-  #sides{grid-template-columns:minmax(0,1fr)}
-  .spread .sbody{grid-template-columns:minmax(0,1fr)}
-  .final{font-size:44px}
-}
 /* TV mode (?tv): only the ticker and price changes move */
-.lite .tile,.lite .badge i,.lite .msg span{animation:none!important}
-.lite .bg{background:#fbf3dc}
+.lite .bg{animation:none}.lite .bg:after{display:none}
+.lite .tile,.lite .live i,.lite .msg span,.lite .ar{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -188,38 +233,55 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;color:var(--
 <div class="bg"></div>
 <div class="wrap" id="wrap">
   <header class="head">
-    <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b>FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE</em></div></div>
-    <div class="side"><div class="clock"><b class="n" id="clk"></b><span id="day"></span></div><button class="badge" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">ڕاستەوخۆ</span></button></div>
+    <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
+    <div class="hs"><span class="upd">LAST UPDATE<b id="upd">--:--</b></span><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i>LIVE · <span id="status">ڕاستەوخۆ</span></button></div>
   </header>
 
-  <section class="hero" aria-label="دۆلار بە دینار">
-    <div class="hlabel"><div class="flags" id="hflags"></div><b>دۆلار / دینار</b><small>100 USD · IQD</small></div>
-    <div class="hcell sell" id="sellc"><span class="pill">فرۆشتن</span><div class="hval"><div class="hnum odo" id="sell">—</div><div class="chg" id="sellchg"></div></div></div>
-    <div class="hcell buy" id="buyc"><span class="pill">کڕین</span><div class="hval"><div class="hnum odo" id="buy">—</div><div class="chg" id="buychg"></div></div></div>
-  </section>
+  <main class="main">
+    <div class="top">
+      <section class="panel hero" aria-label="دۆلار بە دینار">
+        <div class="hh"><div class="flags" id="hflags"></div><b>دۆلار / دینار</b><small>USD/IQD · 100$</small><span class="upd">نرخی ١٠٠ دۆلار بە دینار</span></div>
+        <div class="hb">
+          <div class="q sell" id="q-sell"><div class="ql"><span class="pill">فرۆشتن</span><small>SELL</small></div><div class="big odo" id="sell">—</div><div class="chips"><span class="chip" id="sell-day"></span><span class="chip" id="sell-last"></span></div></div>
+          <div class="q buy" id="q-buy"><div class="ql"><span class="pill">کڕین</span><small>BUY</small></div><div class="big odo" id="buy">—</div><div class="chips"><span class="chip" id="buy-day"></span><span class="chip" id="buy-last"></span></div></div>
+        </div>
+        <div class="stats">
+          <div><small>کردنەوەی ئەمڕۆ</small><b class="n" id="st-open">—</b></div>
+          <div><small>بەرزترین</small><b class="n up" id="st-hi">—</b></div>
+          <div><small>نزمترین</small><b class="n down" id="st-lo">—</b></div>
+          <div><small>جیاوازی کڕین و فرۆشتن</small><b class="n" id="st-spread">—</b></div>
+          <div><small>ژمارەی جووڵەکان</small><b class="n" id="st-count">—</b></div>
+        </div>
+      </section>
+      <aside class="panel log" aria-label="جووڵەکانی دۆلار">
+        <div class="lh">جووڵەکانی دۆلار ئەمڕۆ<small>F2 · LOG</small></div>
+        <div class="cols"><span>TIME</span><span>MOVE</span><span>SELL / BUY</span></div>
+        <ol class="list" id="log"></ol>
+      </aside>
+    </div>
+    <section class="grid" id="grid" aria-label="دراوەکانی تر"></section>
+  </main>
 
-  <section class="grid" id="grid" aria-label="دراوەکانی تر"></section>
-
-  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div></div>
+  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div></div>
   <div class="crawl" aria-hidden="true"><div id="tape"></div></div>
 </div>
 
 <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
-  <div class="panel">
-    <div class="phead"><b>FARONEX</b><h2 id="atitle">گۆڕینی نرخی دۆلار</h2></div>
+  <div class="apanel">
+    <div class="phead"><b class="gt">FARONEX</b><h2 id="atitle">گۆڕینی نرخی دۆلار</h2></div>
     <div class="pbody">
-    <p class="mute" style="margin:0">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
+    <p class="mute">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
     <div id="sides"></div>
     <div class="box spread" id="spread">
       <h3>جیاوازی نێوان کڕین و فرۆشتن<small>SPREAD</small></h3>
       <div class="sbody">
         <div>
           <div class="final n" id="spread-final"></div>
-          <div class="note" id="spread-note"></div>
+          <div class="snote" id="spread-note"></div>
         </div>
         <div style="display:grid;gap:10px">
-          <div class="lbl">کەمترین جیاوازی (دینار) · 0 = بێ سنوور</div>
-          <div class="chips" id="spread-chips"></div>
+          <div class="alb">کەمترین جیاوازی (دینار) · 0 = بێ سنوور</div>
+          <div class="opts" id="spread-opts"></div>
           <div class="step">
             <button data-sd="50" aria-label="زیادکردن">+</button>
             <input id="spread-in" dir="ltr" type="number" inputmode="numeric" step="50" min="0" aria-label="کەمترین جیاوازی">
@@ -228,7 +290,7 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;color:var(--
         </div>
       </div>
     </div>
-    <p class="mute" id="amsg" style="margin:0"></p>
+    <p class="mute" id="amsg"></p>
     <div class="actions">
       <button class="save" id="save">پاشەکەوتکردن</button>
       <button class="close" id="close">داخستن</button>
@@ -246,71 +308,85 @@ window.onerror = function (m) { var e = document.getElementById('msg'); if (e) e
 const $ = id => document.getElementById(id);
 const fmt = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US');
 const fmtR = (v, d) => v == null || isNaN(v) ? '—' : d ? v.toFixed(2) : fmt(v);
-const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
+const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtR(Math.abs(v), d);
+const sign = n => sgn(n);
 const cls = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
+const dirOf = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
+const arr = v => '<span class="ar ' + dirOf(v) + '">' + (v > 0 ? '▲' : v < 0 ? '▼' : '■') + '</span>';
 const demo = location.search.indexOf('demo') >= 0 || location.protocol === 'file:';
 if (location.search.indexOf('tv') >= 0) document.documentElement.className += ' lite';
-const MONTHS = ['کانوونی دووەم','شوبات','ئازار','نیسان','ئایار','حوزەیران','تەممووز','ئاب','ئەیلوول','تشرینی یەکەم','تشرینی دووەم','کانوونی یەکەم'];
-const DAYS = ['یەکشەممە','دووشەممە','سێشەممە','چوارشەممە','پێنجشەممە','هەینی','شەممە'];
+
+// one size unit for the whole board: fits any 16:9 screen (old TV browsers have no CSS min())
+function sizeU() { const w = innerWidth, h = innerHeight; document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : Math.min(w, h * 1.78) / 100) + 'px'); }
+sizeU(); addEventListener('resize', sizeU);
 
 // Flag pictures are put in by build-worker.js (public/flags, flag-icons, MIT).
 const FLAGS = /*FLAGS*/{};
 const FLAG_OF = { USD: 'us', IQD: 'iq', EUR: 'eu', GBP: 'gb', TRY: 'tr', IRR: 'ir', JOD: 'jo', SAR: 'sa', AED: 'ae', SEK: 'se', NOK: 'no', DKK: 'dk', CHF: 'ch', CAD: 'ca', AUD: 'au', KWD: 'kw', QAR: 'qa', BHD: 'bh', OMR: 'om', LBP: 'lb', SYP: 'sy', EGP: 'eg', CNY: 'cn', JPY: 'jp', RUB: 'ru' };
-const NAMES = { EUR: 'یورۆ', GBP: 'پاوەندی بەریتانی', TRY: 'لیرەی تورکی', IRR: 'تمەنی ئێرانی', JOD: 'دیناری ئوردنی', SAR: 'ریالی سعودی', AED: 'درهەمی ئیماراتی', SEK: 'کرۆنی سویدی', NOK: 'کرۆنی نەرویجی', DKK: 'کرۆنی دانیمارکی', CHF: 'فرانکی سویسری', CAD: 'دۆلاری کەنەدی', AUD: 'دۆلاری ئوسترالی' };
+const NAMES = { EUR: 'یورۆ', GBP: 'پاوەندی بەریتانی', TRY: 'لیرەی تورکی', IRR: 'تمەنی ئێرانی', JOD: 'دیناری ئوردنی', SAR: 'ریالی سعودی', AED: 'درهەمی ئیمارات', SEK: 'کرۆنی سویدی', NOK: 'کرۆنی نەرویج', DKK: 'کرۆنی دانیمارک', CHF: 'فرانکی سویسری', CAD: 'دۆلاری کەنەدا', AUD: 'دۆلاری ئوسترالیا' };
 const flag = code => { const f = FLAGS[FLAG_OF[code]]; return f ? '<img class="flag" src="' + f + '" alt="">' : ''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const nameOf = r => NAMES[r.code] || r.name || r.code;
 $('hflags').innerHTML = flag('USD') + flag('IQD');
 
 // Erbil time: Iraq is UTC+3 all year (no daylight saving), so this works on any screen's clock setting.
-const erbil = () => new Date(Date.now() + 3 * 3600e3);
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const erbil = t => new Date((t || Date.now()) + 3 * 3600e3);
 const pad = x => (x < 10 ? '0' : '') + x;
-const erbilDay = () => { const d = erbil(); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
-function tick() {
-  const d = erbil();
-  $('clk').textContent = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds());
-  $('day').textContent = 'هەولێر · ' + DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
-}
+const hm = d => pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+const ymd = d => d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+function tick() { const d = erbil(); $('clk').textContent = hm(d); $('day').textContent = pad(d.getUTCDate()) + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
 
-// Today's open / high / low, kept on this screen (resets at midnight Erbil time)
-let day = null;
-try { day = JSON.parse(localStorage.getItem('dinarDay') || 'null'); } catch (e) {}
-function track(sell, buy) {
-  const today = erbilDay();
-  if (!day || day.d !== today) day = { d: today, open: sell, hi: sell, lo: sell };
-  if (day.openBuy == null) day.openBuy = buy;
+// The server keeps today's moves for every screen. This is the same bookkeeping,
+// used for the ?demo preview and if the server sends no "day".
+function record(st, sell, buy, rates) {
+  const d = erbil(), date = ymd(d), t = hm(d);
+  if (!st.day || st.day.date !== date) st.day = { date: date, open: sell, openBuy: buy, hi: sell, lo: sell, moves: [], last: { sell: sell, buy: buy }, rates: {} };
+  const day = st.day;
+  if (sell !== day.last.sell || buy !== day.last.buy) { day.moves.push({ t: t, mv: (sell - day.last.sell) || (buy - day.last.buy), sell: sell, buy: buy }); day.last = { sell: sell, buy: buy }; if (day.moves.length > 60) day.moves.shift(); }
   day.hi = Math.max(day.hi, sell); day.lo = Math.min(day.lo, sell);
-  try { localStorage.setItem('dinarDay', JSON.stringify(day)); } catch (e) {}
+  rates = rates.map(r => {
+    let p = day.rates[r.code];
+    if (!p) p = day.rates[r.code] = { sell: r.sell, last: 0, t: '' };
+    else if (p.sell !== r.sell) { p.last = Math.round((r.sell - p.sell) * 1e4) / 1e4; p.t = t; p.sell = r.sell; }
+    return Object.assign({}, r, { last: p.last, t: p.t });
+  });
+  return { day: day, rates: rates };
 }
+let local = {};
+try { local = JSON.parse(localStorage.getItem('faronexDay') || '{}'); } catch (e) {}
 
-let live = null, prev = null, lastTape = '', gridKey = '', prevRates = {};
-
-const DEMO_RATES = [['EUR','یورو',106.40,106.85],['GBP','پاوەند',126.30,127.25],['TRY','لیرە',5200,5100],['IRR','تمەن',29000000,27400000],['JOD','ئوردنی',70,68],['SAR','ریال',376,368],['AED','ئیماراتی',368,358],['SEK','سویدی',84,90.5],['NOK','نەرویجی',84,90],['DKK','دانیمارکی',125,139],['CHF','فرانک',113.75,115],['CAD','کەنەدی',67,68.5],['AUD','استرالي',61,64.75]]
+const DEMO_RATES = [['EUR','یورو',106.40,106.85],['GBP','پاوەند',126.25,127.15],['TRY','لیرە',5200,5100],['IRR','تمەن',29000000,27400000],['JOD','ئوردنی',70,68],['SAR','ریال',376,368],['AED','ئیماراتی',368,358],['SEK','سویدی',84,90.5],['NOK','نەرویجی',84,90],['DKK','دانیمارکی',125,139],['CHF','فرانک',113.75,115],['CAD','کەنەدی',67,68.5],['AUD','استرالي',61,64.75]]
   .map(a => ({ code: a[0], name: a[1], buy: a[2], sell: a[3] }));
+let demoBase = 168350;
 function demoData() {
-  const base = live ? live.rawSell : 168500, mv = Math.random() < .5 ? Math.round((Math.random() - .5) * 4) * 50 : 0;
+  if (Math.random() < .4) demoBase += (Math.random() < .55 ? 1 : -1) * (Math.random() < .7 ? 50 : 100);
   const a = live ? { sellAdj: live.sellAdj, buyAdj: live.buyAdj, minSpread: live.minSpread || 0 } : { sellAdj: 0, buyAdj: 0, minSpread: 0 };
   const r = DEMO_RATES[Math.floor(Math.random() * DEMO_RATES.length)], u = r.sell > 1e6 ? 100000 : r.sell > 1000 ? 50 : .25, m = Math.random() < .5 ? u : -u;
   r.sell += m; r.buy += m;
-  return Object.assign({ status: 'ok', t: Date.now(), rawSell: base + mv, rawBuy: base + mv - 50, rates: DEMO_RATES.map(x => Object.assign({}, x)) }, a, applyRule(base + mv, base + mv - 50, a));
+  const f = applyRule(demoBase, demoBase - 50, a);
+  return Object.assign({ status: 'ok', t: Date.now(), rawSell: demoBase, rawBuy: demoBase - 50, rates: DEMO_RATES.map(x => Object.assign({}, x)) }, a, f);
 }
+
+let live = null, prev = null, lastTape = '', gridKey = '', seenMoves = -1, seenRates = {}, holdUntil = 0;
 
 async function load() {
   let d;
   try { d = demo ? demoData() : await (await fetch('/api/price', { cache: 'no-store' })).json(); }
   catch (e) { d = { status: 'error' }; }
   const ok = d.status === 'ok';
-  $('badge').className = 'badge' + (ok ? '' : ' err');
+  $('badge').className = 'live' + (ok ? '' : ' err');
   $('status').textContent = ok ? 'ڕاستەوخۆ' : 'پچڕاوە';
-  if (!ok) { setMsg('ئاگاداری', 'پەیوەندی پچڕاوە، دووبارە هەوڵ دەدرێتەوە…', true); return; }
+  if (!ok) { setMsg('', 'پەیوەندی پچڕاوە، دووبارە هەوڵ دەدرێتەوە…'); return; }
+  if (!d.day) { const r = record(local, d.sell, d.buy, d.rates || []); d.day = r.day; d.rates = r.rates; try { localStorage.setItem('faronexDay', JSON.stringify(local)); } catch (e) {} }
   const first = !live;
-  live = d; track(d.sell, d.buy);
+  live = d;
   render();
   if (first) rotate();
   if (!$('admin').classList.contains('open')) drawAdmin();
 }
 
-// rolling digits like a news channel counter
+// rolling digits
 function odo(el, val) {
   const s = fmt(val);
   if (el.getAttribute('data-len') != s.length) {
@@ -319,56 +395,39 @@ function odo(el, val) {
   }
   s.split('').forEach((ch, k) => { if (ch !== ',') el.children[k].firstChild.style.transform = 'translateY(' + (-ch) + 'em)'; });
 }
-const flash = el => { el.classList.remove('hit', 'up', 'down'); void el.offsetWidth; };
-
-// other currencies, exactly as the source lists them
-function others() { return (live.rates || []).filter(r => r.code && r.code !== 'IQD' && r.sell > 0 && r.buy > 0); }
-function renderGrid() {
-  const list = others();
-  $('wrap').className = 'wrap' + (list.length ? '' : ' solo');
-  const key = list.map(r => r.code).join();
-  if (key !== gridKey) {
-    gridKey = key;
-    $('grid').innerHTML = list.map((r, i) => `
-      <article class="tile" id="t-${esc(r.code)}" style="animation-delay:${i * 40}ms">
-        <div class="th">${flag(r.code)}<b>${esc(nameOf(r))}</b><span>${esc(r.code)}</span></div>
-        <div class="rows">
-          <div class="row s"><small>فرۆشتن</small><b class="n" id="s-${esc(r.code)}"></b></div>
-          <div class="row b"><small>کڕین</small><b class="n" id="b-${esc(r.code)}"></b></div>
-        </div>
-      </article>`).join('');
-  }
-  list.forEach(r => {
-    r.d = Math.round(r.sell) !== r.sell || Math.round(r.buy) !== r.buy;
-    const p = prevRates[r.code], mv = p ? r.sell - p.sell : 0, dir = cls(mv);
-    const long = fmtR(r.sell, r.d).length > 8, c = 'n' + (long ? ' long' : '');
-    $('s-' + r.code).innerHTML = fmtR(r.sell, r.d) + (dir ? '<span class="ar ' + dir + '">' + (mv > 0 ? '▲' : '▼') + '</span>' : '');
-    $('b-' + r.code).textContent = fmtR(r.buy, r.d);
-    $('s-' + r.code).className = c; $('b-' + r.code).className = c;
-    if (dir) {
-      const t = $('t-' + r.code); flash(t); t.classList.add(dir);
-      if (holdUntil < Date.now()) { setMsg('گۆڕانی نرخ', nameOf(r) + ' ' + (mv > 0 ? 'بەرز بووەوە' : 'دابەزی') + ' · فرۆشتن ' + fmtR(r.sell, r.d) + ' · کڕین ' + fmtR(r.buy, r.d), true, r.code); holdUntil = Date.now() + 6000; }
-    }
-    prevRates[r.code] = { sell: r.sell };
-  });
-  return list;
-}
+const replay = (el, a, b) => { el.classList.remove('hit', 'up', 'down'); void el.offsetWidth; el.classList.add(a); if (b) el.classList.add(b); };
+const others = () => (live.rates || []).filter(r => r.code && r.code !== 'IQD' && r.sell > 0 && r.buy > 0);
 
 function render() {
-  const c = live, dSell = c.sell - day.open, dBuy = c.buy - day.openBuy;
+  const c = live, day = c.day, moves = day.moves || [], last = moves[moves.length - 1];
+  $('upd').textContent = hm(erbil(c.t));
   odo($('sell'), c.sell); odo($('buy'), c.buy);
-  for (const [k, d] of [['sell', dSell], ['buy', dBuy]])
-    $(k + 'chg').innerHTML = '<span class="' + cls(d) + '">' + (d > 0 ? '▲' : d < 0 ? '▼' : '■') + ' ' + sign(d) + '  (' + (d / day.open * 100).toFixed(2) + '%)</span>';
-  if (prev && prev.sell !== c.sell) {
-    const mv = c.sell - prev.sell;
-    for (const k of ['sell', 'buy']) { const el = $(k + 'c'); flash(el); el.classList.add('hit'); }
-    setMsg('گۆڕانی نرخ', 'نرخی دۆلار ' + (mv > 0 ? 'بەرز بووەوە ' : 'دابەزی ') + fmt(Math.abs(mv)) + ' دینار · فرۆشتن ' + fmt(c.sell) + ' · کڕین ' + fmt(c.buy), true, 'USD');
+  const ds = c.sell - day.open, db = c.buy - day.openBuy, pct = v => (v / day.open * 100).toFixed(2) + '%';
+  $('sell-day').className = 'chip ' + dirOf(ds); $('sell-day').innerHTML = '<em>ئەمڕۆ</em>' + arr(ds) + ' ' + sign(ds) + ' (' + pct(ds) + ')';
+  $('buy-day').className = 'chip ' + dirOf(db); $('buy-day').innerHTML = '<em>ئەمڕۆ</em>' + arr(db) + ' ' + sign(db) + ' (' + pct(db) + ')';
+  for (const k of ['sell', 'buy']) {
+    const el = $(k + '-last');
+    el.className = 'chip ' + (last ? dirOf(last.mv) : 'flat');
+    el.innerHTML = last ? '<em>دوایین جووڵە</em>' + arr(last.mv) + ' ' + sign(last.mv) + ' · ' + last.t : '<em>هێشتا جووڵە نییە</em>';
+  }
+  $('st-open').textContent = fmt(day.open); $('st-hi').textContent = fmt(day.hi); $('st-lo').textContent = fmt(day.lo);
+  $('st-spread').textContent = fmt(c.sell - c.buy); $('st-count').textContent = moves.length;
+  const fresh = seenMoves >= 0 && moves.length !== seenMoves && last;
+  $('log').innerHTML = moves.length ? moves.slice(-8).reverse().map((m, i) =>
+    '<li class="' + (fresh && i === 0 ? 'new' : '') + '"><time>' + m.t + '</time><span class="m ' + dirOf(m.mv) + '">' + (m.mv > 0 ? '▲' : '▼') + ' ' + fmt(Math.abs(m.mv)) + '</span><span class="p">' + fmt(m.sell) + ' <small>/ ' + fmt(m.buy) + '</small></span></li>').join('')
+    : '<li><time>' + hm(erbil()) + '</time><span class="m">—</span><span class="p">' + fmt(c.sell) + ' <small>/ ' + fmt(c.buy) + '</small></span></li>';
+  seenMoves = moves.length;
+  if (prev && (prev.sell !== c.sell || prev.buy !== c.buy)) {
+    const mv = (c.sell - prev.sell) || (c.buy - prev.buy);
+    for (const k of ['sell', 'buy']) replay($('q-' + k), 'hit', dirOf(mv));
+    setMsg(dirOf(mv), 'دۆلار ' + (mv > 0 ? 'بەرز بووەوە ' : 'دابەزی ') + fmt(Math.abs(mv)) + ' دینار · فرۆشتن ' + fmt(c.sell) + ' · کڕین ' + fmt(c.buy), 'USD');
     holdUntil = Date.now() + 8000;
   }
   prev = { sell: c.sell, buy: c.buy };
   const list = renderGrid();
-  const items = ['<span>' + flag('USD') + 'دۆلار / دینار <b class="n">' + fmt(c.sell) + '</b> / <b class="n">' + fmt(c.buy) + '</b>' + (dSell ? ' <b class="n ' + cls(dSell) + '">' + (dSell > 0 ? '▲ ' : '▼ ') + sign(dSell) + '</b>' : '') + '</span>']
-    .concat(list.map(r => '<span>' + flag(r.code) + esc(nameOf(r)) + ' <b class="n">' + fmtR(r.sell, r.d) + '</b> / <b class="n">' + fmtR(r.buy, r.d) + '</b></span>'));
+  const dS = c.sell - day.open;
+  const items = ['<span>' + flag('USD') + 'دۆلار / دینار <b class="n">' + fmt(c.sell) + '</b>/<b class="n">' + fmt(c.buy) + '</b> <b class="n ' + cls(dS) + '">' + (dS > 0 ? '▲' : dS < 0 ? '▼' : '■') + ' ' + sign(dS) + '</b></span>']
+    .concat(list.map(r => '<span>' + flag(r.code) + esc(nameOf(r)) + ' <b class="n">' + fmtR(r.sell, r.d) + '</b>/<b class="n">' + fmtR(r.buy, r.d) + '</b></span>'));
   if (!list.length) items.push('<span>بەرزترینی ئەمڕۆ <b class="n">' + fmt(day.hi) + '</b></span>', '<span>نزمترینی ئەمڕۆ <b class="n">' + fmt(day.lo) + '</b></span>');
   const one = items.join('<em>◆</em>') + '<em>◆</em>';
   // identical halves -> the loop at -50% is seamless; only touch it when the text changes
@@ -379,26 +438,58 @@ function render() {
   }
 }
 
+function renderGrid() {
+  const list = others();
+  $('wrap').className = 'wrap' + (list.length ? '' : ' solo');
+  const key = list.map(r => r.code).join();
+  if (key !== gridKey) {
+    gridKey = key;
+    $('grid').innerHTML = list.map((r, i) =>
+      '<article class="panel tile" id="t-' + esc(r.code) + '" style="animation-delay:' + i * 40 + 'ms">' +
+      '<div class="th">' + flag(r.code) + '<b>' + esc(nameOf(r)) + '</b></div>' +
+      '<div class="tr"><div class="s"><small>فرۆشتن</small><b class="n" id="s-' + esc(r.code) + '"></b></div><div><small>کڕین</small><b class="n" id="b-' + esc(r.code) + '"></b></div></div>' +
+      '<div class="tf"><span class="code">' + esc(r.code) + '</span><span class="chip" id="c-' + esc(r.code) + '"></span></div></article>').join('');
+  }
+  list.forEach(r => {
+    r.d = Math.round(r.sell) !== r.sell || Math.round(r.buy) !== r.buy;
+    const long = fmtR(r.sell, r.d).length > 8 ? ' long' : '', last = r.last || 0;
+    $('s-' + r.code).textContent = fmtR(r.sell, r.d); $('s-' + r.code).className = 'n' + long;
+    $('b-' + r.code).textContent = fmtR(r.buy, r.d); $('b-' + r.code).className = 'n' + long;
+    const c = $('c-' + r.code), txt = sgn(last, r.d);
+    c.className = 'chip ' + dirOf(last);
+    c.innerHTML = last ? arr(last) + ' ' + txt + (r.t && txt.length < 7 ? ' · ' + r.t : '') : '<em>بێ گۆڕان</em>';
+    const seen = seenRates[r.code];
+    if (seen != null && seen !== r.sell) {
+      const mv = r.sell - seen;
+      replay($('t-' + r.code), dirOf(mv));
+      if (holdUntil < Date.now()) { setMsg(dirOf(mv), nameOf(r) + ' ' + (mv > 0 ? 'بەرز بووەوە' : 'دابەزی') + ' · فرۆشتن ' + fmtR(r.sell, r.d) + ' · کڕین ' + fmtR(r.buy, r.d), r.code); holdUntil = Date.now() + 6000; }
+    }
+    seenRates[r.code] = r.sell;
+  });
+  return list;
+}
+
 // info bar: rotates facts and currencies, interrupted by price changes
-let infoI = 0, holdUntil = 0;
-function setMsg(tag, text, alert, code) {
-  $('tag').textContent = tag; $('tag').className = 'tag' + (alert ? ' alert' : '');
+let infoI = 0;
+function setMsg(kind, text, code) {
+  $('tag').className = 'tag' + (kind === 'up' || kind === 'down' ? ' ' + kind : '');
+  $('tag').textContent = kind === 'up' ? '▲ بەرزبوونەوە' : kind === 'down' ? '▼ دابەزین' : kind === '' ? 'ئاگاداری' : 'زانیاری';
   const sp = document.createElement('span'); sp.innerHTML = code ? flag(code) : ''; sp.appendChild(document.createTextNode(text));
   $('msg').innerHTML = ''; $('msg').appendChild(sp);
 }
 function rotate() {
   if (!live || holdUntil > Date.now()) return;
+  const day = live.day;
   const facts = [
-    ['بەرزترین نرخی دۆلار ئەمڕۆ: ' + fmt(day.hi) + ' دینار', 'USD'],
-    ['نزمترین نرخی دۆلار ئەمڕۆ: ' + fmt(day.lo) + ' دینار', 'USD'],
+    ['بەرزترین نرخی دۆلار ئەمڕۆ: ' + fmt(day.hi) + ' · نزمترین: ' + fmt(day.lo), 'USD'],
     ['نرخی ١ دۆلار: ' + fmt(live.sell / 100) + ' دینار', 'USD'],
+    ['نرخەکان هەر ٣٠ چرکە جارێک ڕاستەوخۆ نوێ دەبنەوە'],
   ].concat(others().map(r => [nameOf(r) + ' · فرۆشتن ' + fmtR(r.sell, r.d) + ' · کڕین ' + fmtR(r.buy, r.d), r.code]));
-  facts.push(['نرخەکان هەر ٣٠ چرکە جارێک نوێ دەبنەوە']);
   const f = facts[infoI++ % facts.length];
-  setMsg('زانیاری', f[0], false, f[1]);
+  setMsg('info', f[0], f[1]);
 }
 
-// ---------- Admin (dollar price) ----------
+// ---------- Price editor (dollar) ----------
 // Buy follows the source (+ its adjustment). Sell = source sell + its adjustment,
 // but never closer to buy than the minimum spread (0 = no limit). Same rule as the server.
 function applyRule(rawSell, rawBuy, a) {
@@ -414,23 +505,17 @@ let adj = { sellAdj: 0, buyAdj: 0, minSpread: 0 };
 function drawAdmin() {
   if (!live) return;
   adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0, minSpread: live.minSpread || 0 };
-  $('spread-chips').innerHTML = SPREADS.map(v => `<button class="chip n" data-sv="${v}">${fmt(v)}</button>`).join('');
+  $('spread-opts').innerHTML = SPREADS.map(v => '<button class="opt n" data-sv="' + v + '">' + fmt(v) + '</button>').join('');
   $('spread-in').value = adj.minSpread;
-  $('sides').innerHTML = SIDES.map(([k, name]) => `
-    <div class="box ${k}">
-      <h3>${name}<small>${k === 'sell' ? 'SELL' : 'BUY'} · 100 USD</small></h3>
-      <div class="sbody">
-        <div class="final n" id="${k}-final"></div>
-        <div class="raw">نرخی سەرچاوە: <b class="n" id="${k}-raw"></b></div>
-        <div class="lbl">زیاد یان کەم بکە (دینار)</div>
-        <div class="chips" id="${k}-chips">${PRESETS.map(p => `<button class="chip n" data-side="${k}" data-v="${p}">${p === 0 ? '0' : sign(p)}</button>`).join('')}</div>
-        <div class="step">
-          <button data-side="${k}" data-d="10" aria-label="زیادکردن">+</button>
-          <input id="${k}-in" dir="ltr" type="number" inputmode="numeric" step="10" aria-label="بڕی گۆڕینی ${name}">
-          <button data-side="${k}" data-d="-10" aria-label="کەمکردنەوە">−</button>
-        </div>
-      </div>
-    </div>`).join('');
+  $('sides').innerHTML = SIDES.map(([k, name]) =>
+    '<div class="box ' + k + '"><h3>' + name + '<small>' + (k === 'sell' ? 'SELL' : 'BUY') + ' · 100 USD</small></h3><div class="sbody">' +
+    '<div class="final n" id="' + k + '-final"></div>' +
+    '<div class="raw">نرخی سەرچاوە: <b class="n" id="' + k + '-raw"></b></div>' +
+    '<div class="alb">زیاد یان کەم بکە (دینار)</div>' +
+    '<div class="opts" id="' + k + '-opts">' + PRESETS.map(p => '<button class="opt n" data-side="' + k + '" data-v="' + p + '">' + (p === 0 ? '0' : sign(p)) + '</button>').join('') + '</div>' +
+    '<div class="step"><button data-side="' + k + '" data-d="10" aria-label="زیادکردن">+</button>' +
+    '<input id="' + k + '-in" dir="ltr" type="number" inputmode="numeric" step="10" aria-label="بڕی گۆڕینی ' + name + '">' +
+    '<button data-side="' + k + '" data-d="-10" aria-label="کەمکردنەوە">−</button></div></div></div>').join('');
   for (const [k] of SIDES) $(k + '-in').value = adj[k + 'Adj'];
   updAdmin();
 }
@@ -438,25 +523,22 @@ function updAdmin() {
   const f = applyRule(live.rawSell, live.rawBuy, adj), natural = live.rawSell + adj.sellAdj;
   $('spread-final').textContent = fmt(f.sell - f.buy);
   const limited = adj.minSpread > 0 && f.sell !== natural;
-  $('spread-note').className = 'note' + (limited ? ' on' : '');
+  $('spread-note').className = 'snote' + (limited ? ' on' : '');
   $('spread-note').textContent = adj.minSpread > 0
     ? (limited ? 'سنوورەکە کاری کرد: فرۆشتن بەرز کرایەوە بۆ ' + fmt(f.sell) : 'جیاوازی ئێستا لە سنوورەکە زیاترە')
     : 'جیاوازی ئێستای نێوان کڕین و فرۆشتن';
-  const sc = $('spread-chips').children;
+  const sc = $('spread-opts').children;
   for (let i = 0; i < sc.length; i++) sc[i].setAttribute('aria-pressed', +sc[i].getAttribute('data-sv') === adj.minSpread);
   for (const [k, , raw] of SIDES) {
     const a = adj[k + 'Adj'];
     $(k + '-raw').textContent = fmt(live[raw]);
     $(k + '-final').textContent = fmt(f[k]);
     $(k + '-final').className = 'final n ' + cls(a);
-    const chips = $(k + '-chips').children;
-    for (let i = 0; i < chips.length; i++) chips[i].setAttribute('aria-pressed', +chips[i].getAttribute('data-v') === a);
+    const o = $(k + '-opts').children;
+    for (let i = 0; i < o.length; i++) o[i].setAttribute('aria-pressed', +o[i].getAttribute('data-v') === a);
   }
 }
-function setAdj(k, v) {
-  v = Math.max(-100000, Math.min(100000, Math.round(+v || 0)));
-  adj[k + 'Adj'] = v; $(k + '-in').value = v; updAdmin();
-}
+function setAdj(k, v) { v = Math.max(-100000, Math.min(100000, Math.round(+v || 0))); adj[k + 'Adj'] = v; $(k + '-in').value = v; updAdmin(); }
 $('sides').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const k = b.getAttribute('data-side');
@@ -494,7 +576,7 @@ $('save').addEventListener('click', async () => {
   } catch (e) { $('amsg').textContent = '❌ پاشەکەوت نەکرا، دووبارە هەوڵ بدەرەوە'; }
 });
 
-tick(); setInterval(tick, 1000);
+tick(); setInterval(tick, 5000);
 load(); setInterval(load, demo ? 4000 : 30000);
 setInterval(rotate, 6000);
 }

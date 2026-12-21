@@ -33,6 +33,30 @@ const MAX_ADJ = 100000;
 export class Settings extends DurableObject {
   async read() { return Object.assign({ buyAdj: 0, sellAdj: 0, minSpread: 0 }, await this.ctx.storage.get('adj')); }
   async write(adj) { await this.ctx.storage.put('adj', adj); return adj; }
+
+  // Today's dollar moves and each currency's last move, shared by every screen (Erbil day, UTC+3).
+  async record(sell, buy, rates, now) {
+    const d = new Date(now + 3 * 3600e3), pad = x => (x < 10 ? '0' : '') + x;
+    const date = d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+    const t = pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+    let day = await this.ctx.storage.get('day'), dirty = false;
+    if (!day || day.date !== date) { day = { date, open: sell, openBuy: buy, hi: sell, lo: sell, moves: [], last: { sell, buy }, rates: {} }; dirty = true; }
+    if (sell !== day.last.sell || buy !== day.last.buy) {
+      day.moves.push({ t, mv: (sell - day.last.sell) || (buy - day.last.buy), sell, buy });
+      if (day.moves.length > 60) day.moves.shift();
+      day.last = { sell, buy }; dirty = true;
+    }
+    if (sell > day.hi) { day.hi = sell; dirty = true; }
+    if (sell < day.lo) { day.lo = sell; dirty = true; }
+    const out = rates.map(r => {
+      let p = day.rates[r.code];
+      if (!p) { p = day.rates[r.code] = { sell: r.sell, last: 0, t: '' }; dirty = true; }
+      else if (p.sell !== r.sell) { p.last = Math.round((r.sell - p.sell) * 1e4) / 1e4; p.t = t; p.sell = r.sell; dirty = true; }
+      return Object.assign({}, r, { last: p.last, t: p.t });
+    });
+    if (dirty) await this.ctx.storage.put('day', day);
+    return { day: { open: day.open, openBuy: day.openBuy, hi: day.hi, lo: day.lo, moves: day.moves }, rates: out };
+  }
 }
 
 const num = s => Number(String(s).replace(/[,\\s]/g, ''));
@@ -76,7 +100,8 @@ export default {
         const buy = p.buy + adj.buyAdj;
         let sell = p.sell + adj.sellAdj;
         if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
-        return json({ status: 'ok', t: Date.now(), rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: p.rates || [], interval: 30000 });
+        const now = Date.now(), rec = await store.record(sell, buy, p.rates || [], now);
+        return json({ status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, interval: 30000 });
       } catch (e) {
         return json({ status: 'error', error: e.message });
       }
