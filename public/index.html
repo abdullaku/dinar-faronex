@@ -16,16 +16,17 @@
 html,body{margin:0}
 body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);background:#f7ecc8;overflow-x:hidden}
 /* moving background: gold/white blend, a terminal grid, and a black shadow that passes now and then */
-.bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(120deg,#fffaf0,#f7e2a2,#fff6dc,#eecb6a,#fffaf0);background-size:400% 400%;animation:flow 24s ease-in-out infinite}
-@keyframes flow{50%{background-position:100% 50%}}
+.bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none;background:#fbf1d2}
+.bg i{position:absolute;top:0;bottom:0;left:0;width:300%;background:linear-gradient(120deg,#fffaf0,#f7e2a2,#fff6dc,#eecb6a,#fffaf0,#f7e2a2,#fffaf0);will-change:transform;animation:flow 30s ease-in-out infinite alternate}
+@keyframes flow{to{transform:translate3d(-66.6%,0,0)}}
 .bg:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(rgba(11,11,12,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(11,11,12,.06) 1px,transparent 1px);background-size:calc(var(--u)*4) calc(var(--u)*4)}
 .bg:after{content:"";position:absolute;top:-50%;bottom:-50%;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(11,11,12,.28),transparent);transform:translate3d(-120%,0,0) skewX(-18deg);animation:shade 14s ease-in-out infinite;will-change:transform}
 @keyframes shade{0%,55%{transform:translate3d(-130%,0,0) skewX(-18deg)}100%{transform:translate3d(330%,0,0) skewX(-18deg)}}
 .n{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .gt{color:var(--g2);background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
-.flg{position:relative;display:inline-block;flex:none;line-height:0;border-radius:calc(var(--u)*.3);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 calc(var(--u)*.15) calc(var(--u)*.5) rgba(0,0,0,.35)}
-.flg:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(155deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 38%,rgba(255,255,255,0) 55%,rgba(0,0,0,.14) 100%);pointer-events:none}
+.flg{position:relative;display:inline-block;flex:none;line-height:0;border:1px solid rgba(255,176,0,.85);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.flg:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
 .flag{display:block;width:100%;height:auto}
 .panel{position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 .lbl{display:flex;align-items:center;gap:calc(var(--u)*.6);font:700 calc(var(--u)*.85)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--g4);direction:ltr}
@@ -163,14 +164,20 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .msg span{display:flex;align-items:center;gap:calc(var(--u)*.7);animation:msgin .6s cubic-bezier(.2,.9,.3,1)}
 .msg img{width:calc(var(--u)*2)}
 @keyframes msgin{from{transform:translateY(110%);opacity:0}}
-.crawl{background:var(--gold);border-top:1px solid var(--ink);overflow:hidden;white-space:nowrap;direction:ltr;height:calc(var(--u)*2.9);display:flex;align-items:center}
-.crawl div{display:inline-block;will-change:transform;animation:crawl 90s linear infinite;font:800 calc(var(--u)*1.25) "Noto Kufi Arabic";color:var(--ink)}
-.crawl span{margin:0 calc(var(--u)*1.2)}
-.crawl .flg{margin:0 .5em;vertical-align:-.25em}
-.crawl img{width:1.6em}
-.crawl b{margin:0 .2em;font-family:var(--mono)}
-.crawl em{color:var(--ink);font-style:normal;opacity:.55}
-@keyframes crawl{to{transform:translate3d(-50%,0,0)}}
+.crawl{display:flex;align-items:stretch;background:#060606;border-top:2px solid var(--amber);overflow:hidden;white-space:nowrap;direction:ltr;height:calc(var(--u)*3)}
+.clabel{flex:none;position:relative;z-index:1;display:flex;align-items:center;gap:calc(var(--u)*.5);padding:0 calc(var(--u)*2) 0 calc(var(--u)*1.2);background:var(--gold);color:var(--ink);font:700 calc(var(--u)*1.05) Oswald,sans-serif;letter-spacing:.22em;clip-path:polygon(0 0,100% 0,calc(100% - var(--u)) 100%,0 100%)}
+.clabel i{width:calc(var(--u)*.55);height:calc(var(--u)*.55);background:var(--ink)}
+.cview{flex:1;overflow:hidden;display:flex;align-items:center}
+#tape{display:inline-block;white-space:nowrap;will-change:transform;transform:translate3d(0,0,0);animation:crawl 90s linear infinite}
+.tk{display:inline-block;vertical-align:middle;padding:0 calc(var(--u)*1.4);border-left:1px solid #2b2b2b;font:700 calc(var(--u)*1.15)/calc(var(--u)*3) var(--mono);color:#fff}
+.tk .flg{vertical-align:-.3em;margin-right:calc(var(--u)*.6)}
+.tk img{width:calc(var(--u)*1.75)}
+.tk .c{color:var(--amber);letter-spacing:.08em;margin-right:calc(var(--u)*.6)}
+.tk .nm,.tk .p,.tk .ch,.tk .c{display:inline-block;unicode-bidi:isolate;direction:ltr}.tk .nm{direction:rtl;font:700 calc(var(--u)*.95) "Noto Kufi Arabic";color:#a39a7c;margin-right:calc(var(--u)*.9)}
+.tk .p small{color:#a39a7c;font-size:.85em}
+.tk .ch{font-style:normal;margin-left:calc(var(--u)*.9)}
+.tk .ch.up{color:#00e676}.tk .ch.down{color:#ff3d57}.tk .ch.flat{color:#6d6d6d}
+@keyframes crawl{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 @media(max-width:760px){
   .title{display:none}
@@ -190,7 +197,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
   .stats small{font-size:11px}.stats b{font-size:15px}.list li{font-size:13px}.cols{font-size:10px}.lh{font-size:15px}.lh small{font-size:10px}
   .hh b{font-size:17px}.hh small,.hh .upd{display:none}.hh .flags img{width:26px}
   .info{height:auto;min-height:52px;flex-wrap:wrap}.tag{font-size:15px}.clock b{font-size:16px}.clock span{font-size:9px}.msg{white-space:normal;font-size:14px;padding:6px 10px;flex-basis:100%;border-top:1px solid #2a2a2a}
-  .crawl div{font-size:14px}.crawl{height:34px}
+  .crawl{height:34px}.tk{font-size:13px;line-height:34px}.tk .nm{font-size:12px}.tk img{width:22px}.clabel{font-size:11px;padding:0 16px 0 10px}
 }
 
 /* only the dollar when the site sends no other currency */
@@ -241,13 +248,13 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 @media(max-width:760px){#sides,.spread .sbody{grid-template-columns:minmax(0,1fr)}.final{font-size:38px}}
 
 /* TV mode (?tv): only the ticker and price changes move */
-.lite .bg{animation:none}.lite .bg:after{display:none}
+.lite .bg i{animation:none}.lite .bg:after{display:none}
  .lite .tile,.lite .msg span,.lite .ar{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bg"><i></i></div>
 <div class="wrap" id="wrap">
   <header class="head">
     <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small><span>LIVE EXCHANGE RATES · UPDATED EVERY 30 SECONDS</span></small></div>
@@ -280,7 +287,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
   </main>
 
   <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">LIVE</span></button></div>
-  <div class="crawl" aria-hidden="true"><div id="tape"></div></div>
+  <div class="crawl" aria-hidden="true"><div class="clabel"><i></i>MARKETS</div><div class="cview"><div id="tape"></div></div></div>
 </div>
 
 <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
@@ -331,7 +338,7 @@ const cls = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
 const dirOf = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 const arr = v => '<span class="ar ' + dirOf(v) + '">' + (v > 0 ? '▲' : v < 0 ? '▼' : '■') + '</span>';
 const demo = location.search.indexOf('demo') >= 0 || location.protocol === 'file:';
-if (location.search.indexOf('tv') >= 0) document.documentElement.className += ' lite';
+if (location.search.indexOf('tv') >= 0 || /SMART-?TV|SmartTV|Tizen|Web0S|webOS|NetCast|HbbTV|BRAVIA|VIDAA|Hisense|AFT[A-Z]|Android TV|GoogleTV|CrKey|AppleTV|Roku/i.test(navigator.userAgent)) document.documentElement.className += ' lite';
 
 // one size unit for the whole board: fits any 16:9 screen (old TV browsers have no CSS min())
 function sizeU() { const w = innerWidth, h = innerHeight; document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : Math.min(w, h * 1.78) / 100) + 'px'); }
@@ -453,10 +460,11 @@ function render() {
   prev = { sell: c.sell, buy: c.buy };
   const list = renderGrid();
   const dS = c.sell - day.open;
-  const items = ['<span>' + flag('USD') + 'دۆلار / دینار <b class="n">' + fmt(c.sell) + '</b>/<b class="n">' + fmt(c.buy) + '</b> <b class="n ' + cls(dS) + '">' + (dS > 0 ? '▲' : dS < 0 ? '▼' : '■') + ' ' + sign(dS) + '</b></span>']
-    .concat(list.map(r => '<span>' + flag(r.code) + esc(nameOf(r)) + ' <b class="n">' + fmtR(r.sell, r.d) + '</b>/<b class="n">' + fmtR(r.buy, r.d) + '</b></span>'));
-  if (!list.length) items.push('<span>بەرزترینی ئەمڕۆ <b class="n">' + fmt(day.hi) + '</b></span>', '<span>نزمترینی ئەمڕۆ <b class="n">' + fmt(day.lo) + '</b></span>');
-  const one = items.join('<em>◆</em>') + '<em>◆</em>';
+  const tk = (code, label, name, price, mv, d) => '<span class="tk">' + flag(code) + '<b class="c">' + label + '</b><span class="nm">' + name + '</span><b class="p">' + price + '</b><i class="ch ' + dirOf(mv) + '">' + (mv > 0 ? '▲' : mv < 0 ? '▼' : '■') + ' ' + (mv ? sgn(mv, d) : '0') + '</i></span>';
+  const items = [tk('USD', 'USD/IQD', 'دۆلار', fmt(c.sell) + ' <small>/ ' + fmt(c.buy) + '</small>', dS)]
+    .concat(list.map(r => tk(r.code, esc(r.code), esc(nameOf(r)), fmtR(r.sell, r.d) + ' <small>/ ' + fmtR(r.buy, r.d) + '</small>', r.last || 0, r.d)));
+  if (!list.length) items.push('<span class="tk"><span class="nm">بەرزترینی ئەمڕۆ</span><b class="p">' + fmt(day.hi) + '</b></span>', '<span class="tk"><span class="nm">نزمترینی ئەمڕۆ</span><b class="p">' + fmt(day.lo) + '</b></span>');
+  const one = items.join('');
   // identical halves -> the loop at -50% is seamless; only touch it when the text changes
   const html = list.length ? one + one : one + one + one + one + one + one;
   if (html !== lastTape) {
