@@ -432,6 +432,20 @@ function odo(el, val) {
 const replay = (el, a, b) => { el.classList.remove('hit', 'up', 'down'); void el.offsetWidth; el.classList.add(a); if (b) el.classList.add(b); };
 const others = () => (live.rates || []).filter(r => r.code && r.code !== 'IQD' && r.sell > 0 && r.buy > 0);
 
+// Price-move sound: three-note alert, rising for up, falling for down
+let ac = null;
+const audio = () => { try { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); } if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; } return ac; };
+['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => addEventListener(ev, audio, true));
+function chime(up) {
+  const a = audio(); if (!a) return;
+  (up ? [880, 1109, 1319] : [1319, 1109, 880]).forEach((f, i) => {
+    const t = a.currentTime + .05 + i * .09, o = a.createOscillator(), g = a.createGain();
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .5);
+  });
+}
+
 function render() {
   const c = live, day = c.day, moves = day.moves || [], last = moves[moves.length - 1];
   odo($('sell'), c.sell); odo($('buy'), c.buy);
@@ -453,6 +467,7 @@ function render() {
   if (prev && (prev.sell !== c.sell || prev.buy !== c.buy)) {
     const mv = (c.sell - prev.sell) || (c.buy - prev.buy);
     for (const k of ['sell', 'buy']) replay($('q-' + k), 'hit', dirOf(mv));
+    if (mv) chime(mv > 0);
     setMsg(dirOf(mv), 'دۆلار ' + (mv > 0 ? 'بەرز بووەوە ' : 'دابەزی ') + fmt(Math.abs(mv)) + ' دینار · فرۆشتن ' + fmt(c.sell) + ' · کڕین ' + fmt(c.buy), 'USD');
     holdUntil = Date.now() + 8000;
   }
