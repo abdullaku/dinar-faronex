@@ -28,16 +28,14 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
 .logo b{background:var(--red);padding:6px 18px;font:700 32px/1.2 Oswald,sans-serif;font-size:clamp(20px,2.4vw,40px);letter-spacing:2px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);display:flex;align-items:center}
 .logo span{background:#fff;color:var(--navy);padding:6px 20px 6px 26px;font:900 20px/1.2 Vazirmatn;font-size:clamp(14px,1.5vw,26px);margin-right:-14px;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);display:flex;align-items:center}
 .right{display:flex;align-items:center;gap:10px}
-.badge{background:var(--red);font:900 18px Vazirmatn;font-size:clamp(14px,1.4vw,24px);padding:6px 16px;border-radius:6px;display:flex;align-items:center;gap:8px;animation:badge 2s infinite}
+.badge{border:0;color:#fff;cursor:pointer;align-self:center;background:var(--red);font:900 18px Vazirmatn;font-size:clamp(14px,1.4vw,24px);padding:6px 16px;border-radius:6px;display:flex;align-items:center;gap:8px;animation:badge 2s infinite}
 .badge i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
 .badge.err{background:#555;animation:none}
 @keyframes badge{50%{box-shadow:0 0 0 8px rgba(225,15,43,.2)}}
 @keyframes blink{50%{opacity:.15}}
-.clock{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:6px 14px;text-align:center;line-height:1.15}
-.clock b{font:700 26px "Roboto Mono",monospace;font-size:clamp(18px,2vw,34px)}
-.clock span{display:block;font-size:13px;font-size:clamp(11px,.9vw,15px);color:#9fb6e0}
-.gear{background:transparent;border:1px solid rgba(255,255,255,.15);color:#9fb6e0;border-radius:6px;width:44px;font-size:20px;cursor:pointer}
-.gear:hover{color:var(--gold);border-color:var(--gold)}
+.clock{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 22px;padding:0 clamp(12px,1.6vw,28px);line-height:1.1;white-space:nowrap}
+.clock b{font:700 26px "Roboto Mono",monospace;font-size:clamp(18px,2vw,36px)}
+.clock span{font-size:12px;font-size:clamp(10px,.85vw,15px);color:#9fb6e0}
 
 /* price cards */
 .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:24px;gap:clamp(12px,2vw,30px);padding:clamp(14px,3vh,40px) clamp(12px,2.5vw,40px);align-content:center}
@@ -81,30 +79,41 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
 .crawl em{color:var(--gold);font-style:normal;margin:0 12px}
 @keyframes crawl{to{transform:translateX(-50%)}}
 
-/* admin panel */
-.admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
+/* admin panel: same look as the price cards */
+.admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(1,6,20,.82);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
 .admin.open{display:flex}
-.panel{background:#0b1a3c;border:1px solid #2a4f9a;border-radius:12px;padding:18px;width:100%;max-width:560px;display:grid;gap:16px}
-.panel h2{margin:0;font-size:20px}
+.panel{width:100%;max-width:760px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0b2457,#061536);border:1px solid #2a4f9a;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:rise .4s both}
+.phead{display:flex;align-items:stretch}
+.phead b{background:var(--red);padding:10px 22px;font:700 24px/1.2 Oswald,sans-serif;letter-spacing:2px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);display:flex;align-items:center}
+.phead h2{margin:0 -14px 0 0;background:#fff;color:var(--navy);flex:1;padding:10px 30px 10px 20px;font:900 22px Vazirmatn;clip-path:polygon(3% 0,100% 0,100% 100%,0 100%);display:flex;align-items:center}
+.pbody{padding:18px;display:grid;gap:16px}
 .mute{color:#9fb6e0;font-size:14px}
-.side{border:1px solid #2a4f9a;border-radius:10px;padding:14px;display:grid;gap:10px;margin-bottom:12px}
-.side h3{margin:0;font-size:17px}
-.side.sell h3{color:var(--down)}.side.buy h3{color:var(--up)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:transparent;color:#9fb6e0;border:1px solid #2a4f9a;border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
-.chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
-.step{display:flex;gap:6px;align-items:center}
-.step button{width:44px;height:44px;border-radius:8px;border:1px solid #2a4f9a;background:#061536;color:#fff;font-size:22px;cursor:pointer}
-.step input{width:120px;height:44px;border-radius:8px;border:1px solid #2a4f9a;background:#020a1c;color:#fff;font:700 18px "Roboto Mono",monospace;text-align:center}
-.final{font-size:28px;font-weight:700}
+#sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{border:1px solid #2a4f9a;border-radius:12px;overflow:hidden;background:#061536}
+.side h3{margin:0;padding:8px 16px;font:900 22px Vazirmatn;display:flex;justify-content:space-between;align-items:center}
+.side h3 small{font:700 12px Oswald,sans-serif;letter-spacing:2px;opacity:.85}
+.side.sell h3{background:linear-gradient(90deg,var(--red),#9d0a1f)}
+.side.buy h3{background:linear-gradient(90deg,var(--green),#067046)}
+.sbody{padding:14px;display:grid;gap:12px}
+.final{font:700 56px/1 Oswald,sans-serif;text-align:center;color:#fff}
+.final.up{color:#3ff2b8}.final.down{color:#ff7a8a}
+.raw{text-align:center;color:#9fb6e0;font-size:14px}
+.raw b{color:#fff}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chip{background:#0b2457;color:#cfe0ff;border:1px solid #2a4f9a;border-radius:8px;padding:8px 0;font:700 15px "Roboto Mono",monospace;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
+.step button{height:48px;border-radius:8px;border:1px solid #2a4f9a;background:#0b2457;color:#fff;font-size:24px;cursor:pointer}
+.step input{height:48px;width:100%;border-radius:8px;border:1px solid #2a4f9a;background:#020a1c;color:#fff;font:700 20px "Roboto Mono",monospace;text-align:center}
+.lbl{font-size:13px;color:#9fb6e0;margin-bottom:-6px}
 .actions{display:flex;gap:10px}
-.actions button{flex:1;min-height:48px;border-radius:8px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:1px solid #2a4f9a}
+.actions button{flex:1;min-height:52px;border-radius:8px;font:900 18px Vazirmatn;cursor:pointer;border:1px solid #2a4f9a}
 .save{background:var(--gold);color:#111;border-color:var(--gold)!important}
 .close{background:transparent;color:#fff}
+#amsg{min-height:1.5em;text-align:center;font-weight:700}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.logo span{display:none}.msg{white-space:normal;font-size:14px}}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.logo span{display:none}.msg{white-space:normal;font-size:14px}.clock span{display:none}#sides{grid-template-columns:minmax(0,1fr)}.final{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -113,11 +122,7 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
 <div class="nw">
   <div class="top">
     <div class="logo"><b>FARONEX</b><span>نرخی دۆلار</span></div>
-    <div class="right">
-      <div class="badge" id="badge"><i></i><span id="status">ڕاستەوخۆ</span></div>
-      <div class="clock"><b class="n" id="clk"></b><span id="day"></span></div>
-      <button class="gear" id="gear" aria-label="بەشی ئادمین" title="بەشی ئادمین">⚙</button>
-    </div>
+    <button class="badge" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">ڕاستەوخۆ</span></button>
   </div>
   <div class="main">
     <div class="card sell" id="sellc">
@@ -137,19 +142,21 @@ body{font:16px/1.5 Vazirmatn,system-ui,sans-serif;overflow-x:hidden;background:#
       </div>
     </div>
   </div>
-  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div></div>
+  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div><div class="clock"><b class="n" id="clk"></b><span id="day"></span></div></div>
   <div class="crawl" aria-hidden="true"><div id="tape"></div></div>
 </div>
 
 <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
   <div class="panel">
-    <h2 id="atitle">⚙ بەشی ئادمین</h2>
+    <div class="phead"><b>FARONEX</b><h2 id="atitle">گۆڕینی نرخەکان</h2></div>
+    <div class="pbody">
     <p class="mute" style="margin:0">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
     <div id="sides"></div>
     <p class="mute" id="amsg" style="margin:0"></p>
     <div class="actions">
       <button class="save" id="save">پاشەکەوتکردن</button>
       <button class="close" id="close">داخستن</button>
+    </div>
     </div>
   </div>
 </div>
@@ -258,7 +265,7 @@ function rotate() {
 
 // ---------- Admin ----------
 const SIDES = [['sell', 'فرۆشتن', 'rawSell'], ['buy', 'کڕین', 'rawBuy']];
-const PRESETS = [0, 10, 50, -10, -50];
+const PRESETS = [50, 10, 0, -10, -50];
 let adj = { sellAdj: 0, buyAdj: 0 };
 
 function drawAdmin() {
@@ -266,18 +273,18 @@ function drawAdmin() {
   adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0 };
   $('sides').innerHTML = SIDES.map(([k, name]) => `
     <div class="side ${k}">
-      <h3>${name}</h3>
-      <div class="row"><span class="mute">نرخی سەرچاوە</span><b class="n" id="${k}-raw"></b></div>
-      <div class="chips" id="${k}-chips">${PRESETS.map(p => `<button class="chip n" data-side="${k}" data-v="${p}">${p === 0 ? '0' : sign(p)}</button>`).join('')}</div>
-      <div class="row">
-        <span class="mute">بڕی گۆڕین (دینار)</span>
+      <h3>${name}<small>${k === 'sell' ? 'SELL' : 'BUY'} · 100 USD</small></h3>
+      <div class="sbody">
+        <div class="final n" id="${k}-final"></div>
+        <div class="raw">نرخی سەرچاوە: <b class="n" id="${k}-raw"></b></div>
+        <div class="lbl">زیاد یان کەم بکە (دینار)</div>
+        <div class="chips" id="${k}-chips">${PRESETS.map(p => `<button class="chip n" data-side="${k}" data-v="${p}">${p === 0 ? '0' : sign(p)}</button>`).join('')}</div>
         <div class="step">
-          <button data-side="${k}" data-d="-10" aria-label="کەمکردنەوە">−</button>
-          <input id="${k}-in" dir="ltr" type="number" inputmode="numeric" step="10" aria-label="بڕی گۆڕینی ${name}">
           <button data-side="${k}" data-d="10" aria-label="زیادکردن">+</button>
+          <input id="${k}-in" dir="ltr" type="number" inputmode="numeric" step="10" aria-label="بڕی گۆڕینی ${name}">
+          <button data-side="${k}" data-d="-10" aria-label="کەمکردنەوە">−</button>
         </div>
       </div>
-      <div class="row"><span class="mute">نرخی کۆتایی</span><b class="final n" id="${k}-final"></b></div>
     </div>`).join('');
   for (const [k] of SIDES) $(k + '-in').value = adj[k + 'Adj'];
   updAdmin();
@@ -307,8 +314,8 @@ $('sides').addEventListener('input', e => {
   if (id.slice(-3) === '-in') { adj[id.split('-')[0] + 'Adj'] = Math.round(+e.target.value || 0); updAdmin(); }
 });
 const openAdmin = () => { drawAdmin(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
-const closeAdmin = () => { $('admin').classList.remove('open'); $('gear').focus(); };
-$('gear').addEventListener('click', openAdmin);
+const closeAdmin = () => { $('admin').classList.remove('open'); $('badge').focus(); };
+$('badge').addEventListener('click', openAdmin);
 $('close').addEventListener('click', closeAdmin);
 $('admin').addEventListener('click', e => { if (e.target === $('admin')) closeAdmin(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('admin').classList.contains('open')) closeAdmin(); });
