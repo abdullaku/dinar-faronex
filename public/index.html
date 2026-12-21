@@ -13,57 +13,98 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Vazirmatn,syst
 .n{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:#0e131a}
 header h1{margin:0;font-size:20px;font-weight:800}
+.hr{display:flex;gap:14px;align-items:center}
 .live{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 var(--up);animation:p 2s infinite}
 .dot.err{background:var(--down);animation:none}
 @keyframes p{70%{box-shadow:0 0 0 8px transparent}}
+.gear{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;width:44px;height:44px;font-size:22px;cursor:pointer}
+.gear:hover{color:var(--acc);border-color:var(--acc)}
 .tape{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:#0e131a;font-size:14px;direction:ltr}
 .tape div{display:inline-block;padding:8px 0;animation:m 40s linear infinite}
 .tape span{margin:0 22px}
 @keyframes m{to{transform:translateX(-50%)}}
 main{max-width:1240px;margin:0 auto;padding:20px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.duo{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .hero{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.pair{color:var(--mute);font-size:15px}
-.big{font-size:clamp(44px,7vw,72px);font-weight:700;line-height:1.05;margin:6px 0;transition:color .4s}
-.chg{font-size:20px;font-weight:700}
+.price h2{margin:0;font-size:20px;font-weight:800}
+.price.sell h2{color:var(--down)}.price.buy h2{color:var(--up)}
+.price .sub{color:var(--mute);font-size:13px}
+.big{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1.05;margin:8px 0 4px}
+.chg{font-size:18px;font-weight:700}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}
 .flash-up{animation:fu 1s}.flash-down{animation:fd 1s}
 @keyframes fu{from{background:#16c78433}}@keyframes fd{from{background:#ea394333}}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stats div{border-top:1px solid var(--line);padding-top:8px}
 .stats b{display:block;font-size:18px}
 .stats small,.mute{color:var(--mute);font-size:13px}
 .chart{position:relative}
-.ranges{display:flex;gap:6px;margin-bottom:10px}
-.ranges button{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.ctop{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ctop h3{margin:0;font-size:16px}
+.ranges{display:flex;gap:6px}
+.ranges button,.chip{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 .ranges button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
-svg{display:block;width:100%;height:340px;direction:ltr}
+svg{display:block;width:100%;height:320px;direction:ltr}
 .tip{position:absolute;pointer-events:none;background:#000c;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;display:none}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
 th{color:var(--mute);font-weight:600;font-size:13px}
 .err-box{display:none;background:#ea394322;border:1px solid var(--down);border-radius:10px;padding:12px 16px}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}svg{height:260px}}
+/* Admin panel */
+.admin{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
+.admin.open{display:flex}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(560px,100%);display:grid;gap:16px}
+.panel h2{margin:0;font-size:20px}
+.side{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px}
+.side h3{margin:0;font-size:17px}
+.side.sell h3{color:var(--down)}.side.buy h3{color:var(--up)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+.step{display:flex;gap:6px;align-items:center}
+.step button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#0e131a;color:var(--ink);font-size:22px;cursor:pointer}
+.step input{width:120px;height:44px;border-radius:8px;border:1px solid var(--line);background:#0b0f14;color:var(--ink);font:700 18px "Roboto Mono",monospace;text-align:center}
+.final{font-size:28px;font-weight:700}
+.actions{display:flex;gap:10px}
+.actions button{flex:1;min-height:48px;border-radius:8px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;border:1px solid var(--line)}
+.save{background:var(--acc);color:#111;border-color:var(--acc)!important}
+.close{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}svg{height:240px}}
+@media(max-width:520px){.duo{gap:10px}.card{padding:14px}.big{font-size:34px}.chg{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <h1>بۆرسەی دۆلار / دینار</h1>
-  <div class="live"><span class="dot" id="dot"></span><span id="status">چاوەڕێ…</span></div>
+  <div class="hr">
+    <div class="live"><span class="dot" id="dot"></span><span id="status">چاوەڕێ…</span></div>
+    <button class="gear" id="gear" aria-label="بەشی ئادمین" title="بەشی ئادمین">⚙</button>
+  </div>
 </header>
 <div class="tape" aria-hidden="true"><div id="tape"></div></div>
 <main>
   <div class="err-box" id="err"></div>
+  <section class="duo">
+    <div class="card price sell" id="sellcard">
+      <h2>فرۆشتن</h2>
+      <div class="sub">نرخی ١٠٠ دۆلار بە دینار</div>
+      <div class="big n" id="sell">—</div>
+      <div class="chg n" id="sellchg">—</div>
+    </div>
+    <div class="card price buy" id="buycard">
+      <h2>کڕین</h2>
+      <div class="sub">نرخی ١٠٠ دۆلار بە دینار</div>
+      <div class="big n" id="buy">—</div>
+      <div class="chg n" id="buychg">—</div>
+    </div>
+  </section>
   <section class="hero">
-    <div class="card" id="pricecard">
-      <div class="pair">USD / IQD · نرخی ١٠٠ دۆلار بە دینار</div>
-      <div class="big n" id="price">—</div>
-      <div class="chg n" id="chg">—</div>
+    <div class="card">
       <div class="stats">
-        <div><small>فرۆشتن</small><b class="n" id="sell">—</b></div>
-        <div><small>کڕین</small><b class="n" id="buy">—</b></div>
         <div><small>بەرزترین ئەمڕۆ</small><b class="n up" id="hi">—</b></div>
         <div><small>نزمترین ئەمڕۆ</small><b class="n down" id="lo">—</b></div>
         <div><small>کردنەوەی ئەمڕۆ</small><b class="n" id="open">—</b></div>
@@ -72,11 +113,14 @@ th{color:var(--mute);font-weight:600;font-size:13px}
       <p class="mute" id="updated"></p>
     </div>
     <div class="card chart">
-      <div class="ranges" id="ranges">
-        <button data-h="1" aria-pressed="false">١ک</button>
-        <button data-h="6" aria-pressed="false">٦ک</button>
-        <button data-h="24" aria-pressed="true">١ڕۆژ</button>
-        <button data-h="168" aria-pressed="false">٧ڕۆژ</button>
+      <div class="ctop">
+        <h3>هێڵکاری نرخی فرۆشتن</h3>
+        <div class="ranges" id="ranges">
+          <button data-h="1" aria-pressed="false">١ک</button>
+          <button data-h="6" aria-pressed="false">٦ک</button>
+          <button data-h="24" aria-pressed="true">١ڕۆژ</button>
+          <button data-h="168" aria-pressed="false">٧ڕۆژ</button>
+        </div>
       </div>
       <svg id="svg" role="img" aria-label="هێڵکاری نرخ"></svg>
       <div class="tip n" id="tip"></div>
@@ -85,71 +129,83 @@ th{color:var(--mute);font-weight:600;font-size:13px}
   <section class="card">
     <h2 style="margin:0 0 8px;font-size:17px">دوایین گۆڕانکارییەکان</h2>
     <table><thead><tr><th>کات</th><th>فرۆشتن</th><th>کڕین</th><th>گۆڕان</th></tr></thead><tbody id="rows"></tbody></table>
-    <p class="mute" id="src"></p>
   </section>
 </main>
+
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
+  <div class="panel">
+    <h2 id="atitle">⚙ بەشی ئادمین</h2>
+    <p class="mute" style="margin:0">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
+    <div id="sides"></div>
+    <p class="mute" id="amsg" style="margin:0"></p>
+    <div class="actions">
+      <button class="save" id="save">پاشەکەوتکردن</button>
+      <button class="close" id="close">داخستن</button>
+    </div>
+  </div>
+</div>
+
 <script>
 {
 const $ = id => document.getElementById(id);
-const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('en-US');
+const fmt = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US');
+const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
 const time = t => new Date(t).toLocaleTimeString('en-GB');
 const demo = location.search.includes('demo') || location.protocol === 'file:';
-let hist = [], hours = 24, last = null, interval = 30000;
+let hist = [], hours = 24, lastSell = null, lastBuy = null, live = null;
 
-// Demo data so the board can be previewed without the server
 function demoData() {
-  if (!hist.length) {
-    let p = 168500, now = Date.now();
-    for (let i = 2880; i > 0; i--) { p += Math.round((Math.random() - .5) * 120 / 50) * 50; hist.push({ t: now - i * 30000, sell: p, buy: p - 250 }); }
-  } else {
-    const p = hist.at(-1).sell + Math.round((Math.random() - .5) * 4) * 50;
-    hist.push({ t: Date.now(), sell: p, buy: p - 250 });
-  }
-  return { status: 'ok', history: hist, source: 'نموونە (demo)', interval: 30000 };
+  const p = (hist.at(-1)?.raw ?? 168500) + Math.round((Math.random() - .5) * 4) * 50;
+  live = live || { buyAdj: 0, sellAdj: 0 };
+  return { status: 'ok', t: Date.now(), rawSell: p, rawBuy: p - 50, buyAdj: live.buyAdj, sellAdj: live.sellAdj, sell: p + live.sellAdj, buy: p - 50 + live.buyAdj };
 }
 
 async function load() {
   let d;
   try { d = demo ? demoData() : await (await fetch('/api/price', { cache: 'no-store' })).json(); }
-  catch { d = { status: 'error', error: 'سێرڤەر وەڵام ناداتەوە', history: hist }; }
-  if (d.history) hist = d.history;
-  else if (d.sell) {
-    // Server sends only the live price: this screen keeps its own 7-day history.
+  catch { d = { status: 'error', error: 'سێرڤەر وەڵام ناداتەوە' }; }
+  if (d.status === 'ok') {
+    live = d;
     if (!hist.length) try { hist = JSON.parse(localStorage.getItem('dinarHist') || '[]'); } catch {}
-    hist.push({ t: d.t || Date.now(), sell: d.sell, buy: d.buy });
+    hist.push({ t: d.t, sell: d.sell, buy: d.buy, raw: d.rawSell });
     hist = hist.filter(h => h.t > Date.now() - 7 * 864e5);
     try { localStorage.setItem('dinarHist', JSON.stringify(hist)); } catch {}
+    if (!$('admin').classList.contains('open')) drawAdmin();
   }
-  interval = d.interval || interval;
   $('dot').className = 'dot' + (d.status === 'error' ? ' err' : '');
   $('status').textContent = d.status === 'error' ? 'هەڵە' : 'ڕاستەوخۆ · هەر ٣٠ چرکە';
   $('err').style.display = d.status === 'error' ? 'block' : 'none';
-  $('err').textContent = d.status === 'error' ? 'وەرگرتنی نرخ سەرکەوتوو نەبوو: ' + (d.error || '') : '';
-  $('src').textContent = 'سەرچاوە: ' + (d.source || '');
+  $('err').textContent = d.status === 'error' ? 'وەرگرتنی نرخ سەرکەوتوو نەبوو. دووبارە هەوڵ دەدرێتەوە…' : '';
   render();
+}
+
+function setPrice(key, val, base, prev) {
+  const diff = val - base, cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
+  $(key).textContent = fmt(val);
+  $(key + 'chg').textContent = (diff > 0 ? '▲ +' : diff < 0 ? '▼ ' : '■ ') + fmt(diff) + ' (' + (diff / base * 100).toFixed(2) + '%)';
+  $(key + 'chg').className = 'chg n ' + cls;
+  if (prev != null && prev !== val) { const c = $(key + 'card'); c.classList.remove('flash-up', 'flash-down'); void c.offsetWidth; c.classList.add(val > prev ? 'flash-up' : 'flash-down'); }
+  return cls;
 }
 
 function render() {
   if (!hist.length) return;
   const cur = hist.at(-1), dayStart = new Date().setHours(0, 0, 0, 0);
-  const today = hist.filter(h => h.t >= dayStart);
-  const base = (today[0] || hist[0]).sell, diff = cur.sell - base, pct = diff / base * 100;
-  const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
-  $('price').textContent = fmt(cur.sell); $('price').className = 'big n ' + cls;
-  $('chg').textContent = (diff > 0 ? '▲ +' : diff < 0 ? '▼ ' : '■ ') + fmt(diff) + '  (' + pct.toFixed(2) + '%)';
-  $('chg').className = 'chg n ' + cls;
-  if (last != null && last !== cur.sell) { const c = $('pricecard'); c.className = 'card'; void c.offsetWidth; c.className = 'card ' + (cur.sell > last ? 'flash-up' : 'flash-down'); }
-  last = cur.sell;
-  const vals = (today.length ? today : hist).map(h => h.sell);
-  $('sell').textContent = fmt(cur.sell); $('buy').textContent = fmt(cur.buy);
+  const today = hist.filter(h => h.t >= dayStart), first = today[0] || hist[0];
+  const cls = setPrice('sell', cur.sell, first.sell, lastSell);
+  setPrice('buy', cur.buy, first.buy, lastBuy);
+  lastSell = cur.sell; lastBuy = cur.buy;
+  const vals = (today.length ? today : hist).map(h => h.sell), diff = cur.sell - first.sell;
   $('hi').textContent = fmt(Math.max(...vals)); $('lo').textContent = fmt(Math.min(...vals));
-  $('open').textContent = fmt(base); $('one').textContent = fmt(cur.sell / 100);
+  $('open').textContent = fmt(first.sell); $('one').textContent = fmt(cur.sell / 100);
   $('updated').textContent = 'دوایین نوێکردنەوە: ' + time(cur.t);
   const items = [['USD/IQD', cur.sell, diff], ['فرۆشتن', cur.sell], ['کڕین', cur.buy], ['بەرزترین', Math.max(...vals)], ['نزمترین', Math.min(...vals)], ['$1', cur.sell / 100]];
   const one = items.map(([k, v, d]) => `<span>${k} <b>${fmt(v)}</b>${d != null ? ` <b class="${cls}">${d >= 0 ? '▲' : '▼'}${fmt(Math.abs(d))}</b>` : ''}</span>`).join('');
   $('tape').innerHTML = one + one + one + one;
-  // Rows: only price changes, newest first
-  const ch = []; for (let i = hist.length - 1; i > 0 && ch.length < 12; i--) if (hist[i].sell !== hist[i - 1].sell || i === hist.length - 1) ch.push([hist[i], hist[i].sell - hist[i - 1].sell]);
+  const ch = [];
+  for (let i = hist.length - 1; i > 0 && ch.length < 12; i--)
+    if (hist[i].sell !== hist[i - 1].sell || hist[i].buy !== hist[i - 1].buy || i === hist.length - 1) ch.push([hist[i], hist[i].sell - hist[i - 1].sell]);
+  if (hist.length === 1) ch.push([cur, 0]);
   $('rows').innerHTML = ch.map(([h, d]) => `<tr><td class="n">${time(h.t)}</td><td class="n">${fmt(h.sell)}</td><td class="n">${fmt(h.buy)}</td><td class="n ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d > 0 ? '+' : ''}${fmt(d)}</td></tr>`).join('');
   draw();
 }
@@ -178,10 +234,84 @@ function draw() {
     const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
     const cx = svg.querySelector('#cx'); cx.setAttribute('x1', x(p.t)); cx.setAttribute('x2', x(p.t)); cx.setAttribute('visibility', 'visible');
     const tip = $('tip'); tip.style.display = 'block'; tip.textContent = time(p.t) + '  ' + fmt(p.sell);
-    tip.style.left = Math.min(x(p.t) + 24, W - 120) + 'px'; tip.style.top = (y(p.sell) + 40) + 'px';
+    tip.style.left = Math.min(x(p.t) + 24, W - 120) + 'px'; tip.style.top = (y(p.sell) + 50) + 'px';
   };
   svg.onpointerleave = () => { $('tip').style.display = 'none'; svg.querySelector('#cx')?.setAttribute('visibility', 'hidden'); };
 }
+
+// ---------- Admin ----------
+const SIDES = [['sell', 'فرۆشتن', 'rawSell'], ['buy', 'کڕین', 'rawBuy']];
+const PRESETS = [0, 10, 50, -10, -50];
+let adj = { sellAdj: 0, buyAdj: 0 };
+
+function drawAdmin() {
+  if (!live) return;
+  adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0 };
+  $('sides').innerHTML = SIDES.map(([k, name]) => `
+    <div class="side ${k}" style="margin-bottom:12px">
+      <h3>${name}</h3>
+      <div class="row"><span class="mute">نرخی سەرچاوە</span><b class="n" id="${k}-raw"></b></div>
+      <div class="chips" id="${k}-chips">${PRESETS.map(p => `<button class="chip n" data-side="${k}" data-v="${p}">${p === 0 ? '0' : sign(p)}</button>`).join('')}</div>
+      <div class="row">
+        <span class="mute">بڕی گۆڕین (دینار)</span>
+        <div class="step">
+          <button data-side="${k}" data-d="-10" aria-label="کەمکردنەوە">−</button>
+          <input id="${k}-in" dir="ltr" type="number" inputmode="numeric" step="10" aria-label="بڕی گۆڕینی ${name}">
+          <button data-side="${k}" data-d="10" aria-label="زیادکردن">+</button>
+        </div>
+      </div>
+      <div class="row"><span class="mute">نرخی کۆتایی</span><b class="final n" id="${k}-final"></b></div>
+    </div>`).join('');
+  for (const [k] of SIDES) $(k + '-in').value = adj[k + 'Adj'];
+  updAdmin();
+}
+
+function updAdmin() {
+  for (const [k, , raw] of SIDES) {
+    const a = adj[k + 'Adj'];
+    $(k + '-raw').textContent = fmt(live[raw]);
+    $(k + '-final').textContent = fmt(live[raw] + a);
+    $(k + '-final').className = 'final n ' + (a > 0 ? 'up' : a < 0 ? 'down' : '');
+    for (const c of $(k + '-chips').children) c.setAttribute('aria-pressed', +c.dataset.v === a);
+  }
+}
+
+function setAdj(k, v) {
+  v = Math.max(-100000, Math.min(100000, Math.round(+v || 0)));
+  adj[k + 'Adj'] = v; $(k + '-in').value = v; updAdmin();
+}
+
+$('sides').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.side;
+  if (b.dataset.v != null) setAdj(k, +b.dataset.v);
+  else if (b.dataset.d) setAdj(k, adj[k + 'Adj'] + +b.dataset.d);
+});
+$('sides').addEventListener('input', e => {
+  const k = e.target.id?.split('-')[0];
+  if (e.target.id?.endsWith('-in')) { adj[k + 'Adj'] = Math.round(+e.target.value || 0); updAdmin(); }
+});
+
+const openAdmin = () => { drawAdmin(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
+const closeAdmin = () => { $('admin').classList.remove('open'); $('gear').focus(); };
+$('gear').addEventListener('click', openAdmin);
+$('close').addEventListener('click', closeAdmin);
+$('admin').addEventListener('click', e => { if (e.target === $('admin')) closeAdmin(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('admin').classList.contains('open')) closeAdmin(); });
+
+$('save').addEventListener('click', async () => {
+  $('amsg').textContent = 'پاشەکەوت دەکرێت…';
+  try {
+    if (demo) { live = { ...live, ...adj }; }
+    else {
+      const r = await fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(adj) });
+      if (!r.ok) throw new Error();
+    }
+    $('amsg').textContent = '✅ پاشەکەوت کرا';
+    await load();
+    setTimeout(closeAdmin, 700);
+  } catch { $('amsg').textContent = '❌ پاشەکەوت نەکرا، دووبارە هەوڵ بدەرەوە'; }
+});
 
 $('ranges').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
