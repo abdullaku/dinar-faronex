@@ -60,20 +60,20 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .hh small{font:700 calc(var(--u)*.85) var(--mono);letter-spacing:.18em;color:var(--amber)}
 .hh .upd{margin-right:auto;font:500 calc(var(--u)*.8) "Noto Kufi Arabic";letter-spacing:0;color:#bdb59a}
 .hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.q{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.55);padding:calc(var(--u)*.6) calc(var(--u)*1.2)}
+.q{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--u)*.4);padding:calc(var(--u)*.4) calc(var(--u)*1.2)}
 .q{margin:calc(var(--u)*.7);border:2px solid}
 .q.sell{border-color:rgba(229,38,60,.45);background:rgba(229,38,60,.045)}
 .q.buy{border-color:rgba(0,168,90,.45);background:rgba(0,168,90,.05)}
 .q.sell .ql small{color:#c0293b}.q.buy .ql small{color:#0a8a4c}
 .ql{display:flex;align-items:center;gap:calc(var(--u)*.7)}
-.pill{font:900 calc(var(--u)*1.35)/1.4 "Noto Kufi Arabic";padding:0 calc(var(--u)*1)}
+.pill{font:900 calc(var(--u)*1.15)/1.8 "Noto Kufi Arabic";padding:0 calc(var(--u)*1)}
 .sell .pill{background:var(--ink);color:var(--g2)}
 .buy .pill{background:var(--gold);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .ql small{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.24em;color:var(--muted)}
-.big{font:700 calc(var(--u)*7.4)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);padding:.03em 0}
+.big{font:700 calc(var(--u)*6.7)/1 var(--mono);letter-spacing:-.03em;color:var(--ink);padding:.03em 0}
 .chips{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap;justify-content:center}
-.chip{display:inline-flex;align-items:center;gap:.45em;font:700 calc(var(--u)*.95)/1.7 var(--mono);padding:0 calc(var(--u)*.7);background:#fff;border:1px solid var(--hair);direction:ltr;white-space:nowrap}
-.chip em{font:700 calc(var(--u)*.82) "Noto Kufi Arabic";font-style:normal;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:.45em;font:700 calc(var(--u)*.95)/2 var(--mono);padding-top:.12em!important;padding-bottom:.12em!important;padding:0 calc(var(--u)*.7);background:#fff;border:1px solid var(--hair);direction:ltr;white-space:nowrap}
+.chip em{font:700 calc(var(--u)*.82)/1.5 "Noto Kufi Arabic";font-style:normal;color:var(--muted)}
 .chip.up{background:rgba(0,168,90,.08);border-color:rgba(0,168,90,.55);border-left:3px solid var(--up)}
 .chip.down{background:rgba(229,38,60,.07);border-color:rgba(229,38,60,.55);border-left:3px solid var(--down)}
 .ar{display:inline-block}
@@ -121,23 +121,24 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.9)}
 .tile{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:rise .6s both}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
-.th{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.4) calc(var(--u)*.7);background:var(--ink);border-bottom:2px solid var(--amber)}
+.th{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.15) calc(var(--u)*.7);background:var(--ink);border-bottom:2px solid var(--amber)}
 .th img{width:calc(var(--u)*2.1);flex:none}
-.th b{flex:1;font:800 calc(var(--u)*.9)/1.35 "Noto Kufi Arabic";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th b{flex:1;font:800 calc(var(--u)*.9)/1.9 "Noto Kufi Arabic";color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*.35) calc(var(--u)*.6)}
-.tr div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:0 calc(var(--u)*.5);border:1px solid}
+.tr div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 calc(var(--u)*.5);border:1px solid}
 .tr div+div{margin-top:calc(var(--u)*.25)}
 .tr .s{border-color:rgba(229,38,60,.4);background:rgba(229,38,60,.05)}
 .tr .b{border-color:rgba(0,168,90,.4);background:rgba(0,168,90,.05)}
-.tr small{font:700 calc(var(--u)*.74)/1.2 "Noto Kufi Arabic";color:var(--muted)}
+.tr small{font:700 calc(var(--u)*.74)/1.75 "Noto Kufi Arabic";color:var(--muted)}
 .tr .s small{color:#c0293b}.tr .b small{color:#0a8a4c}
-.tr b{font:700 calc(var(--u)*1.32)/1.15 var(--mono);color:var(--ink);white-space:nowrap}
+.tr b{font:700 calc(var(--u)*1.3)/1.3 var(--mono);color:var(--ink);white-space:nowrap}
 .tr b.long{font-size:calc(var(--u)*1.02)}
-.tf{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:4px;padding:0 calc(var(--u)*.6) calc(var(--u)*.4)}
+.tf{display:flex;padding:0 calc(var(--u)*.6) calc(var(--u)*.45)}
+.th .code{flex:none;font:700 calc(var(--u)*.78) var(--mono);letter-spacing:.1em;color:var(--amber)}
 .tf .code{font:700 calc(var(--u)*.8) var(--mono);letter-spacing:.12em;color:var(--g4)}
 .tf .code:before{content:"";display:inline-block;width:3px;height:.9em;background:var(--amber);margin-right:.4em;vertical-align:-.1em}
-.tf .chip em{font-size:calc(var(--u)*.7);line-height:1.2}
-.tf .chip{font-size:calc(var(--u)*.78);line-height:1.45;padding:0 calc(var(--u)*.4);overflow:hidden}
+.tf .chip em{font-size:calc(var(--u)*.72);line-height:1.5}
+.tf .chip{flex:1;justify-content:center;font-size:calc(var(--u)*.8);line-height:2;padding:0 calc(var(--u)*.4)}
 .tf .code{flex:none}
 .tile.up{animation:fup 1.5s}.tile.down{animation:fdn 1.5s}
 @keyframes fup{0%,25%{box-shadow:0 0 0 3px var(--up)}}
@@ -454,7 +455,7 @@ function renderGrid() {
       '<article class="panel tile" id="t-' + esc(r.code) + '" style="animation-delay:' + i * 40 + 'ms">' +
       '<div class="th">' + flag(r.code) + '<b>' + esc(nameOf(r)) + '</b></div>' +
       '<div class="tr"><div class="s"><small>فرۆشتن</small><b class="n" id="s-' + esc(r.code) + '"></b></div><div class="b"><small>کڕین</small><b class="n" id="b-' + esc(r.code) + '"></b></div></div>' +
-      '<div class="tf"><span class="code">' + esc(r.code) + '</span><span class="chip" id="c-' + esc(r.code) + '"></span></div></article>').join('');
+      '<div class="tf"><span class="chip" id="c-' + esc(r.code) + '"></span></div></article>').join('');
   }
   list.forEach(r => {
     r.d = Math.round(r.sell) !== r.sell || Math.round(r.buy) !== r.buy;
@@ -463,7 +464,7 @@ function renderGrid() {
     $('b-' + r.code).textContent = fmtR(r.buy, r.d); $('b-' + r.code).className = 'n' + long;
     const c = $('c-' + r.code), txt = sgn(last, r.d);
     c.className = 'chip ' + dirOf(last);
-    c.innerHTML = last ? arr(last) + ' ' + txt : '<em>بێ گۆڕان</em>';
+    c.innerHTML = last ? arr(last) + ' ' + txt + (r.t ? ' · ' + r.t : '') : '<em>ئەمڕۆ بێ گۆڕان</em>';
     const seen = seenRates[r.code];
     if (seen != null && seen !== r.sell) {
       const mv = r.sell - seen;
