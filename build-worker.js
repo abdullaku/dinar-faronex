@@ -57,6 +57,46 @@ export class Settings extends DurableObject {
     if (dirty) await this.ctx.storage.put('day', day);
     return { day: { open: day.open, openBuy: day.openBuy, hi: day.hi, lo: day.lo, moves: day.moves }, rates: out };
   }
+
+  // Guard against typos at the source: a price that jumps too far from the last good one is held back.
+  // It is used only once a nearby price returns, or when the admin accepts it by hand.
+  async guard(p, now) {
+    const LIM_USD = 0.02, LIM_FX = 0.05, far = (a, b, lim) => Math.abs(a - b) / b > lim;
+    let g = await this.ctx.storage.get('good'), dirty = false;
+    const sane = p.sell > 100000 && p.sell < 250000 && p.buy > 100000 && p.sell >= p.buy && p.sell - p.buy < p.sell * LIM_USD;
+    let blocked = null;
+    if (!g) {
+      if (!sane) throw new Error('Unexpected price ' + p.sell);
+      g = { sell: p.sell, buy: p.buy, rates: {} }; dirty = true;
+    } else if (!sane || far(p.sell, g.sell, LIM_USD) || far(p.buy, g.buy, LIM_USD)) {
+      blocked = { sell: p.sell, buy: p.buy };
+    } else if (p.sell !== g.sell || p.buy !== g.buy) { g.sell = p.sell; g.buy = p.buy; dirty = true; }
+    const bad = [];
+    const rates = (p.rates || []).map(r => {
+      const o = g.rates[r.code];
+      if (!o) { g.rates[r.code] = { sell: r.sell, buy: r.buy }; dirty = true; return r; }
+      if (far(r.sell, o.sell, LIM_FX) || far(r.buy, o.buy, LIM_FX)) { bad.push({ code: r.code, sell: r.sell, buy: r.buy }); return Object.assign({}, r, { sell: o.sell, buy: o.buy }); }
+      if (r.sell !== o.sell || r.buy !== o.buy) { o.sell = r.sell; o.buy = r.buy; dirty = true; }
+      return r;
+    });
+    let held = await this.ctx.storage.get('held');
+    const key = JSON.stringify([blocked, bad]);
+    if (!blocked && !bad.length) { if (held) { held = null; await this.ctx.storage.delete('held'); } }
+    else if (!held || held.key !== key) { held = { key, since: (held && held.since) || now, usd: blocked, fx: bad }; await this.ctx.storage.put('held', held); }
+    if (dirty) await this.ctx.storage.put('good', g);
+    return { sell: g.sell, buy: g.buy, rates, held: held ? { since: held.since, usd: held.usd, fx: held.fx } : null };
+  }
+
+  // Admin accepts the held prices as the new good ones.
+  async accept() {
+    const held = await this.ctx.storage.get('held'), g = await this.ctx.storage.get('good');
+    if (!held || !g) return false;
+    const u = held.usd;
+    if (u && u.sell > 100000 && u.sell < 250000 && u.buy > 100000 && u.sell >= u.buy) { g.sell = u.sell; g.buy = u.buy; }
+    for (const r of held.fx || []) g.rates[r.code] = { sell: r.sell, buy: r.buy };
+    await this.ctx.storage.put('good', g); await this.ctx.storage.delete('held');
+    return true;
+  }
 }
 
 const num = s => Number(String(s).replace(/[,\\s]/g, ''));
@@ -94,18 +134,20 @@ export default {
 
     if (url.pathname === '/api/price') {
       try {
-        const [p, adj] = await Promise.all([sourcePrice(env), store.read()]);
-        if (!(p.sell > 100000 && p.sell < 250000)) throw new Error('Unexpected price ' + p.sell);
+        const [raw, adj] = await Promise.all([sourcePrice(env), store.read()]);
+        const now = Date.now(), p = await store.guard(raw, now);
         // Buy follows the source; sell never sits closer to buy than the admin's minimum spread.
         const buy = p.buy + adj.buyAdj;
         let sell = p.sell + adj.sellAdj;
         if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
-        const now = Date.now(), rec = await store.record(sell, buy, p.rates || [], now);
-        return json({ status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, interval: 30000 });
+        const rec = await store.record(sell, buy, p.rates || [], now);
+        return json({ status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, held: p.held, interval: 30000 });
       } catch (e) {
         return json({ status: 'error', error: e.message });
       }
     }
+
+    if (url.pathname === '/api/accept' && req.method === 'POST') return json({ ok: await store.accept() });
 
     if (url.pathname === '/api/settings') {
       if (req.method !== 'POST') return json(await store.read());

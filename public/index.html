@@ -214,6 +214,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .phead h2{margin:0;font:900 20px "Noto Kufi Arabic";color:#fff}
 .pbody{padding:18px;display:grid;gap:16px}
 .mute{color:var(--muted);font-size:14px;margin:0}
+.guard{border:2px solid #c9302c;background:#fff1ef;padding:12px 14px;display:grid;gap:8px;font-size:15px;line-height:1.8}.guard[hidden]{display:none}.guard b{color:#b0001b}.guard ul{margin:0;padding-right:18px;direction:rtl}.guard .n{font-family:var(--mono);direction:ltr;display:inline-block}.guard button{justify-self:start;min-height:44px;padding:0 16px;border:2px solid #0b0b0c;background:#0b0b0c;color:#ffd36b;font:700 15px "Noto Kufi Arabic";cursor:pointer}
 #sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .box{border:1px solid var(--line);background:#fff}
 .box h3{margin:0;padding:8px 14px;font:900 20px "Noto Kufi Arabic";display:flex;justify-content:space-between;align-items:center}
@@ -305,6 +306,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
     <div class="phead"><b class="gt">FARONEX</b><h2 id="atitle">گۆڕینی نرخی دۆلار</h2></div>
     <div class="pbody">
     <p class="mute">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
+    <div class="guard" id="guard" hidden></div>
     <div id="sides"></div>
     <div class="box spread" id="spread">
       <h3>جیاوازی نێوان کڕین و فرۆشتن<small>SPREAD</small></h3>
@@ -429,6 +431,7 @@ async function load() {
   render();
   if (first) rotate();
   if (!$('admin').classList.contains('open')) drawAdmin();
+  drawGuard();
 }
 
 // rolling digits
@@ -562,6 +565,23 @@ const SIDES = [['sell', 'فرۆشتن', 'rawSell'], ['buy', 'کڕین', 'rawBuy'
 const PRESETS = [50, 10, 0, -10, -50];
 let adj = { sellAdj: 0, buyAdj: 0, minSpread: 0 };
 
+function drawGuard() {
+  const h = live && live.held, el = $('guard');
+  if (!h) { el.hidden = true; el.innerHTML = ''; return; }
+  const mins = Math.max(0, Math.round((Date.now() - h.since) / 60000));
+  const rows = [];
+  if (h.usd) rows.push('<li>دۆلار: سەرچاوە <span class="n">' + fmt(h.usd.sell) + ' / ' + fmt(h.usd.buy) + '</span> دەڵێت، نرخی پێشوو <span class="n">' + fmt(live.rawSell) + ' / ' + fmt(live.rawBuy) + '</span> ماوەتەوە' + (h.usd.sell > 100000 && h.usd.sell < 250000 && h.usd.buy > 100000 && h.usd.sell >= h.usd.buy ? '' : ' · <b>ئەمە بە دڵنیاییەوە هەڵەیە و پەسەند ناکرێت</b>') + '</li>');
+  (h.fx || []).forEach(r => rows.push('<li>' + esc(r.code) + ': سەرچاوە <span class="n">' + fmtR(r.sell, r.sell % 1 ? 1 : 0) + ' / ' + fmtR(r.buy, r.buy % 1 ? 1 : 0) + '</span> دەڵێت</li>'));
+  el.hidden = false;
+  el.innerHTML = '<b>⚠ نرخی سەرچاوە زۆر جیاوازە و وەرنەگیرا (' + mins + ' خولەک)</b><ul>' + rows.join('') + '</ul><span>نرخی پێشوو دەمێنێتەوە تا نرخێکی نزیک دێتەوە. ئەگەر نرخە نوێیەکە ڕاستە، پەسەندی بکە.</span><button type="button" id="accept">پەسەندکردنی نرخی نوێ</button>';
+}
+document.addEventListener('click', async e => {
+  if (!e.target || e.target.id !== 'accept') return;
+  e.target.disabled = true; $('amsg').textContent = 'پەسەند دەکرێت…';
+  try { await fetch('/api/accept', { method: 'POST' }); await load(); $('amsg').textContent = '✅ نرخی نوێ وەرگیرا'; }
+  catch (x) { $('amsg').textContent = '❌ نەکرا، دووبارە هەوڵ بدەرەوە'; e.target.disabled = false; }
+});
+
 function drawAdmin() {
   if (!live) return;
   adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0, minSpread: live.minSpread || 0 };
@@ -616,7 +636,7 @@ $('spread').addEventListener('click', e => {
   else if (b.getAttribute('data-sd')) setSpread(adj.minSpread + +b.getAttribute('data-sd'));
 });
 $('spread-in').addEventListener('input', e => { adj.minSpread = Math.max(0, Math.round(+e.target.value || 0)); updAdmin(); });
-const openAdmin = () => { drawAdmin(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
+const openAdmin = () => { drawAdmin(); drawGuard(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
 const closeAdmin = () => { $('admin').classList.remove('open'); $('badge').focus(); };
 $('badge').addEventListener('click', openAdmin);
 $('close').addEventListener('click', closeAdmin);
