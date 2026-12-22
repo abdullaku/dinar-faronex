@@ -250,6 +250,17 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .lite .bg i{animation:none}.lite .bg:after{display:none}
  .lite .tile,.lite .msg span,.lite .ar{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* metallic bronze bars */
+.head,.hh,.lh,.th,.info{background:linear-gradient(180deg,rgba(255,222,150,.22),rgba(255,222,150,0) 40%),linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.head,.th{box-shadow:inset 0 1px 0 rgba(255,215,130,.35)}
+.info{border-color:#3b2812}
+.crawl{background:linear-gradient(90deg,#33220d,#22170a)}
+.sell .pill{background:#3b2812}
+.brand .gt{background:none;color:#fff6dc;-webkit-text-fill-color:#fff6dc;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.title small,.brand em,.hh .upd,.clock span{color:#f3e2b3}
+.hh small,.lh small,.th .code,.brand span,.clock b{color:#ffd36b}
+.clock{border-left-color:rgba(255,215,130,.25)}
+.lite .head,.lite .hh,.lite .lh,.lite .th,.lite .info{text-shadow:none}
 </style>
 </head>
 <body>
@@ -331,7 +342,7 @@ window.onerror = function (m) { var e = document.getElementById('msg'); if (e) e
 const $ = id => document.getElementById(id);
 const fmt = n => n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US');
 const fmtR = (v, d) => v == null || isNaN(v) ? '—' : d ? v.toFixed(2) : fmt(v);
-const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtR(Math.abs(v), d);
+const sgn = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtR(Math.abs(v), d || (v !== 0 && Math.abs(v) < 1));
 const sign = n => sgn(n);
 const cls = n => n > 0 ? 'up' : n < 0 ? 'down' : '';
 const dirOf = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
