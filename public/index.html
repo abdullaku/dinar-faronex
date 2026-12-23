@@ -45,7 +45,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .title h1{margin:0;font:800 calc(var(--u)*1.75)/1.5 "Noto Kufi Arabic";color:#fff}
 .title small{display:block;margin-top:calc(var(--u)*.3);width:0;min-width:100%;overflow:hidden;white-space:nowrap;font:600 calc(var(--u)*.72)/1.5 var(--mono);color:#9c9478;direction:ltr;text-align:left}
 .hs{display:flex;align-items:center;gap:calc(var(--u)*1.2);direction:ltr}
-.live{cursor:pointer;flex:none;display:flex;direction:ltr;align-items:center;gap:calc(var(--u)*.7);padding:0 calc(var(--u)*1.6);border:0;color:#fff;background:linear-gradient(180deg,#f0263d,#b30a1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.live{cursor:default;flex:none;display:flex;direction:ltr;align-items:center;gap:calc(var(--u)*.7);padding:0 calc(var(--u)*1.6);border:0;color:#fff;background:linear-gradient(180deg,#f0263d,#b30a1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .live i{width:calc(var(--u)*.8);height:calc(var(--u)*.8);border-radius:50%;background:#fff;box-shadow:0 0 calc(var(--u)*.7) #fff;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.1;box-shadow:none}}
 @keyframes pulse{50%{opacity:.4;transform:scale(.75)}}
@@ -206,15 +206,31 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .solo .big{font-size:calc(var(--u)*10)}
 
 /* price editor (opens from LIVE) */
-.admin{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(11,11,12,.72);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:10}
-.admin.open{display:flex}
-.apanel{width:100%;max-width:760px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:rise .3s both}
+.admin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:linear-gradient(120deg,#fffaf0,#f7e2a2 45%,#fff6dc);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;transform:translate3d(-100%,0,0);visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
+.admin.open{transform:translate3d(0,0,0);visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.mkt{visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}.mkt.open{visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.lite .admin,.lite .mkt{transition:none}
+.apanel{width:100%;max-width:900px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .phead{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--ink);border-bottom:2px solid var(--amber)}
 .phead b{font:700 24px/1.2 Oswald,sans-serif;letter-spacing:.14em}
 .phead h2{margin:0;font:900 20px "Noto Kufi Arabic";color:#fff}
 .pbody{padding:18px;display:grid;gap:16px}
 .mute{color:var(--muted);font-size:14px;margin:0}
 .guard{border:2px solid #c9302c;background:#fff1ef;padding:12px 14px;display:grid;gap:8px;font-size:15px;line-height:1.8}.guard[hidden]{display:none}.guard b{color:#b0001b}.guard ul{margin:0;padding-right:18px;direction:rtl}.guard .n{font-family:var(--mono);direction:ltr;display:inline-block}.guard button{justify-self:start;min-height:44px;padding:0 16px;border:2px solid #0b0b0c;background:#0b0b0c;color:#ffd36b;font:700 15px "Noto Kufi Arabic";cursor:pointer}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode button{min-height:64px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 17px/1.5 "Noto Kufi Arabic";cursor:pointer;padding:6px 10px}
+.mode button small{display:block;font:600 12px/1.5 "Noto Kufi Arabic";color:var(--muted)}
+.mode button[aria-pressed=true]{background:linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);color:#fff6dc;border-color:#3a260e}
+.mode button[aria-pressed=true] small{color:#f3e2b3}
+.mode button.off[aria-pressed=true]{background:linear-gradient(90deg,#7a0d1c,#b30a1e 50%,#7a0d1c);border-color:#7a0d1c}
+.mode button:focus-visible,.admin button:focus-visible,.admin input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#autoBox{display:grid;gap:16px}
+.opts.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.phead{flex-wrap:wrap;gap:6px 14px}
+@media(max-width:760px){.opts.six{grid-template-columns:repeat(3,minmax(0,1fr))}.phead b{font-size:20px}.phead h2{font-size:18px}.mode button{font-size:15px}}
+#manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#manual[hidden],#autoBox[hidden]{display:none}
+.mwarn{grid-column:1/-1;border:2px solid #b30a1e;background:#fff1ef;color:#7a0d1c;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.8}
 #sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .box{border:1px solid var(--line);background:#fff}
 .box h3{margin:0;padding:8px 14px;font:900 20px "Noto Kufi Arabic";display:flex;justify-content:space-between;align-items:center}
@@ -245,7 +261,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .close{background:#fff;color:var(--ink)}
 #amsg{min-height:1.5em;text-align:center;font-weight:700}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(max-width:760px){#sides,.spread .sbody{grid-template-columns:minmax(0,1fr)}.final{font-size:38px}}
+@media(max-width:760px){#sides,#manual,.spread .sbody{grid-template-columns:minmax(0,1fr)}.final{font-size:38px}}
 
 /* TV mode (?tv): only the ticker and price changes move */
 .lite .bg i{animation:none}.lite .bg:after{display:none}
@@ -293,12 +309,12 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 }
 .lite .mkt{transition:none}
 /* metallic bronze bars */
-.head,.hh,.lh,.th,.info,.mhd{background:linear-gradient(180deg,rgba(255,222,150,.22),rgba(255,222,150,0) 40%),linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.head,.hh,.lh,.th,.info,.mhd,.phead,.box.sell h3{background:linear-gradient(180deg,rgba(255,222,150,.22),rgba(255,222,150,0) 40%),linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);text-shadow:0 1px 2px rgba(0,0,0,.55)}
 .head,.th{box-shadow:inset 0 1px 0 rgba(255,215,130,.35)}
 .info{border-color:#3b2812}
 .crawl{background:linear-gradient(90deg,#33220d,#22170a)}
 .sell .pill{background:#3b2812}
-.brand .gt{background:none;color:#fff6dc;-webkit-text-fill-color:#fff6dc;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.brand .gt,.phead .gt{background:none;color:#fff6dc;-webkit-text-fill-color:#fff6dc;text-shadow:0 2px 3px rgba(0,0,0,.5)}
 .title small,.brand em,.hh .upd,.clock span{color:#f3e2b3}
 .hh small,.lh small,.th .code,.brand span,.clock b{color:#ffd36b}
 .clock{border-left-color:rgba(255,215,130,.25)}
@@ -338,12 +354,12 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
     <section class="grid" id="grid" aria-label="دراوەکانی تر"></section>
   </main>
 
-  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div><button class="live" id="badge" aria-label="ڕاستەوخۆ: گۆڕینی نرخەکان"><i></i><span id="status">LIVE</span></button></div>
+  <div class="info"><div class="tag" id="tag">زانیاری</div><div class="clock"><b id="clk"></b><span id="day"></span></div><div class="msg" id="msg"><span>چاوەڕێی نرخ…</span></div><div class="live" id="badge"><i></i><span id="status">LIVE</span></div></div>
   <div class="crawl" aria-hidden="true"><div class="clabel"><i></i>MARKETS</div><div class="cview"><div id="tape"></div></div></div>
 </div>
 
 <section class="mkt" id="mkt" aria-label="نرخی بازاڕ" aria-hidden="true">
-  <header class="mhd"><div><h2>نرخی دۆلار لە بازاڕ</h2><small>MARKET · 100$ · CHEAPEST FIRST · EVERY 30 SECONDS</small></div><div class="mt"><b id="m-time">--:--</b><span>LAST UPDATE</span></div></header>
+  <header class="mhd"><div><h2>نرخی دۆلار لە بازاڕ</h2><small>LIVE MARKET · 100$</small></div><div class="mt"><b id="m-time">--:--</b><span>LAST UPDATE</span></div></header>
   <div class="mbody">
     <div class="mstats" id="mstats"></div>
     <div class="mlist" id="mlist"></div>
@@ -352,8 +368,11 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 </section>
 <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
   <div class="apanel">
-    <div class="phead"><b class="gt">FARONEX</b><h2 id="atitle">گۆڕینی نرخی دۆلار</h2></div>
+    <div class="phead"><b class="gt">FARONEX</b><h2 id="atitle">ڕێکخستنی ئادمین</h2></div>
     <div class="pbody">
+    <div class="mode" id="mode"><button type="button" data-m="auto">خۆکار · لە سەرچاوە<small>نرخ هەر ٣٠ چرکە لە سەرچاوە دێت</small></button><button type="button" class="off" data-m="manual">سەرچاوە بکوژێنەوە<small>نرخ بە دەست دادەنێیت</small></button></div>
+    <div id="manual" hidden></div>
+    <div id="autoBox">
     <p class="mute">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
     <div class="guard" id="guard" hidden></div>
     <div id="sides"></div>
@@ -375,10 +394,11 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
         </div>
       </div>
     </div>
+    </div>
     <p class="mute" id="amsg"></p>
     <div class="actions">
-      <button class="save" id="save">پاشەکەوتکردن</button>
-      <button class="close" id="close">داخستن</button>
+      <button class="save" id="save">پاشەکەوتکردن و ناردن بۆ شاشە</button>
+      <button class="close" id="close">گەڕانەوە بۆ داشبۆرد</button>
     </div>
     </div>
   </div>
@@ -612,7 +632,7 @@ function applyRule(rawSell, rawBuy, a) {
 const SPREADS = [0, 50, 100, 250, 500];
 const SIDES = [['sell', 'فرۆشتن', 'rawSell'], ['buy', 'کڕین', 'rawBuy']];
 const PRESETS = [50, 10, 0, -10, -50];
-let adj = { sellAdj: 0, buyAdj: 0, minSpread: 0 };
+let adj = { sellAdj: 0, buyAdj: 0, minSpread: 0, manual: false, mSell: 0, mBuy: 0 };
 
 function drawGuard() {
   const h = live && live.held, el = $('guard');
@@ -633,7 +653,8 @@ document.addEventListener('click', async e => {
 
 function drawAdmin() {
   if (!live) return;
-  adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0, minSpread: live.minSpread || 0 };
+  adj = { sellAdj: live.sellAdj || 0, buyAdj: live.buyAdj || 0, minSpread: live.minSpread || 0, manual: !!live.manual, mSell: live.manual && live.mSell ? live.mSell : live.sell, mBuy: live.manual && live.mBuy ? live.mBuy : live.buy };
+  drawManual();
   $('spread-opts').innerHTML = SPREADS.map(v => '<button class="opt n" data-sv="' + v + '">' + fmt(v) + '</button>').join('');
   $('spread-in').value = adj.minSpread;
   $('sides').innerHTML = SIDES.map(([k, name]) =>
@@ -648,6 +669,29 @@ function drawAdmin() {
   for (const [k] of SIDES) $(k + '-in').value = adj[k + 'Adj'];
   updAdmin();
 }
+
+// ---- Source on/off: with the source off, the admin sets the dollar's buy and sell by hand ----
+const MSTEPS = [100, 50, 10, -10, -50, -100];
+function drawManual() {
+  $('manual').innerHTML = '<div class="mwarn">سەرچاوەی دۆلار کوژاوەتەوە. ئەم نرخانە بە دەست دادەنرێن و تا سەرچاوە هەڵنەکەیتەوە ناگۆڕێن. دراوەکانی تر هەر خۆکار نوێ دەبنەوە.</div>' +
+    [['sell', 'فرۆشتن', 'mSell'], ['buy', 'کڕین', 'mBuy']].map(([k, name, f]) =>
+    '<div class="box ' + k + '"><h3>' + name + '<small>' + (k === 'sell' ? 'SELL' : 'BUY') + ' · 100 USD</small></h3><div class="sbody">' +
+    '<div class="final n" id="m' + k + '-final"></div>' +
+    '<div class="opts six">' + MSTEPS.map(v => '<button type="button" class="opt n" data-mf="' + f + '" data-md="' + v + '">' + sign(v) + '</button>').join('') + '</div>' +
+    '<div class="step"><button type="button" data-mf="' + f + '" data-md="50" aria-label="زیادکردن">+</button>' +
+    '<input id="m' + k + '-in" dir="ltr" type="number" inputmode="numeric" step="50" aria-label="نرخی ' + name + '">' +
+    '<button type="button" data-mf="' + f + '" data-md="-50" aria-label="کەمکردنەوە">−</button></div></div></div>').join('');
+  $('msell-in').value = adj.mSell; $('mbuy-in').value = adj.mBuy;
+  updManual();
+}
+function updManual() {
+  for (const b of $('mode').children) b.setAttribute('aria-pressed', (b.getAttribute('data-m') === 'manual') === adj.manual);
+  $('manual').hidden = !adj.manual; $('autoBox').hidden = adj.manual;
+  if ($('msell-final')) { $('msell-final').textContent = fmt(adj.mSell); $('mbuy-final').textContent = fmt(adj.mBuy); }
+}
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; adj.manual = b.getAttribute('data-m') === 'manual'; updManual(); $('amsg').textContent = adj.manual ? 'نرخەکان دابنێ و پاشان «پاشەکەوتکردن و ناردن بۆ شاشە» دابگرە' : 'بۆ هەڵکردنەوەی سەرچاوە «پاشەکەوتکردن و ناردن بۆ شاشە» دابگرە'; });
+$('manual').addEventListener('click', e => { const b = e.target.closest('button[data-mf]'); if (!b) return; const f = b.getAttribute('data-mf'); adj[f] = Math.round(adj[f] + +b.getAttribute('data-md')); $(f === 'mSell' ? 'msell-in' : 'mbuy-in').value = adj[f]; updManual(); });
+$('manual').addEventListener('input', e => { if (e.target.id === 'msell-in') adj.mSell = Math.round(+e.target.value || 0); if (e.target.id === 'mbuy-in') adj.mBuy = Math.round(+e.target.value || 0); updManual(); });
 function updAdmin() {
   const f = applyRule(live.rawSell, live.rawBuy, adj), natural = live.rawSell + adj.sellAdj;
   $('spread-final').textContent = fmt(f.sell - f.buy);
@@ -685,23 +729,20 @@ $('spread').addEventListener('click', e => {
   else if (b.getAttribute('data-sd')) setSpread(adj.minSpread + +b.getAttribute('data-sd'));
 });
 $('spread-in').addEventListener('input', e => { adj.minSpread = Math.max(0, Math.round(+e.target.value || 0)); updAdmin(); });
-const openAdmin = () => { drawAdmin(); drawGuard(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('save').focus(); };
-const closeAdmin = () => { $('admin').classList.remove('open'); $('badge').focus(); };
-$('badge').addEventListener('click', openAdmin);
+const openAdmin = () => { drawAdmin(); drawGuard(); $('amsg').textContent = live ? '' : 'چاوەڕێی نرخ بکە…'; $('admin').classList.add('open'); $('admin').scrollTop = 0; setTimeout(() => { const b = $('mode').querySelector('[aria-pressed=true]'); if (b) b.focus(); }, 400); };
+const closeAdmin = () => { $('admin').classList.remove('open'); if (document.activeElement) document.activeElement.blur(); };
 $('close').addEventListener('click', closeAdmin);
-$('admin').addEventListener('click', e => { if (e.target === $('admin')) closeAdmin(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && $('admin').classList.contains('open')) closeAdmin(); });
 $('save').addEventListener('click', async () => {
-  $('amsg').textContent = 'پاشەکەوت دەکرێت…';
+  if (adj.manual && !(adj.mSell > 100000 && adj.mSell < 250000 && adj.mBuy > 100000 && adj.mBuy < 250000 && adj.mSell >= adj.mBuy)) { $('amsg').textContent = '❌ نرخەکان هەڵەن: دەبێت لە نێوان ١٠٠,٠٠٠ و ٢٥٠,٠٠٠ بن و فرۆشتن لە کڕین کەمتر نەبێت'; return; }
+  $('amsg').textContent = 'دەنێردرێت…';
   try {
-    if (demo) live = Object.assign({}, live, adj);
+    if (demo) { live = Object.assign({}, live, adj); if (adj.manual) { live.sell = adj.mSell; live.buy = adj.mBuy; } }
     else {
       const r = await fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(adj) });
       if (!r.ok) throw new Error();
     }
-    $('amsg').textContent = '✅ پاشەکەوت کرا';
     await load();
-    setTimeout(closeAdmin, 700);
+    $('amsg').textContent = adj.manual ? '✅ نرخی دەستی نێردرا بۆ شاشەکان' : '✅ پاشەکەوت کرا · سەرچاوە هەڵکراوە';
   } catch (e) { $('amsg').textContent = '❌ پاشەکەوت نەکرا، دووبارە هەوڵ بدەرەوە'; }
 });
 
@@ -710,23 +751,32 @@ load(); setInterval(load, demo ? 4000 : 30000);
 // ---- Market page: swipe left to open, right to close; reads /api/market every 30 s ----
 const mkt = $('mkt');
 let mData = null;
-const mOpen = v => { if (v && $('admin').classList.contains('open')) return; mkt.classList.toggle('open', v); mkt.setAttribute('aria-hidden', v ? 'false' : 'true'); if (v) drawMarket(); };
+const isOpen = id => $(id).classList.contains('open');
+const mOpen = v => { mkt.classList.toggle('open', v); mkt.setAttribute('aria-hidden', v ? 'false' : 'true'); if (v) drawMarket(); };
+// Three screens side by side: admin (left) · dashboard (middle) · market (right).
+// Swipe left moves one screen to the right, swipe right moves one to the left.
+const goRight = () => { if (isOpen('admin')) closeAdmin(); else if (!isOpen('mkt')) mOpen(true); };
+const goLeft = () => { if (isOpen('mkt')) mOpen(false); else if (!isOpen('admin')) openAdmin(); };
 (() => {
   let x0 = null, y0 = 0;
-  const start = (x, y) => { x0 = x; y0 = y; };
+  const start = (x, y, t) => { x0 = /INPUT|TEXTAREA/.test(t.tagName) ? null : x; y0 = y; };
   const end = (x, y) => {
     if (x0 === null) return; const dx = x - x0, dy = y - y0; x0 = null;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    mOpen(dx < 0);
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) goRight(); else goLeft();
   };
-  addEventListener('touchstart', e => { const t = e.touches[0]; start(t.clientX, t.clientY); }, { passive: true });
+  addEventListener('touchstart', e => { const t = e.touches[0]; start(t.clientX, t.clientY, e.target); }, { passive: true });
   addEventListener('touchend', e => { const t = e.changedTouches[0]; end(t.clientX, t.clientY); }, { passive: true });
-  addEventListener('mousedown', e => { if (e.button === 0) start(e.clientX, e.clientY); });
+  addEventListener('mousedown', e => { if (e.button === 0) start(e.clientX, e.clientY, e.target); });
   addEventListener('mouseup', e => end(e.clientX, e.clientY));
   addEventListener('keydown', e => {
-    if ($('admin').classList.contains('open') || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
-    if (e.key === 'ArrowLeft') mOpen(true);
-    if (e.key === 'ArrowRight' || (e.key === 'Escape' && mkt.classList.contains('open'))) mOpen(false);
+    const k = e.key, typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+    const back = k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' || e.keyCode === 461 || e.keyCode === 10009 || (k === 'Backspace' && !typing);
+    if (isOpen('admin')) { if (back) { e.preventDefault(); closeAdmin(); } return; } // arrows move between the admin's buttons
+    if (back && isOpen('mkt')) { e.preventDefault(); mOpen(false); return; }
+    if (typing) return;
+    if (k === 'ArrowLeft') goRight();
+    if (k === 'ArrowRight') goLeft();
   });
 })();
 function demoMarket() {

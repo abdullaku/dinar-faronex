@@ -31,7 +31,7 @@ const HTML = ${JSON.stringify(html)};
 const MAX_ADJ = 100000;
 
 export class Settings extends DurableObject {
-  async read() { return Object.assign({ buyAdj: 0, sellAdj: 0, minSpread: 0 }, await this.ctx.storage.get('adj')); }
+  async read() { return Object.assign({ buyAdj: 0, sellAdj: 0, minSpread: 0, manual: false, mSell: 0, mBuy: 0 }, await this.ctx.storage.get('adj')); }
   async write(adj) { await this.ctx.storage.put('adj', adj); return adj; }
 
   // Today's dollar moves and each currency's last move, shared by every screen (Erbil day, UTC+3).
@@ -193,9 +193,10 @@ export default {
         const [raw, adj] = await Promise.all([sourcePrice(env), store.read()]);
         const now = Date.now(), p = await store.guard(raw, now);
         // Buy follows the source; sell never sits closer to buy than the admin's minimum spread.
-        const buy = p.buy + adj.buyAdj;
-        let sell = p.sell + adj.sellAdj;
+        let buy = p.buy + adj.buyAdj, sell = p.sell + adj.sellAdj;
         if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
+        // Source switched off by the admin: the dollar shows the admin's own prices; other currencies stay live.
+        if (adj.manual && adj.mSell > 0 && adj.mBuy > 0) { sell = adj.mSell; buy = adj.mBuy; }
         const rec = await store.record(sell, buy, p.rates || [], now);
         return json({ status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, held: p.held, interval: 30000 });
       } catch (e) {
@@ -218,7 +219,11 @@ export default {
     if (url.pathname === '/api/settings') {
       if (req.method !== 'POST') return json(await store.read());
       let b; try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
-      return json(await store.write({ buyAdj: clamp(b.buyAdj), sellAdj: clamp(b.sellAdj), minSpread: Math.max(0, clamp(b.minSpread)) }));
+      const cur = await store.read(), ok = v => v > 100000 && v < 250000;
+      const mSell = Math.round(+b.mSell || 0), mBuy = Math.round(+b.mBuy || 0), good = ok(mSell) && ok(mBuy) && mSell >= mBuy;
+      if (b.manual && !good) return json({ error: 'bad manual price' }, 400);
+      return json(await store.write({ buyAdj: clamp(b.buyAdj), sellAdj: clamp(b.sellAdj), minSpread: Math.max(0, clamp(b.minSpread)),
+        manual: !!b.manual, mSell: good ? mSell : cur.mSell, mBuy: good ? mBuy : cur.mBuy }));
     }
 
     return new Response(HTML, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
