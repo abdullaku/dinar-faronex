@@ -166,18 +166,23 @@ const SITES = [
     const t = strip(await livewire('https://berat.innovation-pulsehub.com')), m = t.match(/دۆلاری ئەمریکی\\D*?([\\d,]{6,})\\D+?([\\d,]{6,})/);
     return { buy: n0(m[1]), sell: n0(m[2]) }; } },
   { id: 'xeiqd', name: 'XEIQD', url: 'xeiqd.com', get: async () => {
-    const h = await (await page('https://xeiqd.com/en/usd/erbil')).text(), v = w => n0(h.match(new RegExp('>\\\\s*' + w + '\\\\s*</p>[\\\\s\\\\S]*?class="num[^"]*"[^>]*>([\\\\d,]+)<'))[1]);
-    return { buy: v('Buy'), sell: v('Sell') }; } },
+    const h = await (await page('https://xeiqd.com/en/usd/erbil')).text();
+    const v = w => h.match(new RegExp('>\\\\s*' + w + '\\\\s*</p>[\\\\s\\\\S]*?class="num[^"]*"[^>]*>([\\\\d,]+)<[\\\\s\\\\S]*?datetime="([^"]+)"'));
+    const s = v('Sell'), b = v('Buy');
+    return { buy: n0(b[1]), sell: n0(s[1]), at: Math.min(Date.parse(s[2]), Date.parse(b[2])) || 0 }; } },
   { id: 'dukan', name: 'دوکان هەولێر', url: 'dukanerbil.com', get: async () => {
-    const h = await (await page('https://dukanerbil.com/ar/dollar/')).text(), m = h.match(/البيع ([\\d,]+) والشراء ([\\d,]+)/);
-    return { buy: n0(m[2]), sell: n0(m[1]) }; } },
+    const h = await (await page('https://dukanerbil.com/ar/dollar/')).text();
+    const m = h.match(/البيع ([\\d,]+) والشراء ([\\d,]+)/);
+    if (m) return { buy: n0(m[2]), sell: n0(m[1]) };
+    return { buy: 0, sell: n0(h.match(/data-sell="([\\d.]+)"/)[1]) }; } },
 ];
 async function market() {
   const out = await Promise.all(SITES.map(async s => {
     try {
       const p = await s.get();
-      if (!(p.buy > 100000 && p.buy < 250000 && p.sell > 100000 && p.sell < 250000)) throw new Error('bad price');
-      return { id: s.id, name: s.name, url: s.url, buy: p.buy, sell: p.sell };
+      const ok = v => v > 100000 && v < 250000;
+      if (!ok(p.sell) || (p.buy && !ok(p.buy))) throw new Error('bad price');
+      return { id: s.id, name: s.name, url: s.url, buy: p.buy || 0, sell: p.sell, at: p.at || 0 };
     } catch (e) { return { id: s.id, name: s.name, url: s.url, error: String(e && e.message || e).slice(0, 60) }; }
   }));
   return { t: Date.now(), sites: out };

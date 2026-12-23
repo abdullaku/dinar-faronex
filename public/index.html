@@ -296,6 +296,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .mrow.best{outline:2px solid var(--amber);box-shadow:0 0 0 4px rgba(255,176,0,.18)}
 .mrow.best .rk{background:var(--gold);color:var(--ink)}
 .mrow.ours .nm b:after{content:" · سەرچاوەی ئێمە";font-size:.7em;color:#a0661a}
+.mrow .mwarn2{display:block;font:700 calc(var(--u)*.72)/1.7 "Noto Kufi Arabic";font-style:normal;color:#b3540a}
 .mrow.off{opacity:.55}.mrow.off .px b{color:var(--muted)}
 .mrow.moved{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .mnote{margin:0;font:600 calc(var(--u)*.75)/1.8 "Noto Kufi Arabic";color:var(--muted);text-align:center}
@@ -303,7 +304,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
   .mhd{padding:10px 12px}.mhd h2{font-size:19px}.mhd small{display:none}.mhd .mt{font-size:18px}.mhd .mt span{font-size:9px}
   .mbody{padding:12px}.mstats{grid-template-columns:1fr 1fr;gap:8px}.mstats small{font-size:12px}.mstats b{font-size:19px}
   .mrow{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"rk nm nm" "s s b";gap:6px 8px;padding:8px}
-  .mrow .rk{grid-area:rk;font-size:15px;line-height:30px}.mrow .nm{grid-area:nm}.mrow .nm b{font-size:15px}.mrow .nm small{font-size:10px}
+  .mrow .rk{grid-area:rk;font-size:15px;line-height:30px}.mrow .nm{grid-area:nm}.mrow .nm b{font-size:15px}.mrow .nm small{font-size:10px}.mrow .mwarn2{font-size:11px}
   .mrow .s{grid-area:s}.mrow .b{grid-area:b}.mrow .sp{display:none}.mrow .px b{font-size:16px}.mrow .px small{font-size:11px}
   .mnote{font-size:11px}
 }
@@ -1058,21 +1059,35 @@ async function loadMarket() {
   try { mData = demo ? demoMarket() : await (await fetch('/api/market', { cache: 'no-store' })).json(); } catch (e) { return; }
   if (mkt.classList.contains('open')) drawMarket();
 }
+// small warnings under a site's name: an old price, a missing buy, or buy above sell
+function note(r) {
+  if (!(r.sell > 0)) return '';
+  const n = [], age = r.at ? Math.round((mData.t - r.at) / 60000) : 0;
+  if (age >= 60) n.push('نرخی ' + Math.floor(age / 60) + ' کاتژمێر لەمەوبەر');
+  else if (age >= 20) n.push('نرخی ' + age + ' خولەک لەمەوبەر');
+  if (!(r.buy > 0)) n.push('کڕین نانووسێت');
+  else if (r.buy > r.sell) n.push('کڕین لە فرۆشتن زیاترە');
+  return n.length ? '<em class="mwarn2">⚠ ' + n.join(' · ') + '</em>' : '';
+}
 function drawMarket() {
   if (!mData || !mData.sites) { $('mlist').innerHTML = '<p class="mnote">چاوەڕێی نرخ…</p>'; return; }
-  const ok = mData.sites.filter(r => r.sell > 0).sort((a, b) => a.sell - b.sell || a.buy - b.buy), off = mData.sites.filter(r => !(r.sell > 0));
-  const avg = k => ok.length ? Math.round(ok.reduce((t, r) => t + r[k], 0) / ok.length) : 0;
-  $('mstats').innerHTML = ok.length ? [['r', 'هەرزانترین فرۆشتن', ok[0].sell], ['g', 'بەرزترین کڕین', Math.max.apply(null, ok.map(r => r.buy))], ['r', 'تێکڕای فرۆشتن', avg('sell')], ['g', 'تێکڕای کڕین', avg('buy')]]
+  // a price over an hour old, or with buy above sell, is not trusted: it goes below the fresh ones and stays out of the totals
+  const doubt = r => (r.at && mData.t - r.at > 3600e3) || (r.buy > 0 && r.buy > r.sell);
+  const byPrice = (a, b) => a.sell - b.sell || a.buy - b.buy;
+  const fresh = mData.sites.filter(r => r.sell > 0 && !doubt(r)).sort(byPrice), weak = mData.sites.filter(r => r.sell > 0 && doubt(r)).sort(byPrice);
+  const ok = fresh.concat(weak), off = mData.sites.filter(r => !(r.sell > 0)), stat = fresh.length ? fresh : ok;
+  const avg = k => { const a = stat.filter(r => r[k] > 0); return a.length ? Math.round(a.reduce((t, r) => t + r[k], 0) / a.length) : 0; };
+  $('mstats').innerHTML = ok.length ? [['r', 'هەرزانترین فرۆشتن', stat[0].sell], ['g', 'بەرزترین کڕین', Math.max.apply(null, stat.map(r => r.buy || 0))], ['r', 'تێکڕای فرۆشتن', avg('sell')], ['g', 'تێکڕای کڕین', avg('buy')]]
     .map(([c, l, v]) => '<div class="' + c + '"><small>' + l + '</small><b>' + fmt(v) + '</b></div>').join('') : '';
   const d = new Date(mData.t + 3 * 3600e3); $('m-time').textContent = hm(d);
   const list = $('mlist'), old = {};
   for (const el of list.children) if (el.dataset.id) old[el.dataset.id] = el.getBoundingClientRect().top;
-  list.innerHTML = ok.concat(off).map((r, i) => '<div class="mrow' + (i === 0 && r.sell > 0 ? ' best' : '') + (r.id === 'khak' ? ' ours' : '') + (r.sell > 0 ? '' : ' off') + '" data-id="' + esc(r.id) + '">' +
+  list.innerHTML = ok.concat(off).map((r, i) => '<div class="mrow' + (i === 0 && r.sell > 0 && !doubt(r) ? ' best' : '') + (r.id === 'khak' ? ' ours' : '') + (r.sell > 0 ? '' : ' off') + '" data-id="' + esc(r.id) + '">' +
     '<span class="rk">' + (r.sell > 0 ? i + 1 : '–') + '</span>' +
-    '<span class="nm"><b>' + esc(r.name) + '</b><small>' + esc(r.url) + '</small></span>' +
+    '<span class="nm"><b>' + esc(r.name) + '</b><small>' + esc(r.url) + '</small>' + note(r) + '</span>' +
     '<span class="px s"><small>فرۆشتن</small><b>' + (r.sell > 0 ? fmt(r.sell) : 'نەگەیشت') + '</b></span>' +
     '<span class="px b"><small>کڕین</small><b>' + (r.buy > 0 ? fmt(r.buy) : '—') + '</b></span>' +
-    '<span class="sp">' + (r.sell > 0 ? fmt(r.sell - r.buy) : '') + '<small>جیاوازی</small></span></div>').join('');
+    '<span class="sp">' + (r.sell > 0 && r.buy > 0 ? fmt(r.sell - r.buy) : '—') + '<small>جیاوازی</small></span></div>').join('');
   for (const el of list.children) {
     const was = old[el.dataset.id]; if (was === undefined) continue;
     const dy = was - el.getBoundingClientRect().top; if (!dy) continue;
