@@ -319,6 +319,77 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .hh small,.lh small,.th .code,.brand span,.clock b{color:#ffd36b}
 .clock{border-left-color:rgba(255,215,130,.25)}
 .lite .head,.lite .hh,.lite .lh,.lite .th,.lite .info{text-shadow:none}
+/* calculator: opens from any price on the board, or from the button by the logo */
+.brandbox{display:flex;align-items:center}
+.calcbtn{display:flex;align-items:center;margin-left:calc(var(--u)*1.4);padding:0 calc(var(--u)*1.1);height:calc(var(--u)*3.4);border:1px solid var(--ink);background:var(--gold);color:var(--ink);font:900 calc(var(--u)*1.15)/1 "Noto Kufi Arabic";cursor:pointer;white-space:nowrap}
+.calcbtn svg{width:1.35em;height:1.35em;margin-left:.5em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#wrap .q,#wrap .tile,#wrap .hh{cursor:pointer}
+.calc{position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;background:linear-gradient(120deg,#fffaf0,#f7e2a2 45%,#fff6dc);overflow:auto;transform:translate3d(0,100%,0);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s .34s}
+.calc.open{transform:translate3d(0,0,0);visibility:visible;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.lite .calc{transition:none}
+.calc [hidden]{display:none!important}
+.calc button{font-family:"Noto Kufi Arabic",sans-serif;cursor:pointer;border-radius:0}
+.chead{position:sticky;top:0;z-index:2;display:flex;align-items:center;padding:10px 24px;border-bottom:2px solid var(--amber);background:linear-gradient(180deg,rgba(255,222,150,.22),rgba(255,222,150,0) 40%),linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);color:#fff6dc}
+.chead img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px var(--g3);margin-left:14px}
+.chead div{flex:1}
+.chead b{display:block;font:700 26px/1.1 Oswald,sans-serif;letter-spacing:.16em;direction:ltr;text-align:right}
+.chead h2{margin:0;font:700 14px/1.8 "Noto Kufi Arabic";color:#ffd36b}
+.chead button{min-height:46px;padding:0 18px;margin-right:10px;border:1px solid rgba(255,215,130,.55);background:transparent;color:#fff6dc;font-weight:700;font-size:15px}
+.chead #c-close{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.cwrap{max-width:1240px;margin:0 auto;padding:22px 24px 32px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.ctabs{background:var(--paper);border:1px solid var(--line)}
+.ctabs button{display:flex;align-items:center;width:100%;min-height:44px;padding:4px 12px;border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);font-weight:700;font-size:14px;text-align:right}
+.ctabs button:last-child{border-bottom:0}
+.ctabs .flg{width:30px;margin-left:10px}
+.ctabs .nm{flex:1}
+.ctabs .cd{font:700 12px var(--mono);color:var(--muted)}
+.ctabs button[aria-pressed=true]{background:linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);color:#fff6dc}
+.ctabs button[aria-pressed=true] .cd{color:#ffd36b}
+.cttl{display:flex;align-items:center;margin:0 0 14px;font:800 24px/1.5 "Noto Kufi Arabic"}
+.cttl .flg{width:44px;margin-left:12px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ccard{background:var(--paper);border:1px solid var(--line);padding:18px}
+.ccard label{display:block;margin:0 0 6px;font-weight:700;font-size:15px}
+.cseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.cseg button{min-height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:16px}
+.cseg button[aria-pressed=true]{background:linear-gradient(90deg,#3a260e,#6a4716 50%,#3a260e);color:#ffd36b}
+.cseg .cs[aria-pressed=true]{background:#c0293b;border-color:#c0293b;color:#fff}
+.cseg .cb[aria-pressed=true]{background:#0a7a44;border-color:#0a7a44;color:#fff}
+.cinp{display:flex;align-items:center;border:1px solid var(--line);background:#fff}
+.cinp:focus-within{box-shadow:0 0 0 3px rgba(255,176,0,.45)}
+.cinp input{flex:1;width:100%;min-height:54px;padding:0 14px;border:0;outline:0;background:transparent;color:var(--ink);font:700 24px/1 var(--mono);direction:ltr;text-align:right}
+.cinp span{padding:0 14px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.chint{min-height:44px;margin:4px 0 10px;display:flex;align-items:center;font-size:13px;line-height:1.7;color:var(--muted)}
+.chint button{min-height:40px;padding:0 12px;border:1px solid var(--amber);background:#fff3d0;color:var(--ink);font-weight:700;font-size:13px}
+.cmini{display:none}
+.cchips{display:flex;flex-wrap:wrap;margin:10px 0 0 -8px}
+.cchips button{min-height:42px;margin:0 0 8px 8px;padding:0 14px;border:1px solid var(--line);background:var(--cell);color:var(--ink);font-weight:700;font-size:14px;direction:ltr}
+.cslip{position:relative;display:flex;flex-direction:column;min-height:300px;padding:26px;border:1px solid #3b2812;box-shadow:inset 0 0 0 6px #33220d,inset 0 0 0 7px rgba(255,211,107,.45);background:linear-gradient(160deg,#6a4716,#3a260e 45%,#22170a);color:#fff6dc}
+.cslip .cl{font-size:15px;color:#f3e2b3}
+.cout{display:flex;flex-wrap:wrap;align-items:baseline;direction:ltr;justify-content:flex-end;margin:8px 0 4px;font:700 48px/1.15 var(--mono);letter-spacing:-.03em}
+.cout.m{font-size:36px}.cout.s{font-size:27px}
+.cout span{font:700 20px var(--mono);color:#ffd36b;margin-left:10px;letter-spacing:0}
+.cwords{min-height:1.8em;font-weight:700;font-size:17px;color:#ffd36b}
+.ceq{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,215,130,.3);font-size:14px;line-height:2;color:#f3e2b3}
+.ceq b{display:inline-block;direction:ltr;font-family:var(--mono);color:#fff}
+.cbtns{display:flex;flex-wrap:wrap;margin:10px 0 0 -8px}
+.cbtns button{min-height:46px;margin:0 0 8px 8px;padding:0 18px;border:1px solid var(--g2);background:var(--gold);color:var(--ink);font-weight:800;font-size:14px}
+.cbtns #c-send{background:transparent;color:#fff6dc}
+@media(max-width:980px){
+  .cwrap{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+  .ctabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ctabs button{flex:none;width:92px;flex-direction:column;justify-content:flex-start;padding:9px 6px;border-bottom:0;border-left:1px solid var(--hair);font-size:12px;line-height:1.5;text-align:center}
+  .ctabs .flg{margin:0 0 5px}.ctabs .cd{display:none}
+}
+@media(max-width:760px){
+  .calcbtn{height:44px;padding:0 12px;margin-left:12px;font-size:14px}
+  .cgrid{grid-template-columns:minmax(0,1fr);gap:14px}.ccard{padding:14px}
+  .chead{padding:8px 12px}.chead img{width:42px;height:42px;margin-left:10px}.chead b{font-size:19px;letter-spacing:.1em}.chead h2{font-size:12px}
+  .chead button{padding:0 12px;margin-right:6px;font-size:13px}
+  .cttl{font-size:19px;margin-bottom:10px}.cttl .flg{width:34px}
+  .cmini{display:block;min-height:34px;padding-top:6px;font:700 19px/28px var(--mono);direction:ltr;text-align:right;color:#7a4d00}
+  .cslip{min-height:230px;padding:20px}.cout{font-size:38px}.cout.m{font-size:29px}.cout.s{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -326,7 +397,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 <div class="wrap" id="wrap">
   <header class="head">
     <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small><span>LIVE EXCHANGE RATES · UPDATED EVERY 30 SECONDS</span></small></div>
-    <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
+    <div class="brandbox"><button type="button" class="calcbtn" id="calcbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h14v19H5zM8.5 6h7v3.5h-7zM8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg>حاسیبە</button><div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div></div>
   </header>
 
   <main class="main">
@@ -364,6 +435,35 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
     <div class="mstats" id="mstats"></div>
     <div class="mlist" id="mlist"></div>
     <p class="mnote">هەرزانترین فرۆشتن لە سەرەوەیە · بۆ گەڕانەوە شاشەکە بۆ لای ڕاست ڕابکێشە</p>
+  </div>
+</section>
+<section class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="c-h" aria-hidden="true">
+  <header class="chead"><img id="c-logo" alt=""><div><b>FARONEX</b><h2 id="c-h"></h2></div><button type="button" id="c-lang"></button><button type="button" id="c-close"></button></header>
+  <div class="cwrap">
+    <nav class="ctabs" id="c-tabs"></nav>
+    <div>
+      <div class="cttl" id="c-title"></div>
+      <div class="cgrid">
+        <div class="ccard">
+          <div class="cseg" id="c-side"><button type="button" class="cs" data-k="sell"></button><button type="button" class="cb" data-k="buy"></button></div>
+          <label for="c-rate" id="c-rate-l"></label>
+          <div class="cinp"><input id="c-rate" inputmode="decimal" autocomplete="off"><span id="c-rate-u"></span></div>
+          <div class="chint" id="c-hint"></div>
+          <div class="cseg" id="c-dir"><button type="button" data-k="a"></button><button type="button" data-k="b"></button></div>
+          <label for="c-amt" id="c-amt-l"></label>
+          <div class="cinp"><input id="c-amt" inputmode="decimal" autocomplete="off" placeholder="0"><span id="c-amt-u"></span></div>
+          <div class="cmini" id="c-mini" aria-hidden="true"></div>
+          <div class="cchips" id="c-chips"></div>
+        </div>
+        <div class="cslip" aria-live="polite">
+          <div class="cl" id="c-out-l"></div>
+          <div class="cout" id="c-out"></div>
+          <div class="cwords" id="c-words"></div>
+          <div class="ceq" id="c-eq"></div>
+          <div class="cbtns"><button type="button" id="c-copy"></button><button type="button" id="c-send"></button></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 <div class="admin" id="admin" role="dialog" aria-modal="true" aria-labelledby="atitle">
@@ -501,6 +601,7 @@ async function load() {
   if (first) rotate();
   if (!$('admin').classList.contains('open')) drawAdmin();
   drawGuard();
+  syncCalc();
 }
 
 // rolling digits
@@ -746,6 +847,158 @@ $('save').addEventListener('click', async () => {
   } catch (e) { $('amsg').textContent = '❌ پاشەکەوت نەکرا، دووبارە هەوڵ بدەرەوە'; }
 });
 
+// ---------- Calculator ----------
+// Opens with the currency and the buy or sell price that was tapped, as it stands at that moment.
+// The price stays put while someone is calculating; if the board moves, a button offers the new one.
+// per: how many units the board's price is for. usd: true = price is dollars for `per` units,
+// false = price is units for 100 dollars. Currencies not listed here have no known basis, so they don't open.
+const CCY = {
+  IQD: { usd: false, chips: [1e6, 5e6, 1e7, 5e7, 1e8] },
+  EUR: { usd: true, per: 100 }, GBP: { usd: true, per: 100 }, CHF: { usd: true, per: 100 }, CAD: { usd: true, per: 100 }, AUD: { usd: true, per: 100 },
+  SEK: { usd: true, per: 1000, chips: [500, 1000, 5000, 10000] }, NOK: { usd: true, per: 1000, chips: [500, 1000, 5000, 10000] }, DKK: { usd: true, per: 1000, chips: [500, 1000, 5000, 10000] },
+  TRY: { usd: false, chips: [1000, 5000, 10000, 50000] }, IRR: { usd: false, chips: [1e6, 5e6, 1e7, 5e7] },
+  JOD: { usd: false }, SAR: { usd: false, chips: [100, 300, 500, 1000] }, AED: { usd: false },
+};
+const CTX = {
+  ckb: {
+    h: 'حاسیبەی دراو', close: 'گەڕانەوە', other: 'عربي', sell: 'فرۆشتن', buy: 'کڕین', dollar: 'دۆلار', and: ' و ', cent: 'سەنت', th: 'هەزار', mil: 'ملیۆن', bil: 'ملیار',
+    rate: (n, a, b) => 'نرخی ' + n + ' ' + a + ' بە ' + b, amt: n => 'بڕی ' + n, to: n => 'دەکاتە بە ' + n, live: t => 'نرخی داشبۆرد · کاتژمێر ' + t, now: p => 'نرخی ئێستای داشبۆرد: ' + p + ' — دایبنێ', wait: 'چاوەڕێی نرخ… دەتوانیت خۆت بینووسیت',
+    copy: 'لەبەرگرتنەوەی ئەنجام', copied: 'لەبەرگیرایەوە ✓', fail: 'نەتوانرا', send: 'بیگۆڕە بۆ دینار', price: 'نرخ',
+    n: { IQD: ['دۆلار / دینار', 'دینار'], EUR: ['یورۆ', 'یورۆ'], GBP: ['پاوەندی بەریتانی', 'پاوەند'], TRY: ['لیرەی تورکی', 'لیرە'], IRR: ['تمەنی ئێرانی', 'تمەن'], JOD: ['دیناری ئوردنی', 'ئوردنی'], SAR: ['ریالی سعودی', 'ریال'], AED: ['درهەمی ئیمارات', 'درهەم'], SEK: ['کرۆنی سویدی', 'کرۆن'], NOK: ['کرۆنی نەرویج', 'کرۆن'], DKK: ['کرۆنی دانیمارک', 'کرۆن'], CHF: ['فرانکی سویسری', 'فرانک'], CAD: ['دۆلاری کەنەدا', 'کەنەدی'], AUD: ['دۆلاری ئوسترالیا', 'ئوسترالی'] },
+  },
+  ar: {
+    h: 'حاسبة العملات', close: 'رجوع', other: 'کوردی', sell: 'بيع', buy: 'شراء', dollar: 'دولار', and: ' و ', cent: 'سنت', th: 'ألف', mil: 'مليون', bil: 'مليار',
+    rate: (n, a, b) => 'سعر ' + n + ' ' + a + ' مقابل ' + b, amt: n => 'المبلغ: ' + n, to: n => 'يساوي: ' + n, live: t => 'سعر اللوحة · الساعة ' + t, now: p => 'سعر اللوحة الآن: ' + p + ' — استخدمه', wait: 'بانتظار السعر… يمكنك كتابته بنفسك',
+    copy: 'نسخ النتيجة', copied: 'تم النسخ ✓', fail: 'تعذّر النسخ', send: 'حوّله إلى دينار', price: 'السعر',
+    n: { IQD: ['دولار / دينار', 'دينار'], EUR: ['يورو', 'يورو'], GBP: ['جنيه إسترليني', 'إسترليني'], TRY: ['ليرة تركية', 'ليرة'], IRR: ['تومان إيراني', 'تومان'], JOD: ['دينار أردني', 'أردني'], SAR: ['ريال سعودي', 'ريال'], AED: ['درهم إماراتي', 'درهم'], SEK: ['كرونة سويدية', 'كرونة'], NOK: ['كرونة نرويجية', 'كرونة'], DKK: ['كرونة دنماركية', 'كرونة'], CHF: ['فرنك سويسري', 'فرنك'], CAD: ['دولار كندي', 'كندي'], AUD: ['دولار أسترالي', 'أسترالي'] },
+  },
+};
+let cLang = 'ckb'; try { if (localStorage.getItem('calcLang') === 'ar') cLang = 'ar'; } catch (e) {}
+const ct = k => CTX[cLang][k];
+// dir a: the pair's first side is typed (dollars for the dinar, the currency itself for the others); b: the reverse
+const C = { code: 'IQD', side: 'sell', dir: 'a', t: 0, edited: false, out: 0, usd: 0 };
+const cNorm = s => String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).replace(/٫/g, '.').replace(/[^\d.]/g, '');
+// typed text -> tidy text with thousands commas, at most `len` digits and `dec` decimals
+function cTidy(s, dec, len) {
+  s = cNorm(s); const i = s.indexOf('.');
+  const a = (i < 0 ? s : s.slice(0, i)).replace(/^0+(?=\d)/, '').slice(0, len || 12), b = i < 0 ? null : s.slice(i + 1).replace(/\./g, '').slice(0, dec);
+  return (a ? Number(a).toLocaleString('en-US') : b !== null ? '0' : '') + (b !== null ? '.' + b : '');
+}
+// text -> whole number of 1/10^dec parts, so nothing is lost to binary fractions
+const cInt = (s, dec) => { const p = cNorm(s).split('.'); return Number((p[0] || '0') + ((p[1] || '') + '0000').slice(0, dec)); };
+// a × b ÷ d, rounded half up; exact where the browser has BigInt, plain numbers on old TVs
+const mulDiv = (a, b, d) => {
+  if (!window.BigInt) return Math.round(a * b / d);
+  const B = window.BigInt, two = B(2), D = B(d); return Number((B(a) * B(b) * two + D) / (two * D));
+};
+const cMoney = c => { const f = c % 100; return Math.floor(c / 100).toLocaleString('en-US') + (f ? '.' + pad(f) : ''); };
+const cNum = v => v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 4 : 6 });
+function cWords(v) {
+  const p = [], add = (n, u) => { if (n) p.push(n + (u ? ' ' + u : '')); };
+  add(Math.floor(v / 1e9), ct('bil')); add(Math.floor(v % 1e9 / 1e6), ct('mil')); add(Math.floor(v % 1e6 / 1e3), ct('th')); add(v % 1e3);
+  return p.join(ct('and')) || '0';
+}
+const cLive = () => {
+  if (!live) return 0;
+  const r = C.code === 'IQD' ? live : others().find(x => x.code === C.code);
+  return r ? r[C.side] : 0;
+};
+const cFrom = () => C.code === 'IQD' ? C.dir === 'a' : C.dir === 'b'; // true = dollars are typed
+function cSetRate() { const p = cLive(); C.edited = false; C.t = live ? live.t : 0; $('c-rate').value = p ? cTidy(p, 4) : ''; }
+function cHint() {
+  const p = cLive(), el = $('c-hint');
+  if (!p) { el.textContent = ct('wait'); return; }
+  if (cInt($('c-rate').value, 4) === cInt(p, 4)) { el.textContent = ct('live')(hm(erbil(C.t))); return; }
+  el.innerHTML = '<button type="button">' + ct('now')('<span class="n">' + cTidy(p, 4) + '</span>') + '</button>';
+}
+function cCalc() {
+  const k = CCY[C.code], R = cInt($('c-rate').value, 4), A = cInt($('c-amt').value, 2), fromUsd = cFrom(), iqd = C.code === 'IQD';
+  const unit = ct('n')[C.code][1], usdW = ct('dollar');
+  // R is the price in 1/10000 parts, so `one` hundred dollars (or `per` units) weighs per × 10000
+  const base = (k.usd ? k.per : 100) * 1e4;
+  if (R) {
+    const u = k.usd ? R / base : base / R; // dollars for one unit
+    $('c-eq').innerHTML = iqd ? '1 ' + usdW + ' = <b>' + cNum(1 / u) + '</b> ' + unit + ' · 1 ' + ct('mil') + ' ' + unit + ' = <b>' + cMoney(mulDiv(1e8, base, R)) + '</b> ' + usdW
+      : '1 ' + unit + ' = <b>' + cNum(u) + '</b> ' + usdW + ' · 1 ' + usdW + ' = <b>' + cNum(1 / u) + '</b> ' + unit;
+  } else $('c-eq').textContent = '—';
+  $('c-send').hidden = iqd;
+  let text = '—', words = ''; C.out = C.usd = 0;
+  if (R && A) {
+    let o = k.usd === fromUsd ? mulDiv(A, base, R) : mulDiv(A, R, base);
+    if (iqd && fromUsd) o = mulDiv(o, 1, 100) * 100; // no fractions of a dinar
+    C.out = o; C.usd = fromUsd ? A : o; text = cMoney(o);
+    const f = o % 100;
+    words = cWords(Math.floor(o / 100)) + ' ' + (fromUsd ? unit : usdW) + (f ? ct('and') + (fromUsd ? '0.' + pad(f) : f + ' ' + ct('cent')) : '');
+  }
+  $('c-out').className = 'cout' + (text.length > 17 ? ' s' : text.length > 11 ? ' m' : '');
+  $('c-out').innerHTML = text + '<span>' + (fromUsd ? (C.code === 'IRR' ? 'TOMAN' : C.code) : 'USD') + '</span>';
+  $('c-words').textContent = words;
+  $('c-mini').textContent = C.out ? '= ' + $('c-out').textContent.replace(/([A-Z]+)$/, ' $1') : ''; // phone: stays above the keyboard
+}
+function drawCalc() {
+  const k = CCY[C.code], n = ct('n')[C.code], usdW = ct('dollar'), fromUsd = cFrom(), iqd = C.code === 'IQD';
+  $('calc').lang = cLang;
+  $('c-h').textContent = ct('h'); $('c-close').textContent = ct('close'); $('c-lang').textContent = ct('other');
+  $('c-tabs').innerHTML = ['IQD'].concat(others().map(r => r.code).filter(c => c !== 'IQD' && CCY[c])).map(c =>
+    '<button type="button" data-c="' + c + '" aria-pressed="' + (c === C.code) + '">' + flag(c === 'IQD' ? 'USD' : c) + '<span class="nm">' + ct('n')[c][0] + '</span><span class="cd">' + (c === 'IQD' ? 'USD' : c) + '</span></button>').join('');
+  $('c-title').innerHTML = flag(iqd ? 'USD' : C.code) + '<span>' + (iqd ? n[0] : n[0] + ' / ' + usdW) + '</span>';
+  for (const b of $('c-side').children) { b.textContent = ct(b.getAttribute('data-k')); b.setAttribute('aria-pressed', b.getAttribute('data-k') === C.side); }
+  const pair = iqd ? [usdW, n[1]] : [n[1], usdW];
+  for (const b of $('c-dir').children) { const a = b.getAttribute('data-k') === 'a'; b.textContent = a ? pair[0] + ' ← ' + pair[1] : pair[1] + ' ← ' + pair[0]; b.setAttribute('aria-pressed', (C.dir === 'a') === a); }
+  $('c-rate-l').textContent = k.usd ? ct('rate')(fmt(k.per), n[1], usdW) : ct('rate')('100', usdW, n[1]);
+  $('c-rate-u').textContent = k.usd ? usdW : n[1];
+  $('c-amt-l').textContent = ct('amt')(fromUsd ? usdW : n[1]); $('c-amt-u').textContent = fromUsd ? '$' : n[1];
+  $('c-out-l').textContent = ct('to')(fromUsd ? n[1] : usdW);
+  $('c-chips').innerHTML = (fromUsd ? [100, 500, 1000, 5000, 10000] : k.chips || [100, 500, 1000, 5000]).map(v => '<button type="button" data-v="' + v + '">' + (fromUsd ? '$' : '') + (v >= 1e6 ? '<span dir="rtl">' + v / 1e6 + ' ' + ct('mil') + '</span>' : fmt(v)) + '</button>').join('');
+  $('c-copy').textContent = ct('copy'); $('c-send').textContent = ct('send');
+  cHint(); cCalc();
+}
+function cPick(code, side) {
+  C.code = code; C.side = side; C.dir = 'a'; $('c-amt').value = ''; cSetRate(); drawCalc();
+  const on = $('c-tabs').querySelector('[aria-pressed=true]'), box = $('c-tabs');
+  if (on) box.scrollLeft += on.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - on.offsetWidth) / 2;
+}
+function openCalc(code, side) {
+  if (!CCY[code]) return;
+  $('c-logo').src = document.querySelector('.brand img').src;
+  cPick(code, side); $('calc').scrollTop = 0;
+  $('calc').classList.add('open'); $('calc').setAttribute('aria-hidden', 'false');
+  // with a mouse, typing can start at once; on a phone the keyboard would cover the result
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => { if ($('calc').classList.contains('open')) $('c-amt').focus({ preventScroll: true }); }, 360);
+}
+const closeCalc = () => { $('calc').classList.remove('open'); $('calc').setAttribute('aria-hidden', 'true'); if (document.activeElement) document.activeElement.blur(); };
+// a new board price arrived: follow it only while nothing has been typed
+function syncCalc() {
+  if (!$('calc').classList.contains('open')) return;
+  if (!C.edited && !$('c-amt').value) { cSetRate(); cCalc(); }
+  if (!$('c-tabs').children[1]) drawCalc(); else cHint();
+}
+let swipedAt = 0;
+$('wrap').addEventListener('click', e => {
+  if (Date.now() - swipedAt < 400) return; // the end of a mouse swipe, not a tap
+  const at = s => e.target.closest(s), tile = at('.tile');
+  if (at('#calcbtn')) openCalc('IQD', 'sell');
+  else if (tile) openCalc(tile.id.slice(2), at('.b') ? 'buy' : 'sell');
+  else if (at('.q') || at('.hh')) openCalc('IQD', at('.q.buy') ? 'buy' : 'sell');
+});
+$('c-close').addEventListener('click', closeCalc);
+$('c-lang').addEventListener('click', () => { cLang = cLang === 'ar' ? 'ckb' : 'ar'; try { localStorage.setItem('calcLang', cLang); } catch (e) {} drawCalc(); });
+$('c-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cPick(b.getAttribute('data-c'), C.side); });
+$('c-side').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { C.side = b.getAttribute('data-k'); cSetRate(); drawCalc(); } });
+$('c-dir').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { C.dir = b.getAttribute('data-k'); $('c-amt').value = ''; drawCalc(); } });
+$('c-hint').addEventListener('click', e => { if (e.target.closest('button')) { cSetRate(); cHint(); cCalc(); } });
+$('c-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('c-amt').value = fmt(+b.getAttribute('data-v')); cCalc(); } });
+$('c-rate').addEventListener('input', e => { e.target.value = cTidy(e.target.value, 4); C.edited = true; cHint(); cCalc(); });
+$('c-amt').addEventListener('input', e => { e.target.value = cTidy(e.target.value, 2, cFrom() ? 9 : 12); cCalc(); });
+$('c-send').addEventListener('click', () => { if (!C.usd) return; const v = cMoney(C.usd); cPick('IQD', C.side); $('c-amt').value = v; cCalc(); });
+$('c-copy').addEventListener('click', async () => {
+  if (!C.out) return;
+  const unit = ct('n')[C.code][1], a = cFrom() ? '$' : unit, b = cFrom() ? unit : '$';
+  const text = $('c-amt').value + ' ' + a + ' = ' + cMoney(C.out) + ' ' + b + ' (' + ct('price') + ': ' + $('c-rate').value + ')';
+  try { await navigator.clipboard.writeText(text); $('c-copy').textContent = ct('copied'); } catch (e) { $('c-copy').textContent = ct('fail'); }
+  setTimeout(() => { $('c-copy').textContent = ct('copy'); }, 1600);
+});
+
 tick(); setInterval(tick, 5000);
 load(); setInterval(load, demo ? 4000 : 30000);
 // ---- Market page: swipe left to open, right to close; reads /api/market every 30 s ----
@@ -761,8 +1014,9 @@ const goLeft = () => { if (isOpen('mkt')) mOpen(false); else if (!isOpen('admin'
   let x0 = null, y0 = 0;
   const start = (x, y, t) => { x0 = /INPUT|TEXTAREA/.test(t.tagName) ? null : x; y0 = y; };
   const end = (x, y) => {
-    if (x0 === null) return; const dx = x - x0, dy = y - y0; x0 = null;
+    if (x0 === null || isOpen('calc')) { x0 = null; return; } const dx = x - x0, dy = y - y0; x0 = null;
     if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    swipedAt = Date.now();
     if (dx < 0) goRight(); else goLeft();
   };
   addEventListener('touchstart', e => { const t = e.touches[0]; start(t.clientX, t.clientY, e.target); }, { passive: true });
@@ -772,6 +1026,7 @@ const goLeft = () => { if (isOpen('mkt')) mOpen(false); else if (!isOpen('admin'
   addEventListener('keydown', e => {
     const k = e.key, typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
     const back = k === 'Escape' || k === 'GoBack' || k === 'BrowserBack' || e.keyCode === 461 || e.keyCode === 10009 || (k === 'Backspace' && !typing);
+    if (isOpen('calc')) { if (back) { e.preventDefault(); closeCalc(); } return; }
     if (isOpen('admin')) { if (back) { e.preventDefault(); closeAdmin(); } return; } // arrows move between the admin's buttons
     if (back && isOpen('mkt')) { e.preventDefault(); mOpen(false); return; }
     if (typing) return;
