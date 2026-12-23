@@ -183,16 +183,6 @@ const SITES = [
   { id: 'berat', name: 'بێرات', url: 'berat', get: async () => {
     const t = strip(await livewire('https://berat.innovation-pulsehub.com')), m = t.match(/دۆلاری ئەمریکی\\D*?([\\d,]{6,})\\D+?([\\d,]{6,})/);
     return { buy: n0(m[1]), sell: n0(m[2]) }; } },
-  { id: 'xeiqd', name: 'XEIQD', url: 'xeiqd.com', get: async () => {
-    const h = await (await page('https://xeiqd.com/en/usd/erbil')).text();
-    const v = w => h.match(new RegExp('>\\\\s*' + w + '\\\\s*</p>[\\\\s\\\\S]*?class="num[^"]*"[^>]*>([\\\\d,]+)<[\\\\s\\\\S]*?datetime="([^"]+)"'));
-    const s = v('Sell'), b = v('Buy');
-    return { buy: n0(b[1]), sell: n0(s[1]), at: Math.min(Date.parse(s[2]), Date.parse(b[2])) || 0 }; } },
-  { id: 'dukan', name: 'دوکان هەولێر', url: 'dukanerbil.com', get: async () => {
-    const h = await (await page('https://dukanerbil.com/ar/dollar/')).text();
-    const m = h.match(/البيع ([\\d,]+) والشراء ([\\d,]+)/);
-    if (m) return { buy: n0(m[2]), sell: n0(m[1]) };
-    return { buy: 0, sell: n0(h.match(/data-sell="([\\d.]+)"/)[1]) }; } },
 ];
 async function market() {
   const out = await Promise.all(SITES.map(async s => {

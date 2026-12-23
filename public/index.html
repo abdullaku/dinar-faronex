@@ -1055,7 +1055,7 @@ const goLeft = () => { if (isOpen('mkt')) mOpen(false); else if (!isOpen('admin'
 })();
 function demoMarket() {
   const base = live ? live.sell : 168350, w = () => Math.round((Math.random() - .5) * 6) * 50;
-  return { t: Date.now(), sites: [['khak', 'خاکی شەقڵاوە', 'khakishaqlawa.com'], ['hatwan', 'هەتوان', 'hatwan.co'], ['borsa', 'بورصة العالم', 'borsa-alam.com'], ['cashnrx', 'Cash NRX', 'cashnrx'], ['berat', 'بێرات', 'berat'], ['xeiqd', 'XEIQD', 'xeiqd.com'], ['dukan', 'دوکان هەولێر', 'dukanerbil.com']]
+  return { t: Date.now(), sites: [['khak', 'خاکی شەقڵاوە', 'khakishaqlawa.com'], ['hatwan', 'هەتوان', 'hatwan.co'], ['borsa', 'بورصة العالم', 'borsa-alam.com'], ['cashnrx', 'Cash NRX', 'cashnrx'], ['berat', 'بێرات', 'berat']]
     .map(([id, name, url]) => { const sell = base + w(); return { id, name, url, sell, buy: sell - 50 - Math.abs(w()) }; }) };
 }
 async function loadMarket() {
