@@ -87,6 +87,24 @@ export class Settings extends DurableObject {
     return { sell: g.sell, buy: g.buy, rates, held: held ? { since: held.since, usd: held.usd, fx: held.fx } : null };
   }
 
+  // Market sites: remember each site's last buy and last sell separately. A side that is missing or
+  // unchanged keeps its last value; a site that does not answer shows its last prices, marked as old.
+  async mergeMarket(sites, now) {
+    const m = (await this.ctx.storage.get('mkt')) || {}; let dirty = false;
+    const out = sites.map(s => {
+      const o = m[s.id] || (m[s.id] = {});
+      for (const k of ['sell', 'buy']) if (s[k] > 0 && s[k] !== o[k]) { o[k] = s[k]; o[k + 'T'] = now; dirty = true; }
+      const r = { id: s.id, name: s.name, url: s.url, at: s.at || 0, sellT: o.sellT || 0, buyT: o.buyT || 0 };
+      if (s.error) {
+        if (!(o.sell > 0)) return Object.assign(r, { error: s.error });
+        return Object.assign(r, { sell: o.sell, buy: o.buy || 0, kept: 'all' });
+      }
+      return Object.assign(r, { sell: s.sell, buy: s.buy > 0 ? s.buy : (o.buy || 0), kept: !(s.buy > 0) && o.buy > 0 ? 'buy' : '' });
+    });
+    if (dirty) await this.ctx.storage.put('mkt', m);
+    return out;
+  }
+
   // Admin accepts the held prices as the new good ones.
   async accept() {
     const held = await this.ctx.storage.get('held'), g = await this.ctx.storage.get('good');
@@ -214,7 +232,7 @@ export default {
       const cache = caches.default, key = new Request(url.origin + '/api/market');
       let hit = await cache.match(key);
       if (hit) return new Response(hit.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-      const res = new Response(JSON.stringify(await market()), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=25' } });
+      const res = new Response(JSON.stringify(await (async () => { const r = await market(); r.sites = await store.mergeMarket(r.sites, r.t); return r; })()), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=25' } });
       await cache.put(key, res.clone());
       return new Response(res.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
