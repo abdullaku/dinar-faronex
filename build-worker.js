@@ -127,6 +127,62 @@ async function sourcePrice(env) {
   return { buy: num(m[1]), sell: num(m[2]) };
 }
 
+
+// ---- Market page: dollar buy/sell from other Erbil exchange sites (read live, nothing stored) ----
+const UA = { 'user-agent': 'Mozilla/5.0 (dinar-board)' };
+const n0 = s => Number(String(s).replace(/[^\\d.]/g, ''));
+const strip = h => h.replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<!--[\\s\\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ');
+const unesc = s => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, '&');
+async function page(url, init) {
+  const r = await fetch(url, Object.assign({ headers: UA, signal: AbortSignal.timeout(9000) }, init));
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r;
+}
+async function livewire(base) {
+  const r = await page(base + '/show-currencies'), html = await r.text();
+  const cookie = (r.headers.getSetCookie ? r.headers.getSetCookie() : []).map(c => c.split(';')[0]).join('; ');
+  if (/data-currency="USD"/.test(html) || /دۆلاری ئەمریکی/.test(strip(html)) && /16\\d,\\d{3}/.test(strip(html))) return html;
+  const tok = html.match(/data-csrf="([^"]+)"/)[1], snap = unesc(html.match(/wire:snapshot="([^"]+)"/)[1]);
+  const lazy = html.match(/__lazyLoad\\(([^)]*)\\)/);
+  if (!lazy) throw new Error('no data');
+  const body = JSON.stringify({ _token: tok, components: [{ snapshot: snap, updates: {}, calls: [{ path: '', method: '__lazyLoad', params: [unesc(lazy[1]).replace(/^'|'$/g, '')] }] }] });
+  const u = await page(base + '/livewire/update', { method: 'POST', body, headers: Object.assign({}, UA, { 'content-type': 'application/json', 'x-livewire': '', cookie, referer: base + '/show-currencies' }) });
+  return (await u.json()).components[0].effects.html || '';
+}
+const SITES = [
+  { id: 'khak', name: 'خاکی شەقڵاوە', url: 'khakishaqlawa.com', get: async () => {
+    const j = await (await page('https://khakishaqlawa.com/api/rates.php?scope=public')).json();
+    const r = (j.rows || []).find(x => x.e_name === 'IQD'); return { buy: n0(r.buy), sell: n0(r.sell) }; } },
+  { id: 'hatwan', name: 'هەتوان', url: 'hatwan.co', get: async () => {
+    const h = await (await page('https://hatwan.co/')).text(), v = side => n0(h.match(new RegExp('data-value="([\\\\d.]+)"[^>]*?data-code="USD"[^>]*?data-side="' + side + '"'))[1]);
+    return { buy: v('buy'), sell: v('sell') }; } },
+  { id: 'borsa', name: 'بورصة العالم', url: 'borsa-alam.com', get: async () => {
+    const h = await (await page('https://borsa-alam.com/')).text();
+    return { buy: n0(h.match(/id="buy-1"[^>]*>([\\d,]+)</)[1]), sell: n0(h.match(/id="sell-1"[^>]*>([\\d,]+)</)[1]) }; } },
+  { id: 'cashnrx', name: 'Cash NRX', url: 'cashnrx', get: async () => {
+    const h = await livewire('https://cashnrx.innovation-pulsehub.com'), m = h.match(/data-currency="USD"[\\s\\S]*?data-buy="([\\d.]+)"[\\s\\S]*?data-sell="([\\d.]+)"/);
+    return { buy: n0(m[1]), sell: n0(m[2]) }; } },
+  { id: 'berat', name: 'بێرات', url: 'berat', get: async () => {
+    const t = strip(await livewire('https://berat.innovation-pulsehub.com')), m = t.match(/دۆلاری ئەمریکی\\D*?([\\d,]{6,})\\D+?([\\d,]{6,})/);
+    return { buy: n0(m[1]), sell: n0(m[2]) }; } },
+  { id: 'xeiqd', name: 'XEIQD', url: 'xeiqd.com', get: async () => {
+    const h = await (await page('https://xeiqd.com/en/usd/erbil')).text(), v = w => n0(h.match(new RegExp('>\\\\s*' + w + '\\\\s*</p>[\\\\s\\\\S]*?class="num[^"]*"[^>]*>([\\\\d,]+)<'))[1]);
+    return { buy: v('Buy'), sell: v('Sell') }; } },
+  { id: 'dukan', name: 'دوکان هەولێر', url: 'dukanerbil.com', get: async () => {
+    const h = await (await page('https://dukanerbil.com/ar/dollar/')).text(), m = h.match(/البيع ([\\d,]+) والشراء ([\\d,]+)/);
+    return { buy: n0(m[2]), sell: n0(m[1]) }; } },
+];
+async function market() {
+  const out = await Promise.all(SITES.map(async s => {
+    try {
+      const p = await s.get();
+      if (!(p.buy > 100000 && p.buy < 250000 && p.sell > 100000 && p.sell < 250000)) throw new Error('bad price');
+      return { id: s.id, name: s.name, url: s.url, buy: p.buy, sell: p.sell };
+    } catch (e) { return { id: s.id, name: s.name, url: s.url, error: String(e && e.message || e).slice(0, 60) }; }
+  }));
+  return { t: Date.now(), sites: out };
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -145,6 +201,16 @@ export default {
       } catch (e) {
         return json({ status: 'error', error: e.message });
       }
+    }
+
+    if (url.pathname === '/api/market') {
+      // shared by every screen for 25 s so the sites are read about twice a minute, not once per screen
+      const cache = caches.default, key = new Request(url.origin + '/api/market');
+      let hit = await cache.match(key);
+      if (hit) return new Response(hit.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+      const res = new Response(JSON.stringify(await market()), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=25' } });
+      await cache.put(key, res.clone());
+      return new Response(res.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
 
     if (url.pathname === '/api/accept' && req.method === 'POST') return json({ ok: await store.accept() });
