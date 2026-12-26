@@ -390,6 +390,39 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
   .cmini{display:block;min-height:34px;padding-top:6px;font:700 19px/28px var(--mono);direction:ltr;text-align:right;color:#7a4d00}
   .cslip{min-height:230px;padding:20px}.cout{font-size:38px}.cout.m{font-size:29px}.cout.s{font-size:21px}
 }
+/* soft look: round corners, light borders, soft shadows (the bottom info bar and ticker stay square) */
+:root{--R:calc(var(--u)*.75);--line:rgba(59,40,18,.18);--hair:rgba(59,40,18,.12)}
+.panel,.tile{border-radius:var(--R);border:1px solid rgba(59,40,18,.16);box-shadow:0 calc(var(--u)*.35) calc(var(--u)*1.4) rgba(80,52,10,.16),0 1px 2px rgba(80,52,10,.10);overflow:hidden}
+.hh,.lh,.th{border-bottom:1px solid rgba(255,215,130,.25)}
+.th{border-bottom:2px solid rgba(255,176,0,.55)}
+.head{border-bottom:1px solid rgba(255,176,0,.6);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.2) rgba(60,38,8,.25)}
+.q{border-radius:calc(var(--R)*.85)}
+.q.sell{border-color:rgba(229,38,60,.28)}.q.buy{border-color:rgba(0,168,90,.28)}
+.pill{border-radius:calc(var(--u)*.35)}
+.chip{border-radius:calc(var(--u)*.35);border-color:rgba(59,40,18,.12)}
+.chip.up,.chip.down{border-left-width:1px}
+.tr .s,.tr .b,.tf{border-radius:calc(var(--u)*.35)}
+.tr .s{border-color:rgba(229,38,60,.22)}.tr .b{border-color:rgba(0,168,90,.22)}
+.stats>div{border-color:rgba(59,40,18,.12)!important}
+.list li{border-color:rgba(59,40,18,.10)!important}
+.bg:after{opacity:.45}
+/* market page */
+.mhd{box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.2) rgba(60,38,8,.25);border-bottom-width:1px}
+.mstats div,.mrow{border-radius:var(--R);border:1px solid rgba(59,40,18,.16)!important;box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.2) rgba(80,52,10,.14)}
+.mrow .rk{border-radius:calc(var(--u)*.45)}
+.mrow .px{border-radius:calc(var(--u)*.4)}
+.mrow .s{border-color:rgba(229,38,60,.25)}.mrow .b{border-color:rgba(0,168,90,.25)}
+.mrow.best{outline:0;box-shadow:0 0 0 2px var(--amber),0 calc(var(--u)*.4) calc(var(--u)*1.5) rgba(255,176,0,.3)}
+/* admin page */
+.apanel{border-radius:16px;border:1px solid rgba(59,40,18,.16);box-shadow:0 12px 36px rgba(80,52,10,.20);overflow:hidden}
+.box,.guard,.mwarn{border-radius:12px;overflow:hidden;border-color:rgba(59,40,18,.16)}
+.mode button,.admin button,.admin input,.step,.opt{border-radius:10px}
+.mode button{border-width:1px;border-color:rgba(59,40,18,.2)}
+/* calculator */
+.chead{box-shadow:0 4px 16px rgba(60,38,8,.25)}
+.ctabs,.ccard,.cinp,.cslip{border-radius:14px;overflow:hidden}
+.ctabs,.ccard,.cinp{border-color:rgba(59,40,18,.16);box-shadow:0 8px 24px rgba(80,52,10,.14)}
+.calc button{border-radius:10px}
 </style>
 </head>
 <body>
