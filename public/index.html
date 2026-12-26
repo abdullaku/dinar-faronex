@@ -396,7 +396,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 <div class="bg"><i></i></div>
 <div class="wrap" id="wrap">
   <header class="head">
-    <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small><span>LIVE EXCHANGE RATES · UPDATED EVERY 30 SECONDS</span></small></div>
+    <div class="title"><h1>نرخی ڕاستەوخۆی دراوەکان</h1><small><span>LIVE EXCHANGE RATES · UPDATED EVERY 5 SECONDS</span></small></div>
     <div class="brand"><img src="/*LOGO*/" alt="FARONEX"><div><b class="gt">FARONEX</b><span>فارۆنێکس بۆ ئاڵوگۆڕی دراو</span><em>CURRENCY EXCHANGE · ERBIL</em></div></div>
   </header>
 
@@ -470,7 +470,7 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
   <div class="apanel">
     <div class="phead"><b class="gt">FARONEX</b><h2 id="atitle">ڕێکخستنی ئادمین</h2></div>
     <div class="pbody">
-    <div class="mode" id="mode"><button type="button" data-m="auto">خۆکار · لە سەرچاوە<small>نرخ هەر ٣٠ چرکە لە سەرچاوە دێت</small></button><button type="button" class="off" data-m="manual">سەرچاوە بکوژێنەوە<small>نرخ بە دەست دادەنێیت</small></button></div>
+    <div class="mode" id="mode"><button type="button" data-m="auto">خۆکار · لە سەرچاوە<small>نرخ هەر ٥ چرکە لە سەرچاوە دێت</small></button><button type="button" class="off" data-m="manual">سەرچاوە بکوژێنەوە<small>نرخ بە دەست دادەنێیت</small></button></div>
     <div id="manual" hidden></div>
     <div id="autoBox">
     <p class="mute">بڕێک دینار بخە سەر نرخ یان لێی کەم بکەرەوە. دوای پاشەکەوتکردن، لە هەموو شاشەکاندا دەگۆڕێت.</p>
@@ -747,7 +747,7 @@ function rotate() {
   const facts = [
     ['بەرزترین نرخی دۆلار ئەمڕۆ: ' + fmt(day.hi) + ' · نزمترین: ' + fmt(day.lo), 'USD'],
     ['نرخی ١ دۆلار: ' + fmt(live.sell / 100) + ' دینار', 'USD'],
-    ['نرخەکان هەر ٣٠ چرکە جارێک ڕاستەوخۆ نوێ دەبنەوە'],
+    ['نرخەکان هەر ٥ چرکە جارێک ڕاستەوخۆ نوێ دەبنەوە'],
   ].concat(others().map(r => [nameOf(r) + ' · فرۆشتن ' + fmtR(r.sell, r.d) + ' · کڕین ' + fmtR(r.buy, r.d), r.code]));
   const f = facts[infoI++ % facts.length];
   setMsg('info', f[0], f[1]);
@@ -1019,12 +1019,12 @@ $('c-copy').addEventListener('click', async () => {
 });
 
 tick(); setInterval(tick, 5000);
-load(); setInterval(load, demo ? 4000 : 30000);
+load(); setInterval(load, demo ? 4000 : 5000);
 // ---- Market page: swipe left to open, right to close; reads /api/market every 30 s ----
 const mkt = $('mkt');
 let mData = null;
 const isOpen = id => $(id).classList.contains('open');
-const mOpen = v => { mkt.classList.toggle('open', v); mkt.setAttribute('aria-hidden', v ? 'false' : 'true'); if (v) drawMarket(); };
+const mOpen = v => { mkt.classList.toggle('open', v); mkt.setAttribute('aria-hidden', v ? 'false' : 'true'); if (v) { drawMarket(); loadMarket(); } };
 // Three screens side by side: admin (left) · dashboard (middle) · market (right).
 // Swipe left moves one screen to the right, swipe right moves one to the left.
 const goRight = () => { if (isOpen('admin')) closeAdmin(); else if (!isOpen('mkt')) mOpen(true); };
@@ -1107,7 +1107,7 @@ function drawMarket() {
     el.classList.add('moved'); el.style.transform = '';
   }
 }
-loadMarket(); setInterval(loadMarket, demo ? 6000 : 30000);
+loadMarket(); setInterval(() => { if (mkt.classList.contains('open')) loadMarket(); }, demo ? 6000 : 30000);
 
 setInterval(rotate, 6000);
 }

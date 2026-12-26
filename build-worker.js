@@ -32,7 +32,39 @@ const MAX_ADJ = 100000;
 
 export class Settings extends DurableObject {
   async read() { return Object.assign({ buyAdj: 0, sellAdj: 0, minSpread: 0, manual: false, mSell: 0, mBuy: 0 }, await this.ctx.storage.get('adj')); }
-  async write(adj) { await this.ctx.storage.put('adj', adj); return adj; }
+  async write(adj) { await this.ctx.storage.put('adj', adj); this.memo = null; return adj; }
+
+  // One price for every screen: the source is read at most once every 4 s, whatever the number of screens.
+  // An admin save or accept clears it, so screens show the change at their next check (within 5 s).
+  async price() {
+    const now = Date.now();
+    if (this.memo && now - this.memo.at < 4000) return this.memo.data;
+    if (!this.busy) this.busy = this.build().then(d => { this.memo = { at: Date.now(), data: d }; return d; }).finally(() => { this.busy = null; });
+    return this.busy;
+  }
+  async build() {
+    try {
+      const [raw, adj] = await Promise.all([sourcePrice(this.env), this.read()]);
+      const now = Date.now(), p = await this.guard(raw, now);
+      // Buy follows the source; sell never sits closer to buy than the admin's minimum spread.
+      let buy = p.buy + adj.buyAdj, sell = p.sell + adj.sellAdj;
+      if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
+      // Source switched off by the admin: the dollar shows the admin's own prices; other currencies stay live.
+      if (adj.manual && adj.mSell > 0 && adj.mBuy > 0) { sell = adj.mSell; buy = adj.mBuy; }
+      const rec = await this.record(sell, buy, p.rates || [], now);
+      return { status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, held: p.held, interval: 5000 };
+    } catch (e) {
+      return { status: 'error', error: e.message };
+    }
+  }
+
+  // Market sites, shared by every screen for 25 s.
+  async marketShared() {
+    const now = Date.now();
+    if (this.mMemo && now - this.mMemo.at < 25000) return this.mMemo.data;
+    if (!this.mBusy) this.mBusy = (async () => { const r = await market(); r.sites = await this.mergeMarket(r.sites, r.t); this.mMemo = { at: Date.now(), data: r }; return r; })().finally(() => { this.mBusy = null; });
+    return this.mBusy;
+  }
 
   // Today's dollar moves and each currency's last move, shared by every screen (Erbil day, UTC+3).
   async record(sell, buy, rates, now) {
@@ -107,6 +139,7 @@ export class Settings extends DurableObject {
 
   // Admin accepts the held prices as the new good ones.
   async accept() {
+    this.memo = null;
     const held = await this.ctx.storage.get('held'), g = await this.ctx.storage.get('good');
     if (!held || !g) return false;
     const u = held.usd;
@@ -201,31 +234,9 @@ export default {
     const url = new URL(req.url);
     const store = env.SETTINGS.get(env.SETTINGS.idFromName('main'));
 
-    if (url.pathname === '/api/price') {
-      try {
-        const [raw, adj] = await Promise.all([sourcePrice(env), store.read()]);
-        const now = Date.now(), p = await store.guard(raw, now);
-        // Buy follows the source; sell never sits closer to buy than the admin's minimum spread.
-        let buy = p.buy + adj.buyAdj, sell = p.sell + adj.sellAdj;
-        if (adj.minSpread > 0 && sell - buy < adj.minSpread) sell = buy + adj.minSpread;
-        // Source switched off by the admin: the dollar shows the admin's own prices; other currencies stay live.
-        if (adj.manual && adj.mSell > 0 && adj.mBuy > 0) { sell = adj.mSell; buy = adj.mBuy; }
-        const rec = await store.record(sell, buy, p.rates || [], now);
-        return json({ status: 'ok', t: now, rawSell: p.sell, rawBuy: p.buy, ...adj, sell, buy, rates: rec.rates, day: rec.day, held: p.held, interval: 30000 });
-      } catch (e) {
-        return json({ status: 'error', error: e.message });
-      }
-    }
+    if (url.pathname === '/api/price') return json(await store.price());
 
-    if (url.pathname === '/api/market') {
-      // shared by every screen for 25 s so the sites are read about twice a minute, not once per screen
-      const cache = caches.default, key = new Request(url.origin + '/api/market');
-      let hit = await cache.match(key);
-      if (hit) return new Response(hit.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-      const res = new Response(JSON.stringify(await (async () => { const r = await market(); r.sites = await store.mergeMarket(r.sites, r.t); return r; })()), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=25' } });
-      await cache.put(key, res.clone());
-      return new Response(res.body, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-    }
+    if (url.pathname === '/api/market') return json(await store.marketShared());
 
     if (url.pathname === '/api/accept' && req.method === 'POST') return json({ ok: await store.accept() });
 
