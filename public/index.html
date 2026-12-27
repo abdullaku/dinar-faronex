@@ -441,10 +441,10 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 /* TV on its side: the page turns itself, and a tall screen gets the tall layout */
 .brand{cursor:pointer}.brand:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 html.rot,html.rot body{width:100vw;height:100vh;overflow:hidden}
-html.rot body{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0}
+html.rot body{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;-webkit-transform-origin:0 0;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 html.rot-l body{transform:translateX(100vw) rotate(90deg)}
 html.rot-r body{transform:translateY(100vh) rotate(-90deg)}
-html.rot .wrap{height:100vw}
+html.rot .wrap{height:100%}
 html.pt .head{padding:calc(var(--u)*.7) calc(var(--u)*1.4)}
 html.pt .main{grid-template-rows:auto minmax(0,1fr);padding:0 calc(var(--u)*1.2)}
 html.pt .top{grid-template-columns:minmax(0,1fr)}
@@ -452,7 +452,7 @@ html.pt .log,html.pt .stats,html.pt .clock{display:none}
 html.pt .hb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 html.pt .q{margin:calc(var(--u)*.6);padding:calc(var(--u)*.9) calc(var(--u)*.6)}
 html.pt .big{font-size:calc(var(--u)*5.6)}
-html.pt .chips{flex-direction:column;align-items:center}
+html.pt .chips,html.pt .tf{display:none}html.pt .tile{grid-template-rows:auto minmax(0,1fr)}html.pt .big{font-size:calc(var(--u)*6.4)}
 html.pt .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}
 html.pt .tile:last-child:nth-child(odd){grid-column:1/-1}
 html.pt .tr{flex-direction:row;gap:calc(var(--u)*.6);align-items:center}html.pt .tr div{flex:1}html.pt .tr div+div{margin-top:0}
@@ -473,7 +473,13 @@ html.pt .msg{font-size:calc(var(--u)*1.05)}
   window.tvSide = function (v) {
     c.remove('rot', 'rot-l', 'rot-r'); if (v) c.add('rot', v === 'right' ? 'rot-r' : 'rot-l');
     var r = c.contains('rot'), W = r ? innerHeight : innerWidth, H = r ? innerWidth : innerHeight;
-    c.toggle('pt', H > W && W > 760);
+    c.toggle('pt', H > W && (r || W > 760));
+    // sizes in pixels and a GPU layer: some TV browsers paint a turned page blank when it is sized in vw/vh
+    var bs = document.body.style;
+    if (r) {
+      bs.width = innerHeight + 'px'; bs.height = innerWidth + 'px';
+      bs.transform = bs.webkitTransform = c.contains('rot-r') ? 'translate3d(0,' + innerHeight + 'px,0) rotate(-90deg)' : 'translate3d(' + innerWidth + 'px,0,0) rotate(90deg)';
+    } else { bs.width = bs.height = bs.transform = bs.webkitTransform = ''; }
   };
   tvSide(s);
 })();
@@ -611,8 +617,8 @@ if (location.search.indexOf('tv') >= 0 || /SMART-?TV|SmartTV|Tizen|Web0S|webOS|N
 // Ctrl + plus/minus and Ctrl + 0 scale the board itself. zoom 1 is the normal full-screen board.
 let zoom = 1; try { zoom = +localStorage.getItem('boardZoom') || 1; } catch (e) {}
 function sizeU() {
-  const ROT = document.documentElement.classList.contains('rot'), w = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight, z = w <= 760 ? 1 : zoom, ws = document.getElementById('wrap').style;
-  document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : h > w ? Math.min(w / 56, h / 100) * z : Math.min(w, h * 1.78) / 100 * z) + 'px');
+  const ROT = document.documentElement.classList.contains('rot'), w = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight, z = w <= 760 || ROT ? 1 : zoom, ws = document.getElementById('wrap').style;
+  document.documentElement.style.setProperty('--u', (w <= 760 && !ROT ? 7 : h > w ? Math.min(w / 56, h / 100) * z : Math.min(w, h * 1.78) / 100 * z) + 'px');
   ws.width = z === 1 ? '' : 100 * z + 'vw'; ws.height = z === 1 ? '' : 100 * z + 'vh'; ws.margin = z < 1 ? '0 auto' : '';
   // larger than the window: the body scrolls inside the page, so the fixed layers stay put
   const big = z > 1, bs = document.body.style;
