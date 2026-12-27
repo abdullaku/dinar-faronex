@@ -438,9 +438,46 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .q .chip.up{background:rgba(0,168,90,.14)}.q .chip.down{background:rgba(229,38,60,.13)}
 /* no light rim around the panels: the brown header runs to the edge */
 .panel,.tile,.mstats div,.apanel,.ctabs,.ccard{border:0}
+/* TV on its side: the page turns itself, and a tall screen gets the tall layout */
+.brand{cursor:pointer}.brand:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+html.rot,html.rot body{width:100vw;height:100vh;overflow:hidden}
+html.rot body{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0}
+html.rot-l body{transform:translateX(100vw) rotate(90deg)}
+html.rot-r body{transform:translateY(100vh) rotate(-90deg)}
+html.rot .wrap{height:100vw}
+html.pt .head{padding:calc(var(--u)*.7) calc(var(--u)*1.4)}
+html.pt .main{grid-template-rows:auto minmax(0,1fr);padding:0 calc(var(--u)*1.2)}
+html.pt .top{grid-template-columns:minmax(0,1fr)}
+html.pt .log,html.pt .stats,html.pt .clock{display:none}
+html.pt .hb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html.pt .q{margin:calc(var(--u)*.6);padding:calc(var(--u)*.9) calc(var(--u)*.6)}
+html.pt .big{font-size:calc(var(--u)*5.6)}
+html.pt .chips{flex-direction:column;align-items:center}
+html.pt .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}
+html.pt .tile:last-child:nth-child(odd){grid-column:1/-1}
+html.pt .tr{flex-direction:row;gap:calc(var(--u)*.6);align-items:center}html.pt .tr div{flex:1}html.pt .tr div+div{margin-top:0}
+html.pt .tr b{font-size:calc(var(--u)*1.75)}html.pt .tr b.long{font-size:calc(var(--u)*1.2)}html.pt .tr small{font-size:calc(var(--u)*.85)}
+html.pt .th b{font-size:calc(var(--u)*1.05)}html.pt .th img{width:calc(var(--u)*2.6)}
+html.pt .info{margin:0 calc(var(--u)*1.2)}
+html.pt .msg{font-size:calc(var(--u)*1.05)}
 </style>
 </head>
 <body>
+<script>
+// A TV mounted on its side: one click (or Enter) on the logo turns the board upright; the TV remembers it.
+// The link can also force it: ?tv=left or ?tv=right (the side the TV was turned to); ?tv=normal goes back.
+(function () {
+  var c = document.documentElement.classList, q = location.search, s = '';
+  try { s = localStorage.getItem('tv') || ''; } catch (e) {}
+  var m = q.match(/tv=(left|right|normal)/); if (m) { s = m[1] === 'normal' ? '' : m[1]; try { localStorage.setItem('tv', s); } catch (e) {} }
+  window.tvSide = function (v) {
+    c.remove('rot', 'rot-l', 'rot-r'); if (v) c.add('rot', v === 'right' ? 'rot-r' : 'rot-l');
+    var r = c.contains('rot'), W = r ? innerHeight : innerWidth, H = r ? innerWidth : innerHeight;
+    c.toggle('pt', H > W && W > 760);
+  };
+  tvSide(s);
+})();
+</script>
 <div class="bg"><i></i></div>
 <div class="wrap" id="wrap">
   <header class="head">
@@ -574,8 +611,8 @@ if (location.search.indexOf('tv') >= 0 || /SMART-?TV|SmartTV|Tizen|Web0S|webOS|N
 // Ctrl + plus/minus and Ctrl + 0 scale the board itself. zoom 1 is the normal full-screen board.
 let zoom = 1; try { zoom = +localStorage.getItem('boardZoom') || 1; } catch (e) {}
 function sizeU() {
-  const w = innerWidth, h = innerHeight, z = w <= 760 ? 1 : zoom, ws = document.getElementById('wrap').style;
-  document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : Math.min(w, h * 1.78) / 100 * z) + 'px');
+  const ROT = document.documentElement.classList.contains('rot'), w = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight, z = w <= 760 ? 1 : zoom, ws = document.getElementById('wrap').style;
+  document.documentElement.style.setProperty('--u', (w <= 760 ? 7 : h > w ? Math.min(w / 56, h / 100) * z : Math.min(w, h * 1.78) / 100 * z) + 'px');
   ws.width = z === 1 ? '' : 100 * z + 'vw'; ws.height = z === 1 ? '' : 100 * z + 'vh'; ws.margin = z < 1 ? '0 auto' : '';
   // larger than the window: the body scrolls inside the page, so the fixed layers stay put
   const big = z > 1, bs = document.body.style;
@@ -611,7 +648,19 @@ function fitTitle() {
   // spacing after the last letter is not wanted, so share the room among the gaps between letters
   sm.style.letterSpacing = Math.max(0, room / (n - 1)) + 'px'; sm.style.marginRight = -Math.max(0, room / (n - 1)) + 'px';
 }
-sizeU(); addEventListener('resize', () => { sizeU(); fitTitle(); });
+sizeU(); addEventListener('resize', () => { tvSide(document.documentElement.classList.contains('rot-r') ? 'right' : document.documentElement.classList.contains('rot-l') ? 'left' : ''); sizeU(); fitTitle(); });
+// click (or Enter on the remote) on the logo: turn the board for a TV on its side, and back
+(function () {
+  const b = document.querySelector('.brand');
+  b.setAttribute('tabindex', '0'); b.setAttribute('role', 'button'); b.setAttribute('aria-label', 'سووڕاندنی شاشە');
+  const flip = () => {
+    const side = document.documentElement.classList.contains('rot') ? '' : 'left';
+    try { localStorage.setItem('tv', side); } catch (e) {}
+    tvSide(side); sizeU(); fitTitle();
+  };
+  b.addEventListener('click', flip);
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); flip(); } });
+})();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 setTimeout(fitTitle, 300); setTimeout(fitTitle, 2500);
 
