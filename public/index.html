@@ -445,6 +445,10 @@ html.rot body{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-
 html.rot-l body{transform:translateX(100vw) rotate(90deg)}
 html.rot-r body{transform:translateY(100vh) rotate(-90deg)}
 html.rot .wrap{height:100%}
+/* old TV browsers drew the moving background and the closed pages over the turned board: leave them out while turned */
+html.rot .bg{display:none}html.rot body{background:#fbf1d2}
+html.rot .mkt:not(.open),html.rot .admin:not(.open),html.rot .calc:not(.open){display:none}
+html.rot .wrap{will-change:transform}
 html.pt .head{padding:calc(var(--u)*.7) calc(var(--u)*1.4)}
 html.pt .main{grid-template-rows:auto minmax(0,1fr);padding:0 calc(var(--u)*1.2)}
 html.pt .top{grid-template-columns:minmax(0,1fr)}
