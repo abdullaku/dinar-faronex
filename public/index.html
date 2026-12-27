@@ -442,8 +442,6 @@ body{font:16px/1.4 "Noto Kufi Arabic",system-ui,sans-serif;color:var(--ink);back
 .brand{cursor:pointer}.brand:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 html.rot,html.rot body{width:100vw;height:100vh;overflow:hidden}
 html.rot body{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;-webkit-transform-origin:0 0;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-html.rot-l body{transform:translateX(100vw) rotate(90deg)}
-html.rot-r body{transform:translateY(100vh) rotate(-90deg)}
 html.rot .wrap{height:100%}
 /* old TV browsers drew the moving background and the closed pages over the turned board: leave them out while turned */
 html.rot .bg{display:none}html.rot body{background:#fbf1d2}
@@ -486,14 +484,6 @@ html.pt .msg{font-size:calc(var(--u)*1.05)}
     } else { bs.width = bs.height = bs.transform = bs.webkitTransform = ''; }
   };
   tvSide(s);
-  // ?tv=info : show what this TV's browser is, to find why turning fails on it
-  if (/tv=info/.test(q)) addEventListener('load', function () {
-    var gl = null, t = '-'; try { gl = document.createElement('canvas').getContext('webgl'); if (gl) t = gl.getParameter(gl.MAX_TEXTURE_SIZE); } catch (e) {}
-    var d = document.createElement('pre');
-    d.style.cssText = 'position:fixed;z-index:99999;top:20px;left:20px;right:20px;padding:20px;background:#000;color:#ffd24a;font:20px/1.5 monospace;white-space:pre-wrap;direction:ltr;text-align:left';
-    d.textContent = navigator.userAgent + '\nwindow ' + innerWidth + ' x ' + innerHeight + '   screen ' + screen.width + ' x ' + screen.height + '   pixel ratio ' + devicePixelRatio + '   texture ' + t;
-    document.documentElement.appendChild(d);
-  });
 })();
 </script>
 <div class="bg"><i></i></div>
