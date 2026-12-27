@@ -657,10 +657,10 @@ function fitTitle() {
   sm.style.letterSpacing = Math.max(0, room / (n - 1)) + 'px'; sm.style.marginRight = -Math.max(0, room / (n - 1)) + 'px';
 }
 sizeU(); addEventListener('resize', () => { tvSide(document.documentElement.classList.contains('rot-r') ? 'right' : document.documentElement.classList.contains('rot-l') ? 'left' : ''); sizeU(); fitTitle(); });
-// Keep-awake TEST, only on a screen opened once with ?awake (?awake=0 turns it off).
+// Keep-awake on every screen (?awake=0 turns it off on that screen, ?awake turns it back on and shows a test note).
 // A TV may switch itself off when nobody presses the remote; a playing video and a wake lock tell it the screen is in use.
 (function () {
-  let on = false; try { on = localStorage.getItem('awake') === '1'; } catch (e) {}
+  let on = true; try { on = localStorage.getItem('awake') !== '0'; } catch (e) {}
   const m = location.search.match(/awake(=0|=1)?/);
   if (m) { on = m[1] !== '=0'; try { localStorage.setItem('awake', on ? '1' : '0'); } catch (e) {} }
   if (!on) return;
@@ -676,7 +676,8 @@ sizeU(); addEventListener('resize', () => { tvSide(document.documentElement.clas
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { wake(); play(); } });
   document.addEventListener('click', play, true); document.addEventListener('keydown', play, true);
   setInterval(play, 20000);
-  // a small note for 15 s so the test shows whether the video runs on this TV
+  // a small note for 15 s, only when the link asks (?awake), so a test shows whether the video runs on this TV
+  if (!m) return;
   const n = document.createElement('div');
   n.style.cssText = 'position:fixed;left:10px;top:10px;z-index:99999;padding:8px 14px;background:#000;color:#ffd24a;font:700 18px "Noto Kufi Arabic",sans-serif;border-radius:8px;direction:rtl';
   document.documentElement.appendChild(n);
